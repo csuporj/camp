@@ -4,7 +4,7 @@
     "name": "Făget Forest Camp",
     "lat": 46.7215,
     "lng": 23.5682,
-    "price": 45,
+    "price": 20,
     "priceCheckedDate": "2026-06-15",
     "website": "https://example.com"
   },
@@ -13,7 +13,7 @@
     "name": "Cheile Turzii Base",
     "lat": 46.5642,
     "lng": 23.6791,
-    "price": 35,
+    "price": 12,
     "priceCheckedDate": "2026-07-02",
     "website": "https://example.com"
   },
@@ -22,7 +22,16 @@
     "name": "Apuseni Pine Meadow",
     "lat": 46.6120,
     "lng": 23.4850,
-    "price": 45,
+    "price": 30,
     "priceCheckedDate": "2026-05-20"
+  },
+  {
+    "id": "4",
+    "name": "Someșul Rece Riverside",
+    "lat": 46.7180,
+    "lng": 23.3850,
+    "price": 9,
+    "priceCheckedDate": "2026-12-11",
+    "website": "https://example.com"
   }
 ]
