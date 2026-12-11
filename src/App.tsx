@@ -142,8 +142,8 @@ export default function App() {
   };
 
   return (
-    <div className="app-container">
-      <div className="map-wrapper">
+    <div className="bg-body-tertiary min-vh-100 pb-4">
+      <div className="map-wrapper shadow-sm">
         <MapContainer
           center={L.latLng(46.65, 23.58)}
           zoom={10}
@@ -182,18 +182,20 @@ export default function App() {
               )}
 
               <Popup offset={L.point(0, -10)} autoPan={false}>
-                <div className="camping-popup">
+                <div>
                   <strong>{camp.name}</strong>
                   <div>
                     Price (one person with small tent): <b>{Math.round(camp.price)} €</b>
                   </div>
-                  <div className="popup-date">Checked: {formatDate(camp.priceCheckedDate)}</div>
+                  <div className="text-body-secondary small">
+                    Checked: {formatDate(camp.priceCheckedDate)}
+                  </div>
                   {camp.website && (
                     <a
                       href={camp.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="popup-link"
+                      className="d-inline-block mt-1 text-decoration-none fw-medium"
                     >
                       Open website ↗
                     </a>
@@ -205,54 +207,66 @@ export default function App() {
         </MapContainer>
       </div>
 
-      <div className="list-section">
-        <div className="camping-list">
-          {visibleCampings.length === 0 ? (
-            <div className="empty-message">
-              No campings visible in the current map area. Pan or zoom out to see more.
-            </div>
-          ) : (
-            visibleCampings.map((camp) => {
-              const isSelected = camp.id === selectedId;
-              return (
-                <div
-                  key={camp.id}
-                  ref={(el) => {
-                    rowRefs.current[camp.id] = el;
-                  }}
-                  className={isSelected ? 'camping-row selected' : 'camping-row'}
-                  onMouseEnter={() => setHoveredId(camp.id)}
-                  onMouseLeave={() => setHoveredId(null)}
-                  onClick={() => handleSelectFromList(camp)}
-                >
-                  <div className="camping-price-cell">
-                    <span className="camping-price-pill">{Math.round(camp.price)} €</span>
-                  </div>
-
-                  <div className="camping-name" title={camp.name}>
-                    {camp.website ? (
-                      <a
-                        href={camp.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
+      <div className="container my-3 px-2 px-sm-3" style={{ maxWidth: '680px' }}>
+        {visibleCampings.length === 0 ? (
+          <div className="card border-0 shadow-sm p-4 text-center text-body-secondary">
+            No campings visible in the current map area. Pan or zoom out to see more.
+          </div>
+        ) : (
+          <div className="card border-0 shadow-sm overflow-hidden">
+            <div className="list-group list-group-flush">
+              {visibleCampings.map((camp) => {
+                const isSelected = camp.id === selectedId;
+                return (
+                  <div
+                    key={camp.id}
+                    ref={(el) => {
+                      rowRefs.current[camp.id] = el;
+                    }}
+                    className={`list-group-item list-group-item-action d-flex align-items-center justify-content-between gap-3 py-2 px-3 ${
+                      isSelected ? 'bg-primary-subtle' : ''
+                    }`}
+                    style={{ cursor: 'pointer' }}
+                    onMouseEnter={() => setHoveredId(camp.id)}
+                    onMouseLeave={() => setHoveredId(null)}
+                    onClick={() => handleSelectFromList(camp)}
+                  >
+                    <div className="d-flex align-items-center gap-3 text-truncate">
+                      <span
+                        className="badge rounded-pill bg-success-subtle text-success-emphasis border border-success-subtle fw-semibold text-end"
+                        style={{ minWidth: '42px', fontVariantNumeric: 'tabular-nums' }}
                       >
-                        <span className="camping-name-text">{camp.name}</span>
-                        <span className="external-icon" aria-hidden="true">↗</span>
-                      </a>
-                    ) : (
-                      <span className="camping-name-text">{camp.name}</span>
-                    )}
-                  </div>
+                        {Math.round(camp.price)} €
+                      </span>
 
-                  <div className="camping-checked" title="Date of price check">
-                    {formatDate(camp.priceCheckedDate)}
+                      {camp.website ? (
+                        <a
+                          href={camp.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-decoration-none text-dark fw-medium text-truncate camping-link"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          {camp.name} <span className="text-body-tertiary small">↗</span>
+                        </a>
+                      ) : (
+                        <span className="fw-medium text-dark text-truncate">{camp.name}</span>
+                      )}
+                    </div>
+
+                    <small
+                      className="text-body-tertiary text-nowrap"
+                      style={{ fontVariantNumeric: 'tabular-nums' }}
+                      title="Date of price check"
+                    >
+                      {formatDate(camp.priceCheckedDate)}
+                    </small>
                   </div>
-                </div>
-              );
-            })
-          )}
-        </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

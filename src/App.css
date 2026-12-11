@@ -1,23 +1,10 @@
-.app-container {
-  width: 100%;
-  min-height: 100vh;
-  margin: 0;
-  padding: 0;
-  background-color: #f8fafc;
-  color: #0f172a;
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 .map-wrapper {
   height: 55vh;
   width: 100%;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
-  position: relative;
-  z-index: 1;
 }
 
 .price-badge {
-  background-color: #16a34a;
+  background-color: #198754;
   color: #ffffff;
   font-weight: 700;
   font-size: 13px;
@@ -32,157 +19,16 @@
 }
 
 .price-badge.highlighted {
-  background-color: #2563eb;
+  background-color: #0d6efd;
 }
 
-.camping-popup {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 0.875rem;
-  line-height: 1.4;
+.camping-link:hover {
+  color: #0d6efd !important;
 }
 
-.popup-date {
-  color: #64748b;
-  font-size: 0.8rem;
-  margin-top: 2px;
-}
-
-.popup-link {
-  display: inline-block;
-  margin-top: 6px;
-  color: #2563eb;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.popup-link:hover {
-  text-decoration: underline;
-}
-
-.list-section {
-  width: fit-content;
-  min-width: min(720px, 100%);
-  max-width: 100%;
-  margin: 1rem auto;
-  padding: 0 1rem 2rem;
-  box-sizing: border-box;
-}
-
-.camping-list {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-  overflow: hidden;
-}
-
-.empty-message {
-  padding: 2rem 1.25rem;
-  text-align: center;
-  color: #64748b;
-  font-size: 0.925rem;
-}
-
-.camping-row {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1.25rem;
-  padding: 0.6rem 1rem;
-  border-bottom: 1px solid #f1f5f9;
-  font-size: 0.925rem;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.camping-row:last-child {
-  border-bottom: none;
-}
-
-.camping-row:hover {
-  background-color: #f8fafc;
-}
-
-.camping-row.selected {
-  background-color: #eff6ff;
-}
-
-.camping-price-cell {
-  display: flex;
-  align-items: center;
-}
-
-.camping-price-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 52px;
-  padding: 0.2rem 0.5rem;
-  border-radius: 6px;
-  background-color: #dcfce7;
-  color: #15803d;
-  font-weight: 700;
-  font-size: 0.85rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.camping-name {
-  min-width: 0;
-  font-weight: 500;
-  color: #1e293b;
-}
-
-.camping-name a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  max-width: 100%;
-  color: #0f172a;
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.camping-name-text {
-  display: inline-block;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.camping-name a:hover {
-  color: #2563eb;
-}
-
-.external-icon {
-  flex-shrink: 0;
-  font-size: 0.8rem;
-  color: #94a3b8;
-  transition: color 0.15s ease, transform 0.15s ease;
-}
-
-.camping-name a:hover .external-icon {
-  color: #2563eb;
-  transform: translate(1px, -1px);
-}
-
-.camping-checked {
-  font-size: 0.8rem;
-  color: #94a3b8;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 600px) {
-  .list-section {
-    margin: 0.5rem auto;
-    padding: 0 0.5rem 1.5rem;
-  }
-
-  .camping-row {
-    grid-template-columns: 64px minmax(0, 1fr) auto;
-    gap: 0.5rem;
-    padding: 0.55rem 0.65rem;
-  }
+.leaflet-container a.leaflet-popup-close-button {
+  width: 30px;
+  height: 30px;
+  font-size: 20px;
+  line-height: 28px;
 }
