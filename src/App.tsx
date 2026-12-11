@@ -74,7 +74,7 @@ function getPriceIcon(price: number): L.DivIcon {
   let icon = iconCache.get(price);
   if (!icon) {
     icon = L.divIcon({
-      className: '',
+      className: 'price-marker-icon',
       html: `<div class="price-badge">${price}</div>`,
       iconSize: L.point(38, 26),
       iconAnchor: L.point(19, 13),
@@ -238,6 +238,10 @@ export default function App() {
                 zIndexOffset={zIndexOffset}
                 eventHandlers={{
                   click: () => handleSelectFromMap(camp),
+                  mouseover: () => setHoveredId(camp.id),
+                  mouseout: () => {
+                    setHoveredId((prev) => (prev === camp.id ? null : prev));
+                  },
                   popupclose: () => {
                     setSelectedId((prev) => (prev === camp.id ? null : prev));
                   },

@@ -4,6 +4,7 @@
 }
 
 .price-badge {
+  pointer-events: auto;
   background-color: #198754;
   color: #ffffff;
   font-weight: 700;
@@ -15,6 +16,10 @@
   white-space: nowrap;
   display: inline-block;
   transition: background-color 0.15s ease;
+}
+
+.leaflet-marker-icon.price-marker-icon {
+  pointer-events: none;
 }
 
 .price-badge.highlighted {
