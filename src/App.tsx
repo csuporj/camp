@@ -188,11 +188,7 @@ export default function App() {
             >
               {selectedId === null && (
                 <Tooltip direction="top" offset={L.point(0, -14)}>
-                  <strong>{camp.name}</strong>
-                  <br />
-                  Price (one person with small tent): <b>{Math.round(camp.price)} €</b>
-                  <br />
-                  Checked: {formatDate(camp.priceCheckedDate)}
+                  {camp.name}
                 </Tooltip>
               )}
 
@@ -200,10 +196,10 @@ export default function App() {
                 <div>
                   <strong>{camp.name}</strong>
                   <div>
-                    Price (one person with small tent): <b>{Math.round(camp.price)} €</b>
+                    Price for one person with small tent: {Math.round(camp.price)} €
                   </div>
                   <div className="text-body-secondary small">
-                    Checked: {formatDate(camp.priceCheckedDate)}
+                    Website checked: {formatDate(camp.priceCheckedDate)}
                   </div>
                   {camp.website && (
                     <a
