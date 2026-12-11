@@ -338,7 +338,7 @@ export default function App() {
             <Popup
               ref={popupRef}
               position={selectedPosition}
-              offset={L.point(0, -10)}
+              offset={L.point(0, -5)}
               autoClose={false}
               closeOnClick={false}
               autoPan={false}
