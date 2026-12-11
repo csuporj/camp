@@ -6,6 +6,7 @@ import {
   Tooltip,
   Popup,
   LayersControl,
+  ScaleControl,
   useMapEvents,
 } from 'react-leaflet';
 import L from 'leaflet';
@@ -287,6 +288,8 @@ export default function App() {
               />
             </LayersControl.Overlay>
           </LayersControl>
+
+          <ScaleControl position="bottomleft" metric imperial={false} />
 
           <BoundsTracker
             onBoundsChange={handleBoundsChange}
