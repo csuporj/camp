@@ -74,13 +74,23 @@ function getPriceIcon(price: number): L.DivIcon {
   return icon;
 }
 
+function getMarkerZIndex(price: number, isHighlighted: boolean): number {
+  if (isHighlighted) return 100000;
+  return (35 - Math.round(price)) * 1000;
+}
+
 export default function App() {
   const [bounds, setBounds] = useState<L.LatLngBounds | null>(null);
   const [hoveredId, setHoveredId] = useState<number | null>(null);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const markerRefs = useRef<Record<number, L.Marker | null>>({});
-  const campings: Camping[] = campingsData;
+
+  // Render most expensive first so cheapest is painted last (on top) in DOM order
+  const campings: Camping[] = useMemo(
+    () => [...campingsData].sort((a, b) => b.price - a.price),
+    []
+  );
 
   const handleBoundsChange = useCallback((newBounds: L.LatLngBounds) => {
     setBounds(newBounds);
@@ -101,7 +111,7 @@ export default function App() {
         badge.classList.toggle('highlighted', isHighlighted);
       }
       if (marker) {
-        marker.setZIndexOffset(isHighlighted ? 1000 : 0);
+        marker.setZIndexOffset(getMarkerZIndex(camp.price, isHighlighted));
       }
     }
   }, [campings, hoveredId, selectedId]);
@@ -148,50 +158,59 @@ export default function App() {
           />
           <BoundsTracker onBoundsChange={handleBoundsChange} onMapClick={handleMapClick} />
 
-          {campings.map((camp) => (
-            <Marker
-              key={camp.id}
-              ref={(m) => {
-                markerRefs.current[camp.id] = m;
-              }}
-              position={L.latLng(camp.lat, camp.lng)}
-              icon={getPriceIcon(camp.price)}
-              eventHandlers={{
-                click: () => handleSelectFromMap(camp),
-                popupclose: () => {
-                  setSelectedId((prev) => (prev === camp.id ? null : prev));
-                },
-              }}
-            >
-              {selectedId === null && (
-                <Tooltip direction="top" offset={L.point(0, -14)}>
-                  {camp.name}
-                </Tooltip>
-              )}
+          {campings.map((camp) => {
+            const isHighlighted = camp.id === hoveredId || camp.id === selectedId;
+            const zIndexOffset = getMarkerZIndex(camp.price, isHighlighted);
 
-              <Popup offset={L.point(0, -10)} autoPan={false}>
-                <div>
-                  <strong>{camp.name}</strong>
+            return (
+              <Marker
+                key={camp.id}
+                ref={(m) => {
+                  markerRefs.current[camp.id] = m;
+                  if (m) {
+                    m.setZIndexOffset(zIndexOffset);
+                  }
+                }}
+                position={L.latLng(camp.lat, camp.lng)}
+                icon={getPriceIcon(camp.price)}
+                zIndexOffset={zIndexOffset}
+                eventHandlers={{
+                  click: () => handleSelectFromMap(camp),
+                  popupclose: () => {
+                    setSelectedId((prev) => (prev === camp.id ? null : prev));
+                  },
+                }}
+              >
+                {selectedId === null && (
+                  <Tooltip direction="top" offset={L.point(0, -14)}>
+                    {camp.name}
+                  </Tooltip>
+                )}
+
+                <Popup offset={L.point(0, -10)} autoPan={false}>
                   <div>
-                    Price for one person with small tent: {Math.round(camp.price)} €
+                    <strong>{camp.name}</strong>
+                    <div>
+                      Price for one person with small tent: {Math.round(camp.price)} €
+                    </div>
+                    <div className="text-body-secondary small">
+                      Website checked: {formatDate(camp.priceCheckedDate)}
+                    </div>
+                    {camp.website && (
+                      <a
+                        href={camp.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="d-inline-block mt-1 text-decoration-none"
+                      >
+                        Open website
+                      </a>
+                    )}
                   </div>
-                  <div className="text-body-secondary small">
-                    Website checked: {formatDate(camp.priceCheckedDate)}
-                  </div>
-                  {camp.website && (
-                    <a
-                      href={camp.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="d-inline-block mt-1 text-decoration-none"
-                    >
-                      Open website
-                    </a>
-                  )}
-                </div>
-              </Popup>
-            </Marker>
-          ))}
+                </Popup>
+              </Marker>
+            );
+          })}
         </MapContainer>
       </div>
 
