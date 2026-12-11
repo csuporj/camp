@@ -35,6 +35,10 @@
   background-color: #0d6efd;
 }
 
+.map-wrapper.has-selected-popup .leaflet-tooltip {
+  display: none;
+}
+
 .camping-search-row {
   display: flex;
   justify-content: center;

@@ -28,6 +28,7 @@ const EUROPE_BOUNDS = L.latLngBounds(
   L.latLng(48.5, 30.0)
 );
 const INITIAL_BOUNDS_OPTIONS: L.FitBoundsOptions = { padding: [20, 20] };
+const POPUP_CLOSE_ANIMATION_MS = 200;
 
 function formatDate(dateString: string): string {
   const [year, month, day] = dateString.split('-').map(Number);
@@ -50,15 +51,18 @@ function BoundsTracker({
   onBoundsChange,
   onMapClick,
   onMapReady,
+  onPopupClose,
 }: {
   onBoundsChange: (bounds: L.LatLngBounds) => void;
-  onMapClick: () => void;
+  onMapClick: (event: L.LeafletMouseEvent) => void;
   onMapReady: (map: L.Map) => void;
+  onPopupClose: () => void;
 }) {
   const map = useMapEvents({
     moveend: () => onBoundsChange(map.getBounds()),
     zoomend: () => onBoundsChange(map.getBounds()),
-    click: () => onMapClick(),
+    click: (event) => onMapClick(event),
+    popupclose: () => onPopupClose(),
   });
 
   useEffect(() => {
@@ -97,6 +101,8 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const mapRef = useRef<L.Map | null>(null);
   const markerRefs = useRef<Record<number, L.Marker | null>>({});
+  const popupRef = useRef<L.Popup | null>(null);
+  const popupCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const campings: Camping[] = useMemo(
     () => [...campingsData].sort((a, b) => b.price - a.price),
@@ -107,8 +113,34 @@ export default function App() {
     setBounds(newBounds);
   }, []);
 
-  const handleMapClick = useCallback(() => {
-    setSelectedId(null);
+  const handleMapClick = useCallback((event: L.LeafletMouseEvent) => {
+    const target = event.originalEvent.target;
+    if (
+      target instanceof Element &&
+      target.closest('.leaflet-marker-icon, .leaflet-popup')
+    ) {
+      return;
+    }
+
+    const popup = popupRef.current;
+    if (popup?.isOpen()) {
+      mapRef.current?.closePopup(popup);
+    } else if (!popup) {
+      setSelectedId(null);
+    }
+  }, []);
+
+  const handlePopupClose = useCallback(() => {
+    if (popupCloseTimerRef.current !== null) {
+      clearTimeout(popupCloseTimerRef.current);
+    }
+
+    popupCloseTimerRef.current = setTimeout(() => {
+      if (!popupRef.current?.isOpen()) {
+        setSelectedId(null);
+      }
+      popupCloseTimerRef.current = null;
+    }, POPUP_CLOSE_ANIMATION_MS);
   }, []);
 
   const handleMapReady = useCallback((map: L.Map) => {
@@ -147,16 +179,53 @@ export default function App() {
     });
   }, [campings, bounds, searchQuery]);
 
-  const handleSelectFromMap = (camp: Camping) => {
+  const selectedCamping = campings.find((camp) => camp.id === selectedId) ?? null;
+  const selectedPosition = useMemo(
+    () =>
+      selectedCamping
+        ? L.latLng(selectedCamping.lat, selectedCamping.lng)
+        : null,
+    [selectedCamping]
+  );
+
+  const selectCamping = (camp: Camping) => {
+    if (popupCloseTimerRef.current !== null) {
+      clearTimeout(popupCloseTimerRef.current);
+      popupCloseTimerRef.current = null;
+    }
+
     setSelectedId(camp.id);
+    const popup = popupRef.current;
+    const map = mapRef.current;
+    if (popup && map && !popup.isOpen()) {
+      popup.setLatLng(L.latLng(camp.lat, camp.lng));
+      map.openPopup(popup);
+    }
+  };
+
+  const handleSelectFromMap = (camp: Camping) => {
+    selectCamping(camp);
+  };
+
+  const handleDoubleClickFromMap = (camp: Camping, event: L.LeafletMouseEvent) => {
+    event.originalEvent.preventDefault();
+    L.DomEvent.stopPropagation(event.originalEvent);
+
+    selectCamping(camp);
+    const map = mapRef.current;
+    const marker = markerRefs.current[camp.id];
+    if (!map || !marker) return;
+
+    const target = marker.getLatLng();
+    if (map.getCenter().equals(target)) {
+      return;
+    }
+
+    map.flyTo(target, map.getZoom(), { duration: 0.6 });
   };
 
   const handleSelectFromList = (camp: Camping) => {
-    setSelectedId(camp.id);
-    const marker = markerRefs.current[camp.id];
-    if (marker) {
-      marker.openPopup();
-    }
+    selectCamping(camp);
   };
 
   const handleFocusFromList = (camp: Camping) => {
@@ -166,22 +235,26 @@ export default function App() {
 
     const target = marker.getLatLng();
     const targetZoom = map.getZoom();
-    if (map.getCenter().equals(target) && map.getZoom() === targetZoom) {
-      marker.openPopup();
+    if (map.getCenter().equals(target)) {
       return;
     }
 
-    map.once('moveend', () => marker.openPopup());
     map.flyTo(target, targetZoom, { duration: 0.6 });
   };
 
   return (
     <div className="app-shell bg-white min-vh-100 pb-4">
       <div className="camp-map-layout">
-        <div className="map-wrapper">
+        <div
+          className={`map-wrapper ${
+            selectedId !== null ? 'has-selected-popup' : ''
+          }`}
+        >
           <MapContainer
             bounds={EUROPE_BOUNDS}
             boundsOptions={INITIAL_BOUNDS_OPTIONS}
+            doubleClickZoom={false}
+            closePopupOnClick={false}
             style={{ height: '100%', width: '100%' }}
           >
           <LayersControl position="topright">
@@ -219,6 +292,7 @@ export default function App() {
             onBoundsChange={handleBoundsChange}
             onMapClick={handleMapClick}
             onMapReady={handleMapReady}
+            onPopupClose={handlePopupClose}
           />
 
           {visibleCampings.map((camp) => {
@@ -237,47 +311,57 @@ export default function App() {
                 position={L.latLng(camp.lat, camp.lng)}
                 icon={getPriceIcon(camp.price)}
                 zIndexOffset={zIndexOffset}
+                bubblingMouseEvents={false}
                 eventHandlers={{
                   click: () => handleSelectFromMap(camp),
+                  dblclick: (event) => handleDoubleClickFromMap(camp, event),
                   mouseover: () => setHoveredId(camp.id),
                   mouseout: () => {
                     setHoveredId((prev) => (prev === camp.id ? null : prev));
                   },
-                  popupclose: () => {
-                    setSelectedId((prev) => (prev === camp.id ? null : prev));
-                  },
                 }}
               >
-                {selectedId === null && (
-                  <Tooltip direction="top" offset={L.point(0, -14)}>
-                    {camp.name}
-                  </Tooltip>
-                )}
-
-                <Popup offset={L.point(0, -10)} autoPan={false}>
-                  <div>
-                    <strong>{camp.name}</strong>
-                    <div>
-                      Price for one person with a small tent: {camp.price} €
-                    </div>
-                    <div className="text-body-secondary small">
-                      Website checked: {formatDate(camp.priceCheckedDate)}
-                    </div>
-                    {camp.website && (
-                      <a
-                        href={camp.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="d-inline-block mt-1 text-decoration-none"
-                      >
-                        Open website
-                      </a>
-                    )}
-                  </div>
-                </Popup>
+                <Tooltip
+                  direction="top"
+                  offset={L.point(0, -14)}
+                >
+                  {camp.name}
+                </Tooltip>
               </Marker>
             );
             })}
+
+          {selectedCamping && selectedPosition && (
+            <Popup
+              ref={popupRef}
+              position={selectedPosition}
+              offset={L.point(0, -10)}
+              autoClose={false}
+              closeOnClick={false}
+              autoPan={false}
+              keepInView={false}
+            >
+              <div>
+                <strong>{selectedCamping.name}</strong>
+                <div>
+                  Price for one person with a small tent: {selectedCamping.price} €
+                </div>
+                <div className="text-body-secondary small">
+                  Website checked: {formatDate(selectedCamping.priceCheckedDate)}
+                </div>
+                {selectedCamping.website && (
+                  <a
+                    href={selectedCamping.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="d-inline-block mt-1 text-decoration-none"
+                  >
+                    Open website
+                  </a>
+                )}
+              </div>
+            </Popup>
+          )}
           </MapContainer>
           <button
             type="button"
@@ -336,6 +420,9 @@ export default function App() {
                     style={{ cursor: 'pointer' }}
                     onMouseEnter={() => setHoveredId(camp.id)}
                     onMouseLeave={() => setHoveredId(null)}
+                    onMouseDown={(event) => {
+                      if (event.detail > 1) event.preventDefault();
+                    }}
                     onClick={() => handleSelectFromList(camp)}
                     onDoubleClick={() => handleFocusFromList(camp)}
                   >
