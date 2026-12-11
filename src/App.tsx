@@ -214,8 +214,8 @@ export default function App() {
         </MapContainer>
       </div>
 
-      <div className="container-fluid mt-2 px-3">
-        <div className="camping-grid mb-2">
+      <div className="container-fluid mt-2 px-2">
+        <div className="camping-search-row mb-2">
           <div className="camping-search-slot">
             <div className="input-group search-box">
               <input

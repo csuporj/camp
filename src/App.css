@@ -21,15 +21,91 @@
   background-color: #0d6efd;
 }
 
-.camping-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 410px), 1fr));
-  gap: 0.5rem;
+.camping-search-row {
+  display: flex;
+  justify-content: center;
 }
 
 .camping-search-slot {
-  width: min(100%, 410px);
-  justify-self: center;
+  width: 100%;
+}
+
+.camping-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+@media (min-width: 840px) {
+  .camping-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .camping-search-slot {
+    width: calc((100% - 0.5rem) / 2);
+  }
+}
+
+@media (min-width: 1255px) {
+  .camping-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .camping-search-slot {
+    width: calc((100% - 1rem) / 3);
+  }
+}
+
+@media (min-width: 1670px) {
+  .camping-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .camping-search-slot {
+    width: calc((100% - 1.5rem) / 4);
+  }
+}
+
+@media (min-width: 2085px) {
+  .camping-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .camping-search-slot {
+    width: calc((100% - 2rem) / 5);
+  }
+}
+
+@media (min-width: 2500px) {
+  .camping-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .camping-search-slot {
+    width: calc((100% - 2.5rem) / 6);
+  }
+}
+
+@media (min-width: 2915px) {
+  .camping-grid {
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .camping-search-slot {
+    width: calc((100% - 3rem) / 7);
+  }
+}
+
+@media (min-width: 3330px) {
+  .camping-grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .camping-search-slot {
+    width: calc((100% - 3.5rem) / 8);
+  }
+}
+
+@media (min-width: 3745px) {
+  .camping-grid {
+    grid-template-columns: repeat(9, 1fr);
+  }
+  .camping-search-slot {
+    width: calc((100% - 4rem) / 9);
+  }
 }
 
 .search-box {
