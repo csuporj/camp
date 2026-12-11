@@ -151,13 +151,14 @@ export default function App() {
   };
 
   return (
-    <div className="bg-white min-vh-100 pb-4">
-      <div className="map-wrapper">
-        <MapContainer
-          bounds={EUROPE_BOUNDS}
-          boundsOptions={{ padding: [20, 20] }}
-          style={{ height: '100%', width: '100%' }}
-        >
+    <div className="app-shell bg-white min-vh-100 pb-4">
+      <div className="camp-map-layout">
+        <div className="map-wrapper">
+          <MapContainer
+            bounds={EUROPE_BOUNDS}
+            boundsOptions={{ padding: [20, 20] }}
+            style={{ height: '100%', width: '100%' }}
+          >
           <LayersControl position="topright">
             <LayersControl.BaseLayer checked name="Standard">
               <TileLayer
@@ -191,7 +192,7 @@ export default function App() {
 
           <BoundsTracker onBoundsChange={handleBoundsChange} onMapClick={handleMapClick} />
 
-          {campings.map((camp) => {
+          {visibleCampings.map((camp) => {
             const isHighlighted = camp.id === hoveredId || camp.id === selectedId;
             const zIndexOffset = getMarkerZIndex(camp.price, isHighlighted);
 
@@ -243,73 +244,74 @@ export default function App() {
                 </Popup>
               </Marker>
             );
-          })}
-        </MapContainer>
-      </div>
-
-      <div className="container-fluid mt-2 px-2">
-        <div className="camping-search-row mb-2">
-          <div className="camping-search-slot">
-            <div className="input-group search-box">
-              <input
-                type="text"
-                className="form-control"
-                placeholder="Search..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  className="btn btn-outline-secondary"
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Clear search"
-                >
-                  ×
-                </button>
-              )}
-            </div>
-          </div>
+            })}
+          </MapContainer>
         </div>
 
-        {visibleCampings.length === 0 ? (
-          <p className="text-center text-body-secondary my-3">
-            {searchQuery.trim()
-              ? 'No campings match your search.'
-              : 'No campings visible in the current map area.'}
-          </p>
-        ) : (
-          <div className="camping-grid">
-            {visibleCampings.map((camp) => {
-              const isSelected = camp.id === selectedId;
-              return (
-                <div
-                  key={camp.id}
-                  className={`card border-0 h-100 camping-card ${
-                    isSelected ? 'bg-primary-subtle' : ''
-                  }`}
-                  style={{ cursor: 'pointer' }}
-                  onMouseEnter={() => setHoveredId(camp.id)}
-                  onMouseLeave={() => setHoveredId(null)}
-                  onClick={() => handleSelectFromList(camp)}
-                >
-                  <div className="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
-                    <span className="text-truncate" title={camp.name}>
-                      {camp.name}
-                    </span>
-
-                    <span
-                      className="text-nowrap text-body-secondary"
-                      style={{ fontVariantNumeric: 'tabular-nums' }}
-                    >
-                      {camp.price} €
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
+        <div className="container-fluid mt-2 px-2 camping-list-panel">
+          <div className="camping-search-row mb-2">
+            <div className="camping-search-slot">
+              <div className="input-group search-box">
+                <input
+                  type="text"
+                  className="form-control"
+                  placeholder="Search..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    className="btn btn-outline-secondary"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search"
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
-        )}
+
+          {visibleCampings.length === 0 ? (
+            <p className="text-center text-body-secondary my-3">
+              {searchQuery.trim()
+                ? 'No campings match your search.'
+                : 'No campings visible in the current map area.'}
+            </p>
+          ) : (
+            <div className="camping-grid">
+              {visibleCampings.map((camp) => {
+                const isSelected = camp.id === selectedId;
+                return (
+                  <div
+                    key={camp.id}
+                    className={`card border-0 h-100 camping-card ${
+                      isSelected ? 'bg-primary-subtle' : ''
+                    }`}
+                    style={{ cursor: 'pointer' }}
+                    onMouseEnter={() => setHoveredId(camp.id)}
+                    onMouseLeave={() => setHoveredId(null)}
+                    onClick={() => handleSelectFromList(camp)}
+                  >
+                    <div className="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+                      <span className="text-truncate" title={camp.name}>
+                        {camp.name}
+                      </span>
+
+                      <span
+                        className="text-nowrap text-body-secondary"
+                        style={{ fontVariantNumeric: 'tabular-nums' }}
+                      >
+                        {camp.price} €
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
