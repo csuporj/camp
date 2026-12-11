@@ -261,8 +261,8 @@ export default function App() {
                     ref={(el) => {
                       cardRefs.current[camp.id] = el;
                     }}
-                    className={`card h-100 shadow-sm camping-card ${
-                      isSelected ? 'border-primary bg-primary-subtle' : ''
+                    className={`card border-0 h-100 camping-card ${
+                      isSelected ? 'bg-primary-subtle' : ''
                     }`}
                     style={{ cursor: 'pointer' }}
                     onMouseEnter={() => setHoveredId(camp.id)}
