@@ -79,7 +79,7 @@ export default function App() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [panTarget, setPanTarget] = useState<{ lat: number; lng: number; seq: number } | null>(null);
-  const rowRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const markerRefs = useRef<Record<string, L.Marker | null>>({});
   const campings: Camping[] = campingsData;
 
@@ -122,12 +122,12 @@ export default function App() {
 
   const handleSelectFromMap = (camp: Camping) => {
     setSelectedId(camp.id);
-    const rowEl = rowRefs.current[camp.id];
-    if (rowEl) {
-      const rect = rowEl.getBoundingClientRect();
+    const cardEl = cardRefs.current[camp.id];
+    if (cardEl) {
+      const rect = cardEl.getBoundingClientRect();
       const isOffScreen = rect.top < 0 || rect.bottom > window.innerHeight;
       if (isOffScreen) {
-        rowEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }
   };
@@ -139,11 +139,15 @@ export default function App() {
       lng: camp.lng,
       seq: (prev?.seq ?? 0) + 1,
     }));
+    const marker = markerRefs.current[camp.id];
+    if (marker) {
+      marker.openPopup();
+    }
   };
 
   return (
-    <div className="bg-body-tertiary min-vh-100 pb-4">
-      <div className="map-wrapper shadow-sm">
+    <div className="bg-white min-vh-100 pb-4">
+      <div className="map-wrapper">
         <MapContainer
           center={L.latLng(46.65, 23.58)}
           zoom={10}
@@ -195,9 +199,9 @@ export default function App() {
                       href={camp.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="d-inline-block mt-1 text-decoration-none fw-medium"
+                      className="d-inline-block mt-1 text-decoration-none"
                     >
-                      Open website ↗
+                      Open website
                     </a>
                   )}
                 </div>
@@ -207,64 +211,45 @@ export default function App() {
         </MapContainer>
       </div>
 
-      <div className="container my-3 px-2 px-sm-3" style={{ maxWidth: '680px' }}>
+      <div className="container-fluid mt-2 px-3">
         {visibleCampings.length === 0 ? (
-          <div className="card border-0 shadow-sm p-4 text-center text-body-secondary">
-            No campings visible in the current map area. Pan or zoom out to see more.
-          </div>
+          <p className="text-center text-body-secondary my-3">
+            No campings visible in the current map area.
+          </p>
         ) : (
-          <div className="card border-0 shadow-sm overflow-hidden">
-            <div className="list-group list-group-flush">
-              {visibleCampings.map((camp) => {
-                const isSelected = camp.id === selectedId;
-                return (
+          <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-2">
+            {visibleCampings.map((camp) => {
+              const isSelected = camp.id === selectedId;
+              return (
+                <div key={camp.id} className="col">
                   <div
-                    key={camp.id}
                     ref={(el) => {
-                      rowRefs.current[camp.id] = el;
+                      cardRefs.current[camp.id] = el;
                     }}
-                    className={`list-group-item list-group-item-action d-flex align-items-center justify-content-between gap-3 py-2 px-3 ${
-                      isSelected ? 'bg-primary-subtle' : ''
+                    className={`card h-100 camping-card ${
+                      isSelected ? 'border-primary bg-primary-subtle' : ''
                     }`}
                     style={{ cursor: 'pointer' }}
                     onMouseEnter={() => setHoveredId(camp.id)}
                     onMouseLeave={() => setHoveredId(null)}
                     onClick={() => handleSelectFromList(camp)}
                   >
-                    <div className="d-flex align-items-center gap-3 text-truncate">
+                    <div className="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+                      <span className="text-truncate" title={camp.name}>
+                        {camp.name}
+                      </span>
+
                       <span
-                        className="badge rounded-pill bg-success-subtle text-success-emphasis border border-success-subtle fw-semibold text-end"
-                        style={{ minWidth: '42px', fontVariantNumeric: 'tabular-nums' }}
+                        className="text-nowrap text-body-secondary"
+                        style={{ fontVariantNumeric: 'tabular-nums' }}
                       >
                         {Math.round(camp.price)} €
                       </span>
-
-                      {camp.website ? (
-                        <a
-                          href={camp.website}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-decoration-none text-dark fw-medium text-truncate camping-link"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          {camp.name} <span className="text-body-tertiary small">↗</span>
-                        </a>
-                      ) : (
-                        <span className="fw-medium text-dark text-truncate">{camp.name}</span>
-                      )}
                     </div>
-
-                    <small
-                      className="text-body-tertiary text-nowrap"
-                      style={{ fontVariantNumeric: 'tabular-nums' }}
-                      title="Date of price check"
-                    >
-                      {formatDate(camp.priceCheckedDate)}
-                    </small>
                   </div>
-                );
-              })}
-            </div>
+                </div>
+              );
+            })}
           </div>
         )}
       </div>
