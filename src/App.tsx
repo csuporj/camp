@@ -1,5 +1,13 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
-import { MapContainer, TileLayer, Marker, Tooltip, Popup, useMapEvents } from 'react-leaflet';
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  Tooltip,
+  Popup,
+  LayersControl,
+  useMapEvents,
+} from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './App.css';
@@ -16,8 +24,8 @@ interface Camping {
 }
 
 const EUROPE_BOUNDS = L.latLngBounds(
-  L.latLng(36.8, -9.8), // South-West (Portugal)
-  L.latLng(48.5, 30.0)  // North-East (Romania)
+  L.latLng(36.8, -9.8),
+  L.latLng(48.5, 30.0)
 );
 
 function formatDate(dateString: string): string {
@@ -60,23 +68,22 @@ function BoundsTracker({
 const iconCache = new Map<number, L.DivIcon>();
 
 function getPriceIcon(price: number): L.DivIcon {
-  const rounded = Math.round(price);
-  let icon = iconCache.get(rounded);
+  let icon = iconCache.get(price);
   if (!icon) {
     icon = L.divIcon({
       className: '',
-      html: `<div class="price-badge">${rounded}</div>`,
+      html: `<div class="price-badge">${price}</div>`,
       iconSize: L.point(38, 26),
       iconAnchor: L.point(19, 13),
     });
-    iconCache.set(rounded, icon);
+    iconCache.set(price, icon);
   }
   return icon;
 }
 
 function getMarkerZIndex(price: number, isHighlighted: boolean): number {
   if (isHighlighted) return 100000;
-  return (35 - Math.round(price)) * 1000;
+  return (35 - price) * 1000;
 }
 
 export default function App() {
@@ -86,7 +93,6 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const markerRefs = useRef<Record<number, L.Marker | null>>({});
 
-  // Render most expensive first so cheapest is painted last (on top) in DOM order
   const campings: Camping[] = useMemo(
     () => [...campingsData].sort((a, b) => b.price - a.price),
     []
@@ -152,10 +158,37 @@ export default function App() {
           boundsOptions={{ padding: [20, 20] }}
           style={{ height: '100%', width: '100%' }}
         >
-          <TileLayer
-            attribution='&copy; <a href="https://openstreetmap.org">OpenStreetMap</a>'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          />
+          <LayersControl position="topright">
+            <LayersControl.BaseLayer checked name="Standard">
+              <TileLayer
+                attribution='&copy; <a href="https://openstreetmap.org">OpenStreetMap</a>'
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              />
+            </LayersControl.BaseLayer>
+
+            <LayersControl.BaseLayer name="Hiking / Topo">
+              <TileLayer
+                attribution='&copy; <a href="https://opentopomap.org">OpenTopoMap</a>'
+                url="https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png"
+                maxZoom={17}
+              />
+            </LayersControl.BaseLayer>
+
+            <LayersControl.BaseLayer name="Satellite">
+              <TileLayer
+                attribution="Tiles &copy; Esri"
+                url="http://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+              />
+            </LayersControl.BaseLayer>
+
+            <LayersControl.Overlay name="Hiking Trails">
+              <TileLayer
+                attribution='&copy; <a href="https://waymarkedtrails.org">Waymarked Trails</a>'
+                url="https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png"
+              />
+            </LayersControl.Overlay>
+          </LayersControl>
+
           <BoundsTracker onBoundsChange={handleBoundsChange} onMapClick={handleMapClick} />
 
           {campings.map((camp) => {
@@ -191,7 +224,7 @@ export default function App() {
                   <div>
                     <strong>{camp.name}</strong>
                     <div>
-                      Price for one person with small tent: {Math.round(camp.price)} €
+                      Price for one person with small tent: {camp.price} €
                     </div>
                     <div className="text-body-secondary small">
                       Website checked: {formatDate(camp.priceCheckedDate)}
@@ -269,7 +302,7 @@ export default function App() {
                       className="text-nowrap text-body-secondary"
                       style={{ fontVariantNumeric: 'tabular-nums' }}
                     >
-                      {Math.round(camp.price)} €
+                      {camp.price} €
                     </span>
                   </div>
                 </div>
