@@ -48,9 +48,11 @@ function normalizeText(text: string): string {
 function BoundsTracker({
   onBoundsChange,
   onMapClick,
+  onMapReady,
 }: {
   onBoundsChange: (bounds: L.LatLngBounds) => void;
   onMapClick: () => void;
+  onMapReady: (map: L.Map) => void;
 }) {
   const map = useMapEvents({
     moveend: () => onBoundsChange(map.getBounds()),
@@ -59,8 +61,9 @@ function BoundsTracker({
   });
 
   useEffect(() => {
+    onMapReady(map);
     onBoundsChange(map.getBounds());
-  }, [map, onBoundsChange]);
+  }, [map, onBoundsChange, onMapReady]);
 
   return null;
 }
@@ -91,6 +94,7 @@ export default function App() {
   const [hoveredId, setHoveredId] = useState<number | null>(null);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const mapRef = useRef<L.Map | null>(null);
   const markerRefs = useRef<Record<number, L.Marker | null>>({});
 
   const campings: Camping[] = useMemo(
@@ -104,6 +108,10 @@ export default function App() {
 
   const handleMapClick = useCallback(() => {
     setSelectedId(null);
+  }, []);
+
+  const handleMapReady = useCallback((map: L.Map) => {
+    mapRef.current = map;
   }, []);
 
   useEffect(() => {
@@ -150,6 +158,22 @@ export default function App() {
     }
   };
 
+  const handleFocusFromList = (camp: Camping) => {
+    const map = mapRef.current;
+    const marker = markerRefs.current[camp.id];
+    if (!map || !marker) return;
+
+    const target = marker.getLatLng();
+    const targetZoom = map.getZoom();
+    if (map.getCenter().equals(target) && map.getZoom() === targetZoom) {
+      marker.openPopup();
+      return;
+    }
+
+    map.once('moveend', () => marker.openPopup());
+    map.flyTo(target, targetZoom, { duration: 0.6 });
+  };
+
   return (
     <div className="app-shell bg-white min-vh-100 pb-4">
       <div className="camp-map-layout">
@@ -190,7 +214,11 @@ export default function App() {
             </LayersControl.Overlay>
           </LayersControl>
 
-          <BoundsTracker onBoundsChange={handleBoundsChange} onMapClick={handleMapClick} />
+          <BoundsTracker
+            onBoundsChange={handleBoundsChange}
+            onMapClick={handleMapClick}
+            onMapReady={handleMapReady}
+          />
 
           {visibleCampings.map((camp) => {
             const isHighlighted = camp.id === hoveredId || camp.id === selectedId;
@@ -293,6 +321,7 @@ export default function App() {
                     onMouseEnter={() => setHoveredId(camp.id)}
                     onMouseLeave={() => setHoveredId(null)}
                     onClick={() => handleSelectFromList(camp)}
+                    onDoubleClick={() => handleFocusFromList(camp)}
                   >
                     <div className="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
                       <span className="text-truncate" title={camp.name}>

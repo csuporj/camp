@@ -138,7 +138,7 @@
 
   .camp-map-layout {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 2fr) minmax(0, min(33.333vw, 500px));
     height: 100vh;
     height: 100dvh;
   }
