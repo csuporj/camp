@@ -27,6 +27,7 @@ const EUROPE_BOUNDS = L.latLngBounds(
   L.latLng(36.8, -9.8),
   L.latLng(48.5, 30.0)
 );
+const INITIAL_BOUNDS_OPTIONS: L.FitBoundsOptions = { padding: [20, 20] };
 
 function formatDate(dateString: string): string {
   const [year, month, day] = dateString.split('-').map(Number);
@@ -180,7 +181,7 @@ export default function App() {
         <div className="map-wrapper">
           <MapContainer
             bounds={EUROPE_BOUNDS}
-            boundsOptions={{ padding: [20, 20] }}
+            boundsOptions={INITIAL_BOUNDS_OPTIONS}
             style={{ height: '100%', width: '100%' }}
           >
           <LayersControl position="topright">
@@ -278,6 +279,17 @@ export default function App() {
             );
             })}
           </MapContainer>
+          <button
+            type="button"
+            className="btn btn-light map-reset-button"
+            onClick={() =>
+              mapRef.current?.fitBounds(EUROPE_BOUNDS, INITIAL_BOUNDS_OPTIONS)
+            }
+            aria-label="Reset map zoom"
+            title="Reset map zoom"
+          >
+            Reset zoom
+          </button>
         </div>
 
         <div className="container-fluid mt-2 px-2 camping-list-panel">
