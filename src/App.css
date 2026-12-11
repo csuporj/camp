@@ -21,6 +21,22 @@
   background-color: #0d6efd;
 }
 
+.camping-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 410px), 1fr));
+  gap: 0.5rem;
+}
+
+.camping-search-slot {
+  width: min(100%, 410px);
+  justify-self: center;
+}
+
+.search-box {
+  border-radius: var(--bs-border-radius);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1), 0 -1px 3px rgba(0, 0, 0, 0.06);
+}
+
 .camping-card {
   background-color: #fafafa;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1), 0 -1px 3px rgba(0, 0, 0, 0.06);

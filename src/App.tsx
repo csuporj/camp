@@ -196,25 +196,27 @@ export default function App() {
       </div>
 
       <div className="container-fluid mt-2 px-3">
-        <div className="mx-auto mb-2" style={{ maxWidth: '340px' }}>
-          <div className="input-group input-group-sm">
-            <input
-              type="text"
-              className="form-control"
-              placeholder="Search camping by name..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                className="btn btn-outline-secondary"
-                onClick={() => setSearchQuery('')}
-                aria-label="Clear search"
-              >
-                ×
-              </button>
-            )}
+        <div className="camping-grid mb-2">
+          <div className="camping-search-slot">
+            <div className="input-group search-box">
+              <input
+                type="text"
+                className="form-control"
+                placeholder="Search..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  className="btn btn-outline-secondary"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search"
+                >
+                  ×
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
@@ -225,32 +227,31 @@ export default function App() {
               : 'No campings visible in the current map area.'}
           </p>
         ) : (
-          <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-2 justify-content-center">
+          <div className="camping-grid">
             {visibleCampings.map((camp) => {
               const isSelected = camp.id === selectedId;
               return (
-                <div key={camp.id} className="col">
-                  <div
-                    className={`card border-0 h-100 camping-card ${
-                      isSelected ? 'bg-primary-subtle' : ''
-                    }`}
-                    style={{ cursor: 'pointer' }}
-                    onMouseEnter={() => setHoveredId(camp.id)}
-                    onMouseLeave={() => setHoveredId(null)}
-                    onClick={() => handleSelectFromList(camp)}
-                  >
-                    <div className="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
-                      <span className="text-truncate" title={camp.name}>
-                        {camp.name}
-                      </span>
+                <div
+                  key={camp.id}
+                  className={`card border-0 h-100 camping-card ${
+                    isSelected ? 'bg-primary-subtle' : ''
+                  }`}
+                  style={{ cursor: 'pointer' }}
+                  onMouseEnter={() => setHoveredId(camp.id)}
+                  onMouseLeave={() => setHoveredId(null)}
+                  onClick={() => handleSelectFromList(camp)}
+                >
+                  <div className="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+                    <span className="text-truncate" title={camp.name}>
+                      {camp.name}
+                    </span>
 
-                      <span
-                        className="text-nowrap text-body-secondary"
-                        style={{ fontVariantNumeric: 'tabular-nums' }}
-                      >
-                        {Math.round(camp.price)} €
-                      </span>
-                    </div>
+                    <span
+                      className="text-nowrap text-body-secondary"
+                      style={{ fontVariantNumeric: 'tabular-nums' }}
+                    >
+                      {Math.round(camp.price)} €
+                    </span>
                   </div>
                 </div>
               );
