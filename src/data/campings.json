@@ -5,7 +5,8 @@
     "lat": 46.7215,
     "lng": 23.5682,
     "price": 45,
-    "priceCheckedDate": "2026-06-15"
+    "priceCheckedDate": "2026-06-15",
+    "website": "https://example.com"
   },
   {
     "id": "2",
@@ -13,7 +14,8 @@
     "lat": 46.5642,
     "lng": 23.6791,
     "price": 35,
-    "priceCheckedDate": "2026-07-02"
+    "priceCheckedDate": "2026-07-02",
+    "website": "https://example.com"
   },
   {
     "id": "3",
