@@ -375,7 +375,9 @@ export default function App() {
             aria-label="Reset map zoom"
             title="Reset map zoom"
           >
-            Reset zoom
+            Reset
+            <br />
+            zoom
           </button>
         </div>
 
@@ -429,7 +431,7 @@ export default function App() {
                     onClick={() => handleSelectFromList(camp)}
                     onDoubleClick={() => handleFocusFromList(camp)}
                   >
-                    <div className="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+                    <div className="card-body py-1 px-3 d-flex align-items-center justify-content-between gap-2">
                       <span className="text-truncate" title={camp.name}>
                         {camp.name}
                       </span>
