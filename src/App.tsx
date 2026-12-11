@@ -6,7 +6,7 @@ import './App.css';
 import campingsData from './data/campings.json';
 
 interface Camping {
-  id: string;
+  id: number;
   name: string;
   lat: number;
   lng: number;
@@ -14,6 +14,11 @@ interface Camping {
   priceCheckedDate: string;
   website?: string;
 }
+
+const EUROPE_BOUNDS = L.latLngBounds(
+  L.latLng(36.8, -9.8), // South-West (Portugal)
+  L.latLng(48.5, 30.0)  // North-East (Romania)
+);
 
 function formatDate(dateString: string): string {
   const [year, month, day] = dateString.split('-').map(Number);
@@ -71,10 +76,10 @@ function getPriceIcon(price: number): L.DivIcon {
 
 export default function App() {
   const [bounds, setBounds] = useState<L.LatLngBounds | null>(null);
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [hoveredId, setHoveredId] = useState<number | null>(null);
+  const [selectedId, setSelectedId] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const markerRefs = useRef<Record<string, L.Marker | null>>({});
+  const markerRefs = useRef<Record<number, L.Marker | null>>({});
   const campings: Camping[] = campingsData;
 
   const handleBoundsChange = useCallback((newBounds: L.LatLngBounds) => {
@@ -133,8 +138,8 @@ export default function App() {
     <div className="bg-white min-vh-100 pb-4">
       <div className="map-wrapper">
         <MapContainer
-          center={L.latLng(46.65, 23.58)}
-          zoom={10}
+          bounds={EUROPE_BOUNDS}
+          boundsOptions={{ padding: [20, 20] }}
           style={{ height: '100%', width: '100%' }}
         >
           <TileLayer
