@@ -253,7 +253,7 @@ export default function App() {
                   <div>
                     <strong>{camp.name}</strong>
                     <div>
-                      Price for one person with small tent: {camp.price} €
+                      Price for one person with a small tent: {camp.price} €
                     </div>
                     <div className="text-body-secondary small">
                       Website checked: {formatDate(camp.priceCheckedDate)}
