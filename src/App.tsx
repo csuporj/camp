@@ -26,7 +26,7 @@ interface Camping {
 
 const EUROPE_BOUNDS = L.latLngBounds(
   L.latLng(36.8, -9.8),
-  L.latLng(48.5, 30.0)
+  L.latLng(47.5, 19.04)
 );
 const INITIAL_BOUNDS_OPTIONS: L.FitBoundsOptions = { padding: [20, 20] };
 const POPUP_CLOSE_ANIMATION_MS = 200;
