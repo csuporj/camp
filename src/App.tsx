@@ -1,5 +1,5 @@
-import { useState, useMemo, useCallback, useEffect } from 'react';
-import { MapContainer, TileLayer, Marker, Tooltip, useMapEvents } from 'react-leaflet';
+import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
+import { MapContainer, TileLayer, Marker, Tooltip, Popup, useMapEvents, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './App.css';
@@ -25,10 +25,17 @@ function formatDate(dateString: string): string {
   });
 }
 
-function BoundsTracker({ onBoundsChange }: { onBoundsChange: (bounds: L.LatLngBounds) => void }) {
+function BoundsTracker({
+  onBoundsChange,
+  onMapClick,
+}: {
+  onBoundsChange: (bounds: L.LatLngBounds) => void;
+  onMapClick: () => void;
+}) {
   const map = useMapEvents({
     moveend: () => onBoundsChange(map.getBounds()),
     zoomend: () => onBoundsChange(map.getBounds()),
+    click: () => onMapClick(),
   });
 
   useEffect(() => {
@@ -38,27 +45,67 @@ function BoundsTracker({ onBoundsChange }: { onBoundsChange: (bounds: L.LatLngBo
   return null;
 }
 
-function createPriceIcon(price: number, isHighlighted: boolean, hasWebsite: boolean) {
-  const classes = ['price-badge'];
-  if (isHighlighted) classes.push('highlighted');
-  if (!hasWebsite) classes.push('no-link');
+function PanToTarget({ target }: { target: { lat: number; lng: number; seq: number } | null }) {
+  const map = useMap();
 
-  return L.divIcon({
-    className: '',
-    html: `<div class="${classes.join(' ')}">${Math.round(price)}</div>`,
-    iconSize: L.point(38, 26),
-    iconAnchor: L.point(19, 13),
-  });
+  useEffect(() => {
+    if (target) {
+      map.panTo(L.latLng(target.lat, target.lng), { animate: true });
+    }
+  }, [target, map]);
+
+  return null;
+}
+
+const iconCache = new Map<number, L.DivIcon>();
+
+function getPriceIcon(price: number): L.DivIcon {
+  const rounded = Math.round(price);
+  let icon = iconCache.get(rounded);
+  if (!icon) {
+    icon = L.divIcon({
+      className: '',
+      html: `<div class="price-badge">${rounded}</div>`,
+      iconSize: L.point(38, 26),
+      iconAnchor: L.point(19, 13),
+    });
+    iconCache.set(rounded, icon);
+  }
+  return icon;
 }
 
 export default function App() {
   const [bounds, setBounds] = useState<L.LatLngBounds | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [panTarget, setPanTarget] = useState<{ lat: number; lng: number; seq: number } | null>(null);
+  const rowRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const markerRefs = useRef<Record<string, L.Marker | null>>({});
   const campings: Camping[] = campingsData;
 
   const handleBoundsChange = useCallback((newBounds: L.LatLngBounds) => {
     setBounds(newBounds);
   }, []);
+
+  const handleMapClick = useCallback(() => {
+    setSelectedId(null);
+  }, []);
+
+  useEffect(() => {
+    for (const camp of campings) {
+      const marker = markerRefs.current[camp.id];
+      const el = marker?.getElement();
+      const badge = el?.querySelector('.price-badge');
+      const isHighlighted = camp.id === hoveredId || camp.id === selectedId;
+
+      if (badge) {
+        badge.classList.toggle('highlighted', isHighlighted);
+      }
+      if (marker) {
+        marker.setZIndexOffset(isHighlighted ? 1000 : 0);
+      }
+    }
+  }, [campings, hoveredId, selectedId]);
 
   const visibleCampings = useMemo(() => {
     const filtered = bounds
@@ -73,6 +120,27 @@ export default function App() {
     });
   }, [campings, bounds]);
 
+  const handleSelectFromMap = (camp: Camping) => {
+    setSelectedId(camp.id);
+    const rowEl = rowRefs.current[camp.id];
+    if (rowEl) {
+      const rect = rowEl.getBoundingClientRect();
+      const isOffScreen = rect.top < 0 || rect.bottom > window.innerHeight;
+      if (isOffScreen) {
+        rowEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+  };
+
+  const handleSelectFromList = (camp: Camping) => {
+    setSelectedId(camp.id);
+    setPanTarget((prev) => ({
+      lat: camp.lat,
+      lng: camp.lng,
+      seq: (prev?.seq ?? 0) + 1,
+    }));
+  };
+
   return (
     <div className="app-container">
       <div className="map-wrapper">
@@ -85,26 +153,25 @@ export default function App() {
             attribution='&copy; <a href="https://openstreetmap.org">OpenStreetMap</a>'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
-          <BoundsTracker onBoundsChange={handleBoundsChange} />
+          <BoundsTracker onBoundsChange={handleBoundsChange} onMapClick={handleMapClick} />
+          <PanToTarget target={panTarget} />
 
-          {campings.map((camp) => {
-            const isHighlighted = camp.id === hoveredId;
-            const hasWebsite = Boolean(camp.website);
-            return (
-              <Marker
-                key={camp.id}
-                position={L.latLng(camp.lat, camp.lng)}
-                icon={createPriceIcon(camp.price, isHighlighted, hasWebsite)}
-                interactive={true}
-                zIndexOffset={isHighlighted ? 1000 : 0}
-                eventHandlers={{
-                  click: () => {
-                    if (camp.website) {
-                      window.open(camp.website, '_blank', 'noopener,noreferrer');
-                    }
-                  },
-                }}
-              >
+          {campings.map((camp) => (
+            <Marker
+              key={camp.id}
+              ref={(m) => {
+                markerRefs.current[camp.id] = m;
+              }}
+              position={L.latLng(camp.lat, camp.lng)}
+              icon={getPriceIcon(camp.price)}
+              eventHandlers={{
+                click: () => handleSelectFromMap(camp),
+                popupclose: () => {
+                  setSelectedId((prev) => (prev === camp.id ? null : prev));
+                },
+              }}
+            >
+              {selectedId === null && (
                 <Tooltip direction="top" offset={L.point(0, -14)}>
                   <strong>{camp.name}</strong>
                   <br />
@@ -112,9 +179,29 @@ export default function App() {
                   <br />
                   Checked: {formatDate(camp.priceCheckedDate)}
                 </Tooltip>
-              </Marker>
-            );
-          })}
+              )}
+
+              <Popup offset={L.point(0, -10)} autoPan={false}>
+                <div className="camping-popup">
+                  <strong>{camp.name}</strong>
+                  <div>
+                    Price (one person with small tent): <b>{Math.round(camp.price)} €</b>
+                  </div>
+                  <div className="popup-date">Checked: {formatDate(camp.priceCheckedDate)}</div>
+                  {camp.website && (
+                    <a
+                      href={camp.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="popup-link"
+                    >
+                      Open website ↗
+                    </a>
+                  )}
+                </div>
+              </Popup>
+            </Marker>
+          ))}
         </MapContainer>
       </div>
 
@@ -125,33 +212,45 @@ export default function App() {
               No campings visible in the current map area. Pan or zoom out to see more.
             </div>
           ) : (
-            visibleCampings.map((camp) => (
-              <div
-                key={camp.id}
-                className="camping-row"
-                onMouseEnter={() => setHoveredId(camp.id)}
-                onMouseLeave={() => setHoveredId(null)}
-              >
-                <div className="camping-price-cell">
-                  <span className="camping-price-pill">{Math.round(camp.price)} €</span>
-                </div>
+            visibleCampings.map((camp) => {
+              const isSelected = camp.id === selectedId;
+              return (
+                <div
+                  key={camp.id}
+                  ref={(el) => {
+                    rowRefs.current[camp.id] = el;
+                  }}
+                  className={isSelected ? 'camping-row selected' : 'camping-row'}
+                  onMouseEnter={() => setHoveredId(camp.id)}
+                  onMouseLeave={() => setHoveredId(null)}
+                  onClick={() => handleSelectFromList(camp)}
+                >
+                  <div className="camping-price-cell">
+                    <span className="camping-price-pill">{Math.round(camp.price)} €</span>
+                  </div>
 
-                <div className="camping-name" title={camp.name}>
-                  {camp.website ? (
-                    <a href={camp.website} target="_blank" rel="noopener noreferrer">
+                  <div className="camping-name" title={camp.name}>
+                    {camp.website ? (
+                      <a
+                        href={camp.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <span className="camping-name-text">{camp.name}</span>
+                        <span className="external-icon" aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
                       <span className="camping-name-text">{camp.name}</span>
-                      <span className="external-icon" aria-hidden="true">↗</span>
-                    </a>
-                  ) : (
-                    <span className="camping-name-text">{camp.name}</span>
-                  )}
-                </div>
+                    )}
+                  </div>
 
-                <div className="camping-checked" title="Date of price check">
-                  {formatDate(camp.priceCheckedDate)}
+                  <div className="camping-checked" title="Date of price check">
+                    {formatDate(camp.priceCheckedDate)}
+                  </div>
                 </div>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
       </div>
