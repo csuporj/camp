@@ -25,6 +25,13 @@ function formatDate(dateString: string): string {
   });
 }
 
+function normalizeText(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
 function BoundsTracker({
   onBoundsChange,
   onMapClick,
@@ -78,6 +85,7 @@ export default function App() {
   const [bounds, setBounds] = useState<L.LatLngBounds | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
   const [panTarget, setPanTarget] = useState<{ lat: number; lng: number; seq: number } | null>(null);
   const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const markerRefs = useRef<Record<string, L.Marker | null>>({});
@@ -108,9 +116,12 @@ export default function App() {
   }, [campings, hoveredId, selectedId]);
 
   const visibleCampings = useMemo(() => {
-    const filtered = bounds
-      ? campings.filter((c) => bounds.contains(L.latLng(c.lat, c.lng)))
-      : campings;
+    const trimmed = searchQuery.trim();
+    const filtered = trimmed
+      ? campings.filter((c) => normalizeText(c.name).includes(normalizeText(trimmed)))
+      : bounds
+        ? campings.filter((c) => bounds.contains(L.latLng(c.lat, c.lng)))
+        : campings;
 
     return [...filtered].sort((a, b) => {
       if (a.price !== b.price) {
@@ -118,7 +129,7 @@ export default function App() {
       }
       return a.name.localeCompare(b.name);
     });
-  }, [campings, bounds]);
+  }, [campings, bounds, searchQuery]);
 
   const handleSelectFromMap = (camp: Camping) => {
     setSelectedId(camp.id);
@@ -212,12 +223,36 @@ export default function App() {
       </div>
 
       <div className="container-fluid mt-2 px-3">
+        <div className="mx-auto mb-2" style={{ maxWidth: '340px' }}>
+          <div className="input-group input-group-sm">
+            <input
+              type="text"
+              className="form-control"
+              placeholder="Search camping by name..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                className="btn btn-outline-secondary"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+              >
+                ×
+              </button>
+            )}
+          </div>
+        </div>
+
         {visibleCampings.length === 0 ? (
           <p className="text-center text-body-secondary my-3">
-            No campings visible in the current map area.
+            {searchQuery.trim()
+              ? 'No campings match your search.'
+              : 'No campings visible in the current map area.'}
           </p>
         ) : (
-          <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-2">
+          <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-2 justify-content-center">
             {visibleCampings.map((camp) => {
               const isSelected = camp.id === selectedId;
               return (
@@ -226,7 +261,7 @@ export default function App() {
                     ref={(el) => {
                       cardRefs.current[camp.id] = el;
                     }}
-                    className={`card h-100 camping-card ${
+                    className={`card h-100 shadow-sm camping-card ${
                       isSelected ? 'border-primary bg-primary-subtle' : ''
                     }`}
                     style={{ cursor: 'pointer' }}
