@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
-import { MapContainer, TileLayer, Marker, Tooltip, Popup, useMapEvents, useMap } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Tooltip, Popup, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './App.css';
@@ -52,18 +52,6 @@ function BoundsTracker({
   return null;
 }
 
-function PanToTarget({ target }: { target: { lat: number; lng: number; seq: number } | null }) {
-  const map = useMap();
-
-  useEffect(() => {
-    if (target) {
-      map.panTo(L.latLng(target.lat, target.lng), { animate: true });
-    }
-  }, [target, map]);
-
-  return null;
-}
-
 const iconCache = new Map<number, L.DivIcon>();
 
 function getPriceIcon(price: number): L.DivIcon {
@@ -86,8 +74,6 @@ export default function App() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const [panTarget, setPanTarget] = useState<{ lat: number; lng: number; seq: number } | null>(null);
-  const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const markerRefs = useRef<Record<string, L.Marker | null>>({});
   const campings: Camping[] = campingsData;
 
@@ -133,23 +119,10 @@ export default function App() {
 
   const handleSelectFromMap = (camp: Camping) => {
     setSelectedId(camp.id);
-    const cardEl = cardRefs.current[camp.id];
-    if (cardEl) {
-      const rect = cardEl.getBoundingClientRect();
-      const isOffScreen = rect.top < 0 || rect.bottom > window.innerHeight;
-      if (isOffScreen) {
-        cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    }
   };
 
   const handleSelectFromList = (camp: Camping) => {
     setSelectedId(camp.id);
-    setPanTarget((prev) => ({
-      lat: camp.lat,
-      lng: camp.lng,
-      seq: (prev?.seq ?? 0) + 1,
-    }));
     const marker = markerRefs.current[camp.id];
     if (marker) {
       marker.openPopup();
@@ -169,7 +142,6 @@ export default function App() {
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
           <BoundsTracker onBoundsChange={handleBoundsChange} onMapClick={handleMapClick} />
-          <PanToTarget target={panTarget} />
 
           {campings.map((camp) => (
             <Marker
@@ -254,9 +226,6 @@ export default function App() {
               return (
                 <div key={camp.id} className="col">
                   <div
-                    ref={(el) => {
-                      cardRefs.current[camp.id] = el;
-                    }}
                     className={`card border-0 h-100 camping-card ${
                       isSelected ? 'bg-primary-subtle' : ''
                     }`}

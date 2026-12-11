@@ -1,16 +1,16 @@
 [
   {
     "id": "1",
-    "name": "Făget Forest Camp",
+    "name": "Camping Făget",
     "lat": 46.7215,
     "lng": 23.5682,
-    "price": 20,
+    "price": 18,
     "priceCheckedDate": "2026-06-15",
     "website": "https://example.com"
   },
   {
     "id": "2",
-    "name": "Cheile Turzii Base",
+    "name": "Cheile Turzii Camping",
     "lat": 46.5642,
     "lng": 23.6791,
     "price": 12,
@@ -19,11 +19,12 @@
   },
   {
     "id": "3",
-    "name": "Apuseni Pine Meadow",
-    "lat": 46.6120,
-    "lng": 23.4850,
-    "price": 30,
-    "priceCheckedDate": "2026-05-20"
+    "name": "Camping Eldorado Gilău",
+    "lat": 46.7558,
+    "lng": 23.3685,
+    "price": 20,
+    "priceCheckedDate": "2026-05-20",
+    "website": "https://example.com"
   },
   {
     "id": "4",
@@ -32,6 +33,232 @@
     "lng": 23.3850,
     "price": 9,
     "priceCheckedDate": "2026-12-11",
+    "website": "https://example.com"
+  },
+  {
+    "id": "5",
+    "name": "Camping Salina Turda",
+    "lat": 46.5885,
+    "lng": 23.7812,
+    "price": 22,
+    "priceCheckedDate": "2026-08-10",
+    "website": "https://example.com"
+  },
+  {
+    "id": "6",
+    "name": "Rimetea Piatra Secuiului Camp",
+    "lat": 46.4532,
+    "lng": 23.5674,
+    "price": 14,
+    "priceCheckedDate": "2026-07-19",
+    "website": "https://example.com"
+  },
+  {
+    "id": "7",
+    "name": "Camping Colțești",
+    "lat": 46.4218,
+    "lng": 23.5605,
+    "price": 12,
+    "priceCheckedDate": "2026-06-28"
+  },
+  {
+    "id": "8",
+    "name": "Camping Băișoara Munte",
+    "lat": 46.5350,
+    "lng": 23.3210,
+    "price": 15,
+    "priceCheckedDate": "2026-07-05",
+    "website": "https://example.com"
+  },
+  {
+    "id": "9",
+    "name": "Lacul Tarnița View Camp",
+    "lat": 46.7290,
+    "lng": 23.2750,
+    "price": 18,
+    "priceCheckedDate": "2026-08-01"
+  },
+  {
+    "id": "10",
+    "name": "Camping Beliș Fântânele",
+    "lat": 46.6820,
+    "lng": 23.0280,
+    "price": 16,
+    "priceCheckedDate": "2026-07-22",
+    "website": "https://example.com"
+  },
+  {
+    "id": "11",
+    "name": "Mărișel Plateau Camp",
+    "lat": 46.6695,
+    "lng": 23.1120,
+    "price": 12,
+    "priceCheckedDate": "2026-06-11"
+  },
+  {
+    "id": "12",
+    "name": "Camping Răchițele Waterfall",
+    "lat": 46.7050,
+    "lng": 22.8950,
+    "price": 10,
+    "priceCheckedDate": "2026-08-14",
+    "website": "https://example.com"
+  },
+  {
+    "id": "13",
+    "name": "Stâna de Vale Forest Camp",
+    "lat": 46.6880,
+    "lng": 22.6210,
+    "price": 14,
+    "priceCheckedDate": "2026-07-30"
+  },
+  {
+    "id": "14",
+    "name": "Camping Padiș Glade",
+    "lat": 46.5975,
+    "lng": 22.7310,
+    "price": 8,
+    "priceCheckedDate": "2026-08-03"
+  },
+  {
+    "id": "15",
+    "name": "Camping Boga Valley",
+    "lat": 46.6050,
+    "lng": 22.6580,
+    "price": 13,
+    "priceCheckedDate": "2026-07-12",
+    "website": "https://example.com"
+  },
+  {
+    "id": "16",
+    "name": "Arieșeni Vârtop Camp",
+    "lat": 46.4765,
+    "lng": 22.7580,
+    "price": 15,
+    "priceCheckedDate": "2026-06-19",
+    "website": "https://example.com"
+  },
+  {
+    "id": "17",
+    "name": "Gârda de Sus Riverside",
+    "lat": 46.4550,
+    "lng": 22.8250,
+    "price": 11,
+    "priceCheckedDate": "2026-07-08"
+  },
+  {
+    "id": "18",
+    "name": "Albac Apuseni Camp",
+    "lat": 46.4490,
+    "lng": 22.9620,
+    "price": 12,
+    "priceCheckedDate": "2026-06-25",
+    "website": "https://example.com"
+  },
+  {
+    "id": "19",
+    "name": "Camping Roșia Montană",
+    "lat": 46.3080,
+    "lng": 23.1280,
+    "price": 10,
+    "priceCheckedDate": "2026-08-09"
+  },
+  {
+    "id": "20",
+    "name": "Cheile Aiudului Camp",
+    "lat": 46.3420,
+    "lng": 23.5950,
+    "price": 11,
+    "priceCheckedDate": "2026-07-15",
+    "website": "https://example.com"
+  },
+  {
+    "id": "21",
+    "name": "Camping Alba Iulia Citadel",
+    "lat": 46.0710,
+    "lng": 23.5620,
+    "price": 24,
+    "priceCheckedDate": "2026-08-18",
+    "website": "https://example.com"
+  },
+  {
+    "id": "22",
+    "name": "Camping Aurel Vlaicu",
+    "lat": 45.9085,
+    "lng": 23.2750,
+    "price": 19,
+    "priceCheckedDate": "2026-07-27",
+    "website": "https://example.com"
+  },
+  {
+    "id": "23",
+    "name": "Camping Saliste Sibiu",
+    "lat": 45.7950,
+    "lng": 23.8860,
+    "price": 21,
+    "priceCheckedDate": "2026-08-05",
+    "website": "https://example.com"
+  },
+  {
+    "id": "24",
+    "name": "Camping Ananas Cisnădioara",
+    "lat": 45.7045,
+    "lng": 24.1120,
+    "price": 23,
+    "priceCheckedDate": "2026-08-12",
+    "website": "https://example.com"
+  },
+  {
+    "id": "25",
+    "name": "Camping Dealu Frumos",
+    "lat": 45.9820,
+    "lng": 24.6950,
+    "price": 16,
+    "priceCheckedDate": "2026-07-04"
+  },
+  {
+    "id": "26",
+    "name": "Camping Biertan Fortified",
+    "lat": 46.1350,
+    "lng": 24.5210,
+    "price": 17,
+    "priceCheckedDate": "2026-06-30",
+    "website": "https://example.com"
+  },
+  {
+    "id": "27",
+    "name": "Camping Aquaris Sighișoara",
+    "lat": 46.2220,
+    "lng": 24.7890,
+    "price": 25,
+    "priceCheckedDate": "2026-08-20",
+    "website": "https://example.com"
+  },
+  {
+    "id": "28",
+    "name": "Camping Sovata Bear Lake",
+    "lat": 46.5980,
+    "lng": 25.0780,
+    "price": 26,
+    "priceCheckedDate": "2026-08-15",
+    "website": "https://example.com"
+  },
+  {
+    "id": "29",
+    "name": "Camping Praid Salt Mine",
+    "lat": 46.5510,
+    "lng": 25.1250,
+    "price": 18,
+    "priceCheckedDate": "2026-07-21",
+    "website": "https://example.com"
+  },
+  {
+    "id": "30",
+    "name": "Camping Vampire Bran",
+    "lat": 45.5215,
+    "lng": 25.3690,
+    "price": 28,
+    "priceCheckedDate": "2026-08-25",
     "website": "https://example.com"
   }
 ]
