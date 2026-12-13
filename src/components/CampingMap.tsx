@@ -81,8 +81,13 @@ function getPriceIcon(price: number): L.DivIcon {
   return icon;
 }
 
-function getMarkerZIndex(price: number, isHighlighted: boolean): number {
-  if (isHighlighted) return 100000;
+function getMarkerZIndex(
+  price: number,
+  isSelected: boolean,
+  isHovered: boolean
+): number {
+  if (isHovered) return 200000;
+  if (isSelected) return 100000;
   return (35 - price) * 1000;
 }
 
@@ -107,14 +112,17 @@ export default function CampingMap({
     for (const camping of campings) {
       const marker = markerRefs.current[camping.id];
       const badge = marker?.getElement()?.querySelector('.price-badge');
-      const isHighlighted =
-        camping.id === hoveredId || camping.id === selectedId;
+      const isHovered = camping.id === hoveredId;
+      const isSelected = camping.id === selectedId;
+      const isHighlighted = isHovered || isSelected;
 
       if (badge) {
         badge.classList.toggle('highlighted', isHighlighted);
       }
       if (marker) {
-        marker.setZIndexOffset(getMarkerZIndex(camping.price, isHighlighted));
+        marker.setZIndexOffset(
+          getMarkerZIndex(camping.price, isSelected, isHovered)
+        );
       }
     }
   }, [campings, hoveredId, markerRefs, selectedId]);
@@ -180,9 +188,13 @@ export default function CampingMap({
         />
 
         {visibleCampings.map((camping) => {
-          const isHighlighted =
-            camping.id === hoveredId || camping.id === selectedId;
-          const zIndexOffset = getMarkerZIndex(camping.price, isHighlighted);
+          const isHovered = camping.id === hoveredId;
+          const isSelected = camping.id === selectedId;
+          const zIndexOffset = getMarkerZIndex(
+            camping.price,
+            isSelected,
+            isHovered
+          );
 
           return (
             <Marker

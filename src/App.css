@@ -74,6 +74,10 @@
   background-color: #0d6efd;
 }
 
+.leaflet-tooltip-pane {
+  z-index: 750;
+}
+
 .leaflet-tooltip:empty {
   visibility: hidden;
 }
