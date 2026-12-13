@@ -6,7 +6,7 @@
     "lng": 6.9241,
     "price": 11,
     "priceCheckedDate": "2026-12-11",
-    "website": "http://camping-montets.com"
+    "website": "https://camping-montets.com/tarifs/"
   },
   {
     "id": 2,
@@ -15,7 +15,7 @@
     "lng": 6.9237,
     "price": 13,
     "priceCheckedDate": "2026-12-11",
-    "website": "https://campingchamonix.com"
+    "website": "https://www.campingchamonix.com/en/rates/"
   },
   {
     "id": 3,
@@ -24,7 +24,7 @@
     "lng": 6.7887,
     "price": 12,
     "priceCheckedDate": "2026-12-11",
-    "website": "http://camping-bellevue-leshouches.com"
+    "website": "https://camping-bellevue-leshouches.com/#tarifs"
   },
   {
     "id": 4,
@@ -33,7 +33,7 @@
     "lng": 6.6554,
     "price": 11,
     "priceCheckedDate": "2026-12-11",
-    "website": "https://mont-blanc-plage.net"
+    "website": "https://mont-blanc-plage.net/en/prices-services/"
   },
   {
     "id": 5,
@@ -42,7 +42,7 @@
     "lng": 6.7400,
     "price": 12,
     "priceCheckedDate": "2026-12-11",
-    "website": "https://canopee-camping.eu"
+    "website": "https://canopee-camping.eu/tarifs-camping-canopee-landry"
   },
   {
     "id": 6,
@@ -51,7 +51,7 @@
     "lng": 6.9219,
     "price": 12,
     "priceCheckedDate": "2026-12-11",
-    "website": "https://camping-de-tignes.com"
+    "website": "https://www.camping-de-tignes.com/en/pitches/"
   },
   {
     "id": 7,
@@ -60,7 +60,7 @@
     "lng": 6.9928,
     "price": 10,
     "priceCheckedDate": "2026-12-11",
-    "website": "http://free.fr"
+    "website": "http://campinglesrichardes.free.fr/Tarifs.html"
   },
   {
     "id": 8,
@@ -69,7 +69,7 @@
     "lng": 7.0227,
     "price": 9,
     "priceCheckedDate": "2026-12-11",
-    "website": "https://lagrangedutraverole.com"
+    "website": "https://lagrangedutraverole.com/camping/"
   },
   {
     "id": 9,
@@ -87,7 +87,7 @@
     "lng": 6.8733,
     "price": 12,
     "priceCheckedDate": "2026-12-11",
-    "website": "https://camping-les-balmasses.com"
+    "website": "https://camping-les-balmasses.com/tarifs/"
   },
   {
     "id": 11,
@@ -96,7 +96,7 @@
     "lng": 6.8084,
     "price": 13,
     "priceCheckedDate": "2026-12-11",
-    "website": "https://camping-lechenantier.com"
+    "website": "https://www.camping-lechenantier.com/#tarifs"
   },
   {
     "id": 12,
@@ -105,7 +105,7 @@
     "lng": 6.7996,
     "price": 8,
     "priceCheckedDate": "2026-12-11",
-    "website": "http://free.fr"
+    "website": "http://lelaisseraller.free.fr/tarifs.html"
   },
   {
     "id": 13,
@@ -114,7 +114,7 @@
     "lng": 6.6641,
     "price": 12,
     "priceCheckedDate": "2026-12-11",
-    "website": "https://camping-modane.com"
+    "website": "https://www.campingmodane.com/"
   },
   {
     "id": 14,
@@ -123,7 +123,7 @@
     "lng": -8.8136,
     "price": 10,
     "priceCheckedDate": "2026-12-11",
-    "website": "https://campingserrao.com"
+    "website": "https://campingserrao.com/precario/"
   },
   {
     "id": 15,
@@ -132,7 +132,7 @@
     "lng": -8.3516,
     "price": 11,
     "priceCheckedDate": "2026-12-11",
-    "website": "http://camping-armacao-pera.com"
+    "website": "https://camping-armacao-pera.com/new/prices.php"
   },
   {
     "id": 16,
@@ -141,7 +141,7 @@
     "lng": -8.2533,
     "price": 10,
     "priceCheckedDate": "2026-12-11",
-    "website": "https://campingalbufeira.pt"
+    "website": "https://www.campingalbufeira.pt/tabela-de-precos"
   },
   {
     "id": 17,
@@ -150,6 +150,6 @@
     "lng": -8.7328,
     "price": 11,
     "priceCheckedDate": "2026-12-11",
-    "website": "https://webnode.pt"
+    "website": "https://campingvilacha.webnode.pt/precario/"
   }
 ]
