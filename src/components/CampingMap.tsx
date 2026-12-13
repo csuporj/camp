@@ -246,19 +246,23 @@ export default function CampingMap({
           </Popup>
         )}
       </MapContainer>
-      <button
-        type="button"
-        className="btn btn-light map-reset-button"
-        onClick={() =>
-          mapRef.current?.fitBounds(EUROPE_BOUNDS, INITIAL_BOUNDS_OPTIONS)
-        }
-        aria-label="Reset map zoom"
-        title="Reset map zoom"
-      >
-        Reset
-        <br />
-        zoom
-      </button>
+      <div className="map-reset-control">
+        <button
+          type="button"
+          className="map-reset-button"
+          onClick={() =>
+            mapRef.current?.fitBounds(EUROPE_BOUNDS, INITIAL_BOUNDS_OPTIONS)
+          }
+          aria-label="Reset map zoom"
+          title="Reset map zoom"
+        >
+          <span className="map-reset-text">
+            Reset
+            <br />
+            zoom
+          </span>
+        </button>
+      </div>
     </div>
   );
 }
