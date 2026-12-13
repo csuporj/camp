@@ -132,15 +132,21 @@ export default function CampingMap({
     const map = mapRef.current;
     if (!map) return;
 
-    const updateMarkerPriorities = () => {
+    const applyMarkerPriorities = (zoomAnimation?: L.ZoomAnimEvent) => {
       const markerData = visibleCampings.flatMap((camping) => {
         const marker = markerRefs.current[camping.id];
         const element = marker?.getElement();
         if (!marker || !element) return [];
 
+        const layerY = zoomAnimation
+          ? map
+              .project(marker.getLatLng(), zoomAnimation.zoom)
+              .subtract(map.project(zoomAnimation.center, zoomAnimation.zoom))
+              .add(map.getSize().divideBy(2))
+              .round().y
+          : map.latLngToLayerPoint(marker.getLatLng()).y;
         const baseZIndex =
-          Math.round(map.latLngToLayerPoint(marker.getLatLng()).y) +
-          (35 - camping.price) * 1000;
+          layerY + (35 - camping.price) * 1000;
         const priority = getMarkerPriority(
           camping.id,
           hoveredCardId,
@@ -169,10 +175,16 @@ export default function CampingMap({
       }
     };
 
+    const updateMarkerPriorities = () => applyMarkerPriorities();
+    const updateMarkerPrioritiesDuringZoom = (event: L.ZoomAnimEvent) =>
+      applyMarkerPriorities(event);
+
     updateMarkerPriorities();
     map.on('moveend zoomend', updateMarkerPriorities);
+    map.on('zoomanim', updateMarkerPrioritiesDuringZoom);
     return () => {
       map.off('moveend zoomend', updateMarkerPriorities);
+      map.off('zoomanim', updateMarkerPrioritiesDuringZoom);
     };
   }, [
     focusedCardId,
