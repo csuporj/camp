@@ -180,10 +180,10 @@ export default function CampingMap({
       applyMarkerPriorities(event);
 
     updateMarkerPriorities();
-    map.on('moveend zoomend', updateMarkerPriorities);
+    map.on('move moveend zoomend', updateMarkerPriorities);
     map.on('zoomanim', updateMarkerPrioritiesDuringZoom);
     return () => {
-      map.off('moveend zoomend', updateMarkerPriorities);
+      map.off('move moveend zoomend', updateMarkerPriorities);
       map.off('zoomanim', updateMarkerPrioritiesDuringZoom);
     };
   }, [
