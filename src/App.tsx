@@ -98,6 +98,19 @@ export default function App() {
     }
   };
 
+  const focusCamping = (camping: Camping) => {
+    const map = mapRef.current;
+    const marker = markerRefs.current[camping.id];
+    if (!map || !marker) return;
+
+    const target = marker.getLatLng();
+    if (map.getCenter().equals(target)) {
+      return;
+    }
+
+    map.flyTo(target, map.getZoom(), { duration: 0.6 });
+  };
+
   const handleDoubleClickFromMap = (
     camping: Camping,
     event: L.LeafletMouseEvent
@@ -106,34 +119,16 @@ export default function App() {
     L.DomEvent.stopPropagation(event.originalEvent);
 
     selectCamping(camping);
-    const map = mapRef.current;
-    const marker = markerRefs.current[camping.id];
-    if (!map || !marker) return;
-
-    const target = marker.getLatLng();
-    if (map.getCenter().equals(target)) {
-      return;
-    }
-
-    map.flyTo(target, map.getZoom(), { duration: 0.6 });
-  };
-
-  const handleFocusFromList = (camping: Camping) => {
-    const map = mapRef.current;
-    const marker = markerRefs.current[camping.id];
-    if (!map || !marker) return;
-
-    const target = marker.getLatLng();
-    if (map.getCenter().equals(target)) {
-      return;
-    }
-
-    map.flyTo(target, map.getZoom(), { duration: 0.6 });
+    focusCamping(camping);
   };
 
   const handleSelectFromList = (camping: Camping) => {
     selectCamping(camping);
-    handleFocusFromList(camping);
+  };
+
+  const handleDoubleClickFromList = (camping: Camping) => {
+    selectCamping(camping);
+    focusCamping(camping);
   };
 
   const handleHoverEnd = (id: number) => {
@@ -177,6 +172,7 @@ export default function App() {
           onHoverStart={setHoveredId}
           onHoverEnd={handleHoverEnd}
           onSelect={handleSelectFromList}
+          onDoubleClick={handleDoubleClickFromList}
         />
       </div>
     </div>

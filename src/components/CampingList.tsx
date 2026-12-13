@@ -8,6 +8,7 @@ interface CampingListProps {
   onHoverStart: (id: number) => void;
   onHoverEnd: (id: number) => void;
   onSelect: (camping: Camping) => void;
+  onDoubleClick: (camping: Camping) => void;
 }
 
 export default function CampingList({
@@ -18,6 +19,7 @@ export default function CampingList({
   onHoverStart,
   onHoverEnd,
   onSelect,
+  onDoubleClick,
 }: CampingListProps) {
   return (
     <div className="container-fluid mt-2 px-2 camping-list-panel">
@@ -65,6 +67,7 @@ export default function CampingList({
                 onMouseEnter={() => onHoverStart(camping.id)}
                 onMouseLeave={() => onHoverEnd(camping.id)}
                 onClick={() => onSelect(camping)}
+                onDoubleClick={() => onDoubleClick(camping)}
               >
                 <div className="card-body py-1 px-3 d-flex align-items-center justify-content-between gap-2">
                   <span className="text-truncate" title={camping.name}>
