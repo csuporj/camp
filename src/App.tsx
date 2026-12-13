@@ -25,6 +25,7 @@ export default function App() {
   const popupCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastEnterMarkerRef = useRef<HTMLElement | null>(null);
   const panSequenceRef = useRef(0);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   const campings: Camping[] = useMemo(
     () => [...campingsData].sort((a, b) => b.price - a.price),
@@ -176,6 +177,14 @@ export default function App() {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.altKey && event.key.toLowerCase() === 's') {
+        event.preventDefault();
+        if (!event.repeat) {
+          searchInputRef.current?.focus();
+        }
+        return;
+      }
+
       if (event.key === 'Escape') {
         lastEnterMarkerRef.current = null;
         const popup = popupRef.current;
@@ -262,6 +271,7 @@ export default function App() {
           campings={visibleCampings}
           selectedId={selectedId}
           searchQuery={searchQuery}
+          searchInputRef={searchInputRef}
           onSearchQueryChange={setSearchQuery}
           onCardFocus={setFocusedCardId}
           onCardBlur={handleCardBlur}

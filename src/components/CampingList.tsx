@@ -1,10 +1,12 @@
 import { useRef } from 'react';
+import type { RefObject } from 'react';
 import type { Camping } from '../types';
 
 interface CampingListProps {
   campings: Camping[];
   selectedId: number | null;
   searchQuery: string;
+  searchInputRef: RefObject<HTMLInputElement | null>;
   onSearchQueryChange: (query: string) => void;
   onCardFocus: (id: number) => void;
   onCardBlur: (id: number) => void;
@@ -18,6 +20,7 @@ export default function CampingList({
   campings,
   selectedId,
   searchQuery,
+  searchInputRef,
   onSearchQueryChange,
   onCardFocus,
   onCardBlur,
@@ -34,9 +37,11 @@ export default function CampingList({
         <div className="camping-search-slot">
           <div className="input-group search-box">
             <input
+              ref={searchInputRef}
               type="text"
               className="form-control"
               placeholder="Search..."
+              aria-keyshortcuts="Alt+S"
               value={searchQuery}
               onChange={(event) => onSearchQueryChange(event.target.value)}
             />
