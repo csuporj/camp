@@ -131,11 +131,7 @@ export default function CampingMap({
   );
 
   return (
-    <div
-      className={`map-wrapper ${
-        selectedId !== null ? 'has-selected-popup' : ''
-      }`}
-    >
+    <div className="map-wrapper">
       <MapContainer
         bounds={EUROPE_BOUNDS}
         boundsOptions={INITIAL_BOUNDS_OPTIONS}
@@ -206,9 +202,11 @@ export default function CampingMap({
                 mouseout: () => onHoverEnd(camping.id),
               }}
             >
-              <Tooltip direction="top" offset={L.point(0, -14)}>
-                {camping.name}
-              </Tooltip>
+              {camping.id !== selectedId && (
+                <Tooltip direction="top" offset={L.point(0, -14)}>
+                  {camping.name}
+                </Tooltip>
+              )}
             </Marker>
           );
         })}
