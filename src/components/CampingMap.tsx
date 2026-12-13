@@ -134,8 +134,9 @@ export default function CampingMap({
 }: CampingMapProps) {
   useEffect(() => {
     for (const camping of visibleCampings) {
-      const element = markerRefs.current[camping.id]?.getElement();
-      if (!element) continue;
+      const marker = markerRefs.current[camping.id];
+      const element = marker?.getElement();
+      if (!marker || !element) continue;
 
       const priority = getMarkerPriority(
         camping.id,
@@ -167,6 +168,14 @@ export default function CampingMap({
     selectedId,
     visibleCampings,
   ]);
+
+  useEffect(() => {
+    for (const camping of visibleCampings) {
+      markerRefs.current[camping.id]
+        ?.getTooltip()
+        ?.setOpacity(camping.id === selectedId ? 0 : 1);
+    }
+  }, [markerRefs, selectedId, visibleCampings]);
 
   useEffect(() => {
     const cleanupFunctions: Array<() => void> = [];
@@ -278,11 +287,13 @@ export default function CampingMap({
                 mouseout: () => onIconHoverEnd(camping.id),
               }}
             >
-              {camping.id !== selectedId && (
-                <Tooltip direction="top" offset={L.point(0, -14)}>
-                  {camping.name}
-                </Tooltip>
-              )}
+              <Tooltip
+                direction="top"
+                offset={L.point(0, -14)}
+                opacity={camping.id === selectedId ? 0 : 1}
+              >
+                {camping.name}
+              </Tooltip>
             </Marker>
           );
         })}

@@ -55,12 +55,18 @@
   color: #ffffff;
   font-weight: 700;
   font-size: 13px;
-  padding: 4px 8px;
+  line-height: 16px;
+  width: 26px;
+  height: 24px;
+  box-sizing: border-box;
+  padding: 4px;
   border-radius: 12px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.4);
   text-align: center;
   white-space: nowrap;
-  display: inline-block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transition: background-color 0.15s ease;
 }
 
