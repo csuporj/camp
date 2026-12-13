@@ -47,6 +47,10 @@
   display: none;
 }
 
+.leaflet-tooltip:empty {
+  visibility: hidden;
+}
+
 .camping-search-row {
   display: flex;
   justify-content: center;
