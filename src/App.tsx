@@ -12,13 +12,17 @@ const POPUP_CLOSE_ANIMATION_MS = 200;
 
 export default function App() {
   const [bounds, setBounds] = useState<L.LatLngBounds | null>(null);
-  const [hoveredId, setHoveredId] = useState<number | null>(null);
+  const [hoveredCardId, setHoveredCardId] = useState<number | null>(null);
+  const [focusedCardId, setFocusedCardId] = useState<number | null>(null);
+  const [hoveredIconId, setHoveredIconId] = useState<number | null>(null);
+  const [focusedIconId, setFocusedIconId] = useState<number | null>(null);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const mapRef = useRef<L.Map | null>(null);
   const markerRefs = useRef<Record<number, L.Marker | null>>({});
   const popupRef = useRef<L.Popup | null>(null);
   const popupCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastEnterMarkerRef = useRef<HTMLElement | null>(null);
 
   const campings: Camping[] = useMemo(
     () => [...campingsData].sort((a, b) => b.price - a.price),
@@ -131,8 +135,20 @@ export default function App() {
     focusCamping(camping);
   };
 
-  const handleHoverEnd = (id: number) => {
-    setHoveredId((previousId) => (previousId === id ? null : previousId));
+  const handleCardBlur = (id: number) => {
+    setFocusedCardId((previousId) => (previousId === id ? null : previousId));
+  };
+
+  const handleIconBlur = (id: number) => {
+    setFocusedIconId((previousId) => (previousId === id ? null : previousId));
+  };
+
+  const handleCardHoverEnd = (id: number) => {
+    setHoveredCardId((previousId) => (previousId === id ? null : previousId));
+  };
+
+  const handleIconHoverEnd = (id: number) => {
+    setHoveredIconId((previousId) => (previousId === id ? null : previousId));
   };
 
   useEffect(
@@ -146,17 +162,61 @@ export default function App() {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
+      if (event.key === 'Escape') {
+        lastEnterMarkerRef.current = null;
+        const popup = popupRef.current;
+        if (popup?.isOpen()) {
+          mapRef.current?.closePopup(popup);
+        }
+        return;
+      }
 
-      const popup = popupRef.current;
-      if (popup?.isOpen()) {
-        mapRef.current?.closePopup(popup);
+      if (event.key !== 'Enter') {
+        lastEnterMarkerRef.current = null;
+        return;
+      }
+      if (event.repeat) return;
+
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) {
+        lastEnterMarkerRef.current = null;
+        return;
+      }
+
+      const camping = campings.find(
+        (item) => markerRefs.current[item.id]?.getElement() === target
+      );
+      if (!camping) {
+        lastEnterMarkerRef.current = null;
+        return;
+      }
+
+      if (lastEnterMarkerRef.current === target) {
+        lastEnterMarkerRef.current = null;
+        selectCamping(camping);
+        focusCamping(camping);
+      } else {
+        lastEnterMarkerRef.current = target;
+        selectCamping(camping);
       }
     };
 
+    const handleFocusOut = () => {
+      lastEnterMarkerRef.current = null;
+    };
+    const handlePointerDown = () => {
+      lastEnterMarkerRef.current = null;
+    };
+
     document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, []);
+    document.addEventListener('focusout', handleFocusOut);
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('focusout', handleFocusOut);
+      document.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, [campings]);
 
   return (
     <div className="app-shell bg-white pb-2">
@@ -164,7 +224,10 @@ export default function App() {
         <CampingMap
           campings={campings}
           visibleCampings={visibleCampings}
-          hoveredId={hoveredId}
+          hoveredCardId={hoveredCardId}
+          focusedCardId={focusedCardId}
+          hoveredIconId={hoveredIconId}
+          focusedIconId={focusedIconId}
           selectedId={selectedId}
           mapRef={mapRef}
           markerRefs={markerRefs}
@@ -175,16 +238,20 @@ export default function App() {
           onPopupClose={handlePopupClose}
           onSelect={selectCamping}
           onDoubleClick={handleDoubleClickFromMap}
-          onHoverStart={setHoveredId}
-          onHoverEnd={handleHoverEnd}
+          onIconFocus={setFocusedIconId}
+          onIconBlur={handleIconBlur}
+          onIconHoverStart={setHoveredIconId}
+          onIconHoverEnd={handleIconHoverEnd}
         />
         <CampingList
           campings={visibleCampings}
           selectedId={selectedId}
           searchQuery={searchQuery}
           onSearchQueryChange={setSearchQuery}
-          onHoverStart={setHoveredId}
-          onHoverEnd={handleHoverEnd}
+          onCardFocus={setFocusedCardId}
+          onCardBlur={handleCardBlur}
+          onCardHoverStart={setHoveredCardId}
+          onCardHoverEnd={handleCardHoverEnd}
           onSelect={handleSelectFromList}
           onDoubleClick={handleDoubleClickFromList}
         />

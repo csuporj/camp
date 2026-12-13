@@ -26,7 +26,10 @@ type PopupRef = { current: L.Popup | null };
 interface CampingMapProps {
   campings: Camping[];
   visibleCampings: Camping[];
-  hoveredId: number | null;
+  hoveredCardId: number | null;
+  focusedCardId: number | null;
+  hoveredIconId: number | null;
+  focusedIconId: number | null;
   selectedId: number | null;
   mapRef: MapRef;
   markerRefs: MarkerRefs;
@@ -37,8 +40,10 @@ interface CampingMapProps {
   onPopupClose: () => void;
   onSelect: (camping: Camping) => void;
   onDoubleClick: (camping: Camping, event: L.LeafletMouseEvent) => void;
-  onHoverStart: (id: number) => void;
-  onHoverEnd: (id: number) => void;
+  onIconFocus: (id: number) => void;
+  onIconBlur: (id: number) => void;
+  onIconHoverStart: (id: number) => void;
+  onIconHoverEnd: (id: number) => void;
 }
 
 function BoundsTracker({
@@ -81,20 +86,29 @@ function getPriceIcon(price: number): L.DivIcon {
   return icon;
 }
 
-function getMarkerZIndex(
-  price: number,
-  isSelected: boolean,
-  isHovered: boolean
+function getMarkerPriority(
+  id: number,
+  hoveredCardId: number | null,
+  hoveredIconId: number | null,
+  focusedIconId: number | null,
+  focusedCardId: number | null,
+  selectedId: number | null
 ): number {
-  if (isHovered) return 200000;
-  if (isSelected) return 100000;
-  return (35 - price) * 1000;
+  if (id === hoveredCardId) return 5;
+  if (id === hoveredIconId) return 4;
+  if (id === focusedIconId) return 3;
+  if (id === focusedCardId) return 2;
+  if (id === selectedId) return 1;
+  return 0;
 }
 
 export default function CampingMap({
   campings,
   visibleCampings,
-  hoveredId,
+  hoveredCardId,
+  focusedCardId,
+  hoveredIconId,
+  focusedIconId,
   selectedId,
   mapRef,
   markerRefs,
@@ -105,27 +119,91 @@ export default function CampingMap({
   onPopupClose,
   onSelect,
   onDoubleClick,
-  onHoverStart,
-  onHoverEnd,
+  onIconFocus,
+  onIconBlur,
+  onIconHoverStart,
+  onIconHoverEnd,
 }: CampingMapProps) {
   useEffect(() => {
-    for (const camping of campings) {
-      const marker = markerRefs.current[camping.id];
-      const badge = marker?.getElement()?.querySelector('.price-badge');
-      const isHovered = camping.id === hoveredId;
-      const isSelected = camping.id === selectedId;
-      const isHighlighted = isHovered || isSelected;
+    const map = mapRef.current;
+    if (!map) return;
 
-      if (badge) {
-        badge.classList.toggle('highlighted', isHighlighted);
-      }
-      if (marker) {
-        marker.setZIndexOffset(
-          getMarkerZIndex(camping.price, isSelected, isHovered)
+    const updateMarkerPriorities = () => {
+      const markerData = visibleCampings.flatMap((camping) => {
+        const marker = markerRefs.current[camping.id];
+        const element = marker?.getElement();
+        if (!marker || !element) return [];
+
+        const baseZIndex =
+          Math.round(map.latLngToLayerPoint(marker.getLatLng()).y) +
+          (35 - camping.price) * 1000;
+        const priority = getMarkerPriority(
+          camping.id,
+          hoveredCardId,
+          hoveredIconId,
+          focusedIconId,
+          focusedCardId,
+          selectedId
+        );
+
+        return [{ baseZIndex, element, priority }];
+      });
+      const highestBaseZIndex = Math.max(
+        0,
+        ...markerData.map(({ baseZIndex }) => baseZIndex)
+      );
+
+      for (const { baseZIndex, element, priority } of markerData) {
+        const badge = element.querySelector('.price-badge');
+        badge?.classList.toggle('highlighted', priority > 0);
+        element.style.setProperty(
+          'z-index',
+          String(priority > 0 ? highestBaseZIndex + priority : baseZIndex),
+          'important'
         );
       }
+    };
+
+    updateMarkerPriorities();
+    map.on('moveend zoomend', updateMarkerPriorities);
+    return () => {
+      map.off('moveend zoomend', updateMarkerPriorities);
+    };
+  }, [
+    focusedCardId,
+    focusedIconId,
+    hoveredCardId,
+    hoveredIconId,
+    mapRef,
+    markerRefs,
+    selectedId,
+    visibleCampings,
+  ]);
+
+  useEffect(() => {
+    const cleanupFunctions: Array<() => void> = [];
+
+    for (const camping of visibleCampings) {
+      const element = markerRefs.current[camping.id]?.getElement();
+      if (!element) continue;
+
+      const handleFocus = () => {
+        if (element.matches(':focus-visible')) {
+          onIconFocus(camping.id);
+        }
+      };
+      const handleBlur = () => onIconBlur(camping.id);
+
+      element.addEventListener('focus', handleFocus);
+      element.addEventListener('blur', handleBlur);
+      cleanupFunctions.push(() => {
+        element.removeEventListener('focus', handleFocus);
+        element.removeEventListener('blur', handleBlur);
+      });
     }
-  }, [campings, hoveredId, markerRefs, selectedId]);
+
+    return () => cleanupFunctions.forEach((cleanup) => cleanup());
+  }, [markerRefs, onIconBlur, onIconFocus, visibleCampings]);
 
   const selectedCamping = campings.find(
     (camping) => camping.id === selectedId
@@ -188,30 +266,20 @@ export default function CampingMap({
         />
 
         {visibleCampings.map((camping) => {
-          const isHovered = camping.id === hoveredId;
-          const isSelected = camping.id === selectedId;
-          const zIndexOffset = getMarkerZIndex(
-            camping.price,
-            isSelected,
-            isHovered
-          );
-
           return (
             <Marker
               key={camping.id}
               ref={(marker) => {
                 markerRefs.current[camping.id] = marker;
-                marker?.setZIndexOffset(zIndexOffset);
               }}
               position={L.latLng(camping.lat, camping.lng)}
               icon={getPriceIcon(camping.price)}
-              zIndexOffset={zIndexOffset}
               bubblingMouseEvents={false}
               eventHandlers={{
                 click: () => onSelect(camping),
                 dblclick: (event) => onDoubleClick(camping, event),
-                mouseover: () => onHoverStart(camping.id),
-                mouseout: () => onHoverEnd(camping.id),
+                mouseover: () => onIconHoverStart(camping.id),
+                mouseout: () => onIconHoverEnd(camping.id),
               }}
             >
               {camping.id !== selectedId && (

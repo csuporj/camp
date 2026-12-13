@@ -6,8 +6,10 @@ interface CampingListProps {
   selectedId: number | null;
   searchQuery: string;
   onSearchQueryChange: (query: string) => void;
-  onHoverStart: (id: number) => void;
-  onHoverEnd: (id: number) => void;
+  onCardFocus: (id: number) => void;
+  onCardBlur: (id: number) => void;
+  onCardHoverStart: (id: number) => void;
+  onCardHoverEnd: (id: number) => void;
   onSelect: (camping: Camping) => void;
   onDoubleClick: (camping: Camping) => void;
 }
@@ -17,8 +19,10 @@ export default function CampingList({
   selectedId,
   searchQuery,
   onSearchQueryChange,
-  onHoverStart,
-  onHoverEnd,
+  onCardFocus,
+  onCardBlur,
+  onCardHoverStart,
+  onCardHoverEnd,
   onSelect,
   onDoubleClick,
 }: CampingListProps) {
@@ -67,16 +71,16 @@ export default function CampingList({
                 className={`card border-0 h-100 camping-card ${
                   isSelected ? 'bg-primary-subtle' : ''
                 }`}
-                onMouseEnter={() => onHoverStart(camping.id)}
-                onMouseLeave={() => onHoverEnd(camping.id)}
+                onMouseEnter={() => onCardHoverStart(camping.id)}
+                onMouseLeave={() => onCardHoverEnd(camping.id)}
                 onFocus={(event) => {
                   if (event.currentTarget.matches(':focus-visible')) {
-                    onHoverStart(camping.id);
+                    onCardFocus(camping.id);
                   }
                 }}
                 onBlur={() => {
                   lastEnterId.current = null;
-                  onHoverEnd(camping.id);
+                  onCardBlur(camping.id);
                 }}
                 onClick={(event) => {
                   if (event.detail > 0) {
