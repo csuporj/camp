@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import type { Camping } from '../types';
 
 interface CampingListProps {
@@ -21,6 +22,8 @@ export default function CampingList({
   onSelect,
   onDoubleClick,
 }: CampingListProps) {
+  const lastEnterId = useRef<number | null>(null);
+
   return (
     <div className="container-fluid mt-2 px-2 camping-list-panel">
       <div className="camping-search-row mb-2">
@@ -66,7 +69,29 @@ export default function CampingList({
                 }`}
                 onMouseEnter={() => onHoverStart(camping.id)}
                 onMouseLeave={() => onHoverEnd(camping.id)}
-                onClick={() => onSelect(camping)}
+                onBlur={() => {
+                  lastEnterId.current = null;
+                }}
+                onClick={(event) => {
+                  if (event.detail > 0) {
+                    lastEnterId.current = null;
+                  }
+                  onSelect(camping);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key !== 'Enter') {
+                    lastEnterId.current = null;
+                    return;
+                  }
+                  if (event.repeat) return;
+
+                  if (lastEnterId.current === camping.id) {
+                    lastEnterId.current = null;
+                    onDoubleClick(camping);
+                  } else {
+                    lastEnterId.current = camping.id;
+                  }
+                }}
                 onDoubleClick={() => onDoubleClick(camping)}
               >
                 <div className="card-body py-1 px-3 d-flex align-items-center justify-content-between gap-2">
