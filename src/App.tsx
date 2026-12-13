@@ -144,6 +144,20 @@ export default function App() {
     []
   );
 
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+
+      const popup = popupRef.current;
+      if (popup?.isOpen()) {
+        mapRef.current?.closePopup(popup);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   return (
     <div className="app-shell bg-white pb-2">
       <div className="camp-map-layout">
