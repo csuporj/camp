@@ -105,6 +105,10 @@ function getMarkerPriority(
   return 0;
 }
 
+function getMarkerZIndexOffset(price: number): number {
+  return (35 - price) * 1000;
+}
+
 export default function CampingMap({
   campings,
   visibleCampings,
@@ -129,69 +133,35 @@ export default function CampingMap({
   onIconHoverEnd,
 }: CampingMapProps) {
   useEffect(() => {
-    const map = mapRef.current;
-    if (!map) return;
+    for (const camping of visibleCampings) {
+      const element = markerRefs.current[camping.id]?.getElement();
+      if (!element) continue;
 
-    const applyMarkerPriorities = (zoomAnimation?: L.ZoomAnimEvent) => {
-      const markerData = visibleCampings.flatMap((camping) => {
-        const marker = markerRefs.current[camping.id];
-        const element = marker?.getElement();
-        if (!marker || !element) return [];
-
-        const layerY = zoomAnimation
-          ? map
-              .project(marker.getLatLng(), zoomAnimation.zoom)
-              .subtract(map.project(zoomAnimation.center, zoomAnimation.zoom))
-              .add(map.getSize().divideBy(2))
-              .round().y
-          : map.latLngToLayerPoint(marker.getLatLng()).y;
-        const baseZIndex =
-          layerY + (35 - camping.price) * 1000;
-        const priority = getMarkerPriority(
-          camping.id,
-          hoveredCardId,
-          hoveredIconId,
-          focusedIconId,
-          focusedCardId,
-          selectedId,
-          panningToId
-        );
-
-        return [{ baseZIndex, element, priority }];
-      });
-      const highestBaseZIndex = Math.max(
-        0,
-        ...markerData.map(({ baseZIndex }) => baseZIndex)
+      const priority = getMarkerPriority(
+        camping.id,
+        hoveredCardId,
+        hoveredIconId,
+        focusedIconId,
+        focusedCardId,
+        selectedId,
+        panningToId
       );
 
-      for (const { baseZIndex, element, priority } of markerData) {
-        const badge = element.querySelector('.price-badge');
-        badge?.classList.toggle('highlighted', priority > 0);
-        element.style.setProperty(
-          'z-index',
-          String(priority > 0 ? highestBaseZIndex + priority : baseZIndex),
-          'important'
+      for (let priorityLevel = 1; priorityLevel <= 6; priorityLevel += 1) {
+        element.classList.toggle(
+          `marker-priority-${priorityLevel}`,
+          priorityLevel === priority
         );
       }
-    };
-
-    const updateMarkerPriorities = () => applyMarkerPriorities();
-    const updateMarkerPrioritiesDuringZoom = (event: L.ZoomAnimEvent) =>
-      applyMarkerPriorities(event);
-
-    updateMarkerPriorities();
-    map.on('move moveend zoomend', updateMarkerPriorities);
-    map.on('zoomanim', updateMarkerPrioritiesDuringZoom);
-    return () => {
-      map.off('move moveend zoomend', updateMarkerPriorities);
-      map.off('zoomanim', updateMarkerPrioritiesDuringZoom);
-    };
+      element
+        .querySelector('.price-badge')
+        ?.classList.toggle('highlighted', priority > 0);
+    }
   }, [
     focusedCardId,
     focusedIconId,
     hoveredCardId,
     hoveredIconId,
-    mapRef,
     markerRefs,
     panningToId,
     selectedId,
@@ -299,6 +269,7 @@ export default function CampingMap({
               }}
               position={L.latLng(camping.lat, camping.lng)}
               icon={getPriceIcon(camping.price)}
+              zIndexOffset={getMarkerZIndexOffset(camping.price)}
               bubblingMouseEvents={false}
               eventHandlers={{
                 click: () => onSelect(camping),

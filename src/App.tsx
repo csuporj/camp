@@ -25,7 +25,6 @@ export default function App() {
   const popupCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastEnterMarkerRef = useRef<HTMLElement | null>(null);
   const panSequenceRef = useRef(0);
-  const panningMarkerRef = useRef<L.Marker | null>(null);
 
   const campings: Camping[] = useMemo(
     () => [...campingsData].sort((a, b) => b.price - a.price),
@@ -120,26 +119,11 @@ export default function App() {
       return;
     }
 
-    panningMarkerRef.current?.setZIndexOffset(0);
     const panSequence = ++panSequenceRef.current;
-    panningMarkerRef.current = marker;
     setPanningToId(camping.id);
-    const highestZIndex = Math.max(
-      0,
-      ...Object.values(markerRefs.current).map(
-        (visibleMarker) =>
-          Number(visibleMarker?.getElement()?.style.zIndex ?? 0)
-      )
-    );
-    const zIndexOffset = Math.ceil(
-      highestZIndex + 6 - map.latLngToLayerPoint(target).y
-    );
-    marker.setZIndexOffset(zIndexOffset);
-    map.flyTo(target, map.getZoom(), { duration: 0.6 });
+    map.panTo(target, { duration: 0.6 });
     map.once('moveend', () => {
       if (panSequenceRef.current === panSequence) {
-        marker.setZIndexOffset(0);
-        panningMarkerRef.current = null;
         setPanningToId(null);
       }
     });
