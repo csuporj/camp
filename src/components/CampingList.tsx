@@ -69,8 +69,14 @@ export default function CampingList({
                 }`}
                 onMouseEnter={() => onHoverStart(camping.id)}
                 onMouseLeave={() => onHoverEnd(camping.id)}
+                onFocus={(event) => {
+                  if (event.currentTarget.matches(':focus-visible')) {
+                    onHoverStart(camping.id);
+                  }
+                }}
                 onBlur={() => {
                   lastEnterId.current = null;
+                  onHoverEnd(camping.id);
                 }}
                 onClick={(event) => {
                   if (event.detail > 0) {
