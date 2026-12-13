@@ -227,6 +227,7 @@ export default function App() {
 
   const handleSelectFromList = (camp: Camping) => {
     selectCamping(camp);
+    handleFocusFromList(camp);
   };
 
   const handleFocusFromList = (camp: Camping) => {
@@ -417,19 +418,15 @@ export default function App() {
               {visibleCampings.map((camp) => {
                 const isSelected = camp.id === selectedId;
                 return (
-                  <div
+                  <button
+                    type="button"
                     key={camp.id}
                     className={`card border-0 h-100 camping-card ${
                       isSelected ? 'bg-primary-subtle' : ''
                     }`}
-                    style={{ cursor: 'pointer' }}
                     onMouseEnter={() => setHoveredId(camp.id)}
                     onMouseLeave={() => setHoveredId(null)}
-                    onMouseDown={(event) => {
-                      if (event.detail > 1) event.preventDefault();
-                    }}
                     onClick={() => handleSelectFromList(camp)}
-                    onDoubleClick={() => handleFocusFromList(camp)}
                   >
                     <div className="card-body py-1 px-3 d-flex align-items-center justify-content-between gap-2">
                       <span className="text-truncate" title={camp.name}>
@@ -443,7 +440,7 @@ export default function App() {
                         {camp.price} €
                       </span>
                     </div>
-                  </div>
+                  </button>
                 );
               })}
             </div>
