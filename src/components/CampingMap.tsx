@@ -31,6 +31,7 @@ interface CampingMapProps {
   hoveredIconId: number | null;
   focusedIconId: number | null;
   selectedId: number | null;
+  panningToId: number | null;
   mapRef: MapRef;
   markerRefs: MarkerRefs;
   popupRef: PopupRef;
@@ -92,8 +93,10 @@ function getMarkerPriority(
   hoveredIconId: number | null,
   focusedIconId: number | null,
   focusedCardId: number | null,
-  selectedId: number | null
+  selectedId: number | null,
+  panningToId: number | null
 ): number {
+  if (id === panningToId) return 6;
   if (id === hoveredCardId) return 5;
   if (id === hoveredIconId) return 4;
   if (id === focusedIconId) return 3;
@@ -110,6 +113,7 @@ export default function CampingMap({
   hoveredIconId,
   focusedIconId,
   selectedId,
+  panningToId,
   mapRef,
   markerRefs,
   popupRef,
@@ -143,7 +147,8 @@ export default function CampingMap({
           hoveredIconId,
           focusedIconId,
           focusedCardId,
-          selectedId
+          selectedId,
+          panningToId
         );
 
         return [{ baseZIndex, element, priority }];
@@ -176,6 +181,7 @@ export default function CampingMap({
     hoveredIconId,
     mapRef,
     markerRefs,
+    panningToId,
     selectedId,
     visibleCampings,
   ]);
@@ -192,12 +198,19 @@ export default function CampingMap({
           onIconFocus(camping.id);
         }
       };
+      const handleKeyDown = () => {
+        if (element.matches(':focus-visible')) {
+          onIconFocus(camping.id);
+        }
+      };
       const handleBlur = () => onIconBlur(camping.id);
 
       element.addEventListener('focus', handleFocus);
+      element.addEventListener('keydown', handleKeyDown);
       element.addEventListener('blur', handleBlur);
       cleanupFunctions.push(() => {
         element.removeEventListener('focus', handleFocus);
+        element.removeEventListener('keydown', handleKeyDown);
         element.removeEventListener('blur', handleBlur);
       });
     }

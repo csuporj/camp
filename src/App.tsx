@@ -17,12 +17,15 @@ export default function App() {
   const [hoveredIconId, setHoveredIconId] = useState<number | null>(null);
   const [focusedIconId, setFocusedIconId] = useState<number | null>(null);
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [panningToId, setPanningToId] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const mapRef = useRef<L.Map | null>(null);
   const markerRefs = useRef<Record<number, L.Marker | null>>({});
   const popupRef = useRef<L.Popup | null>(null);
   const popupCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastEnterMarkerRef = useRef<HTMLElement | null>(null);
+  const panSequenceRef = useRef(0);
+  const panningMarkerRef = useRef<L.Marker | null>(null);
 
   const campings: Camping[] = useMemo(
     () => [...campingsData].sort((a, b) => b.price - a.price),
@@ -107,12 +110,39 @@ export default function App() {
     const marker = markerRefs.current[camping.id];
     if (!map || !marker) return;
 
+    marker
+      .getElement()
+      ?.querySelector('.price-badge')
+      ?.classList.add('highlighted');
+
     const target = marker.getLatLng();
     if (map.getCenter().equals(target)) {
       return;
     }
 
+    panningMarkerRef.current?.setZIndexOffset(0);
+    const panSequence = ++panSequenceRef.current;
+    panningMarkerRef.current = marker;
+    setPanningToId(camping.id);
+    const highestZIndex = Math.max(
+      0,
+      ...Object.values(markerRefs.current).map(
+        (visibleMarker) =>
+          Number(visibleMarker?.getElement()?.style.zIndex ?? 0)
+      )
+    );
+    const zIndexOffset = Math.ceil(
+      highestZIndex + 6 - map.latLngToLayerPoint(target).y
+    );
+    marker.setZIndexOffset(zIndexOffset);
     map.flyTo(target, map.getZoom(), { duration: 0.6 });
+    map.once('moveend', () => {
+      if (panSequenceRef.current === panSequence) {
+        marker.setZIndexOffset(0);
+        panningMarkerRef.current = null;
+        setPanningToId(null);
+      }
+    });
   };
 
   const handleDoubleClickFromMap = (
@@ -229,6 +259,7 @@ export default function App() {
           hoveredIconId={hoveredIconId}
           focusedIconId={focusedIconId}
           selectedId={selectedId}
+          panningToId={panningToId}
           mapRef={mapRef}
           markerRefs={markerRefs}
           popupRef={popupRef}

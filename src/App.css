@@ -75,6 +75,10 @@
   background-color: #0d6efd;
 }
 
+.leaflet-marker-icon.price-marker-icon:focus-visible .price-badge {
+  background-color: #0d6efd;
+}
+
 .leaflet-tooltip-pane {
   z-index: 750;
 }
