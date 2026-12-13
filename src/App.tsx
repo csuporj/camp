@@ -145,7 +145,7 @@ export default function App() {
   );
 
   return (
-    <div className="app-shell bg-white pb-1">
+    <div className="app-shell bg-white pb-2">
       <div className="camp-map-layout">
         <CampingMap
           campings={campings}
