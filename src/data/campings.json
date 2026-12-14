@@ -268,5 +268,50 @@
     "price": 38,
     "priceCheckedDate": "2026-12-14",
     "website": "https://camping-eigernordwand.ch/"
+  },
+  {
+    "id": 31,
+    "name": "Camping Gletscherdorf Grindelwald",
+    "lat": 46.6207687,
+    "lng": 8.0442532,
+    "price": 35,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://gletscherdorf.ch/prices.html"
+  },
+  {
+    "id": 32,
+    "name": "Camping Rendez-vouz Kandersteg",
+    "lat": 46.497269,
+    "lng": 7.6835165,
+    "price": 38,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://www.camping-kandersteg.ch/de/preise/"
+  },
+  {
+    "id": 33,
+    "name": "Camping Frutigresort",
+    "lat": 46.5940818,
+    "lng": 7.6545799,
+    "price": 38,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://www.frutigresort.ch/camping/camping"
+  },
+  {
+    "id": 34,
+    "name": "Camping Bergheimat Saas-Grund",
+    "lat": 46.1277748,
+    "lng": 7.9369865,
+    "price": 32,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://top-of-saas.ch/de/bergheimat-camping/"
+  },
+  {
+    "id": 35,
+    "name": "Camping Kapellenweg Saas-Grund",
+    "lat": 46.1165955,
+    "lng": 7.9396337,
+    "price": 34,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://kapellenweg.ch/camping.html"
   }
 ]
