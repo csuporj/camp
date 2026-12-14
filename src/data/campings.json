@@ -205,5 +205,23 @@
     "price": 26,
     "priceCheckedDate": "2026-12-14",
     "website": "https://www.aignercamping.at/preise-bedingungen"
+  },
+  {
+    "id": 24,
+    "name": "Otztal Camping Umhausen",
+    "lat": 47.1344692,
+    "lng": 10.9329645,
+    "price": 36,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://www.oetztalcamping.com/preise"
+  },
+  {
+    "id": 25,
+    "name": "Mountain Camp Pitztal",
+    "lat": 47.1429703,
+    "lng": 10.7461605,
+    "price": 22,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://mountain-camp.at/camping-wohnmobil/"
   }
 ]
