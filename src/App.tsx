@@ -242,7 +242,7 @@ export default function App() {
   }, [campings]);
 
   return (
-    <div className="app-shell bg-white pb-2">
+    <main className="app-shell bg-white pb-2">
       <div className="camp-map-layout">
         <CampingMap
           campings={campings}
@@ -281,6 +281,6 @@ export default function App() {
           onDoubleClick={handleDoubleClickFromList}
         />
       </div>
-    </div>
+    </main>
   );
 }
