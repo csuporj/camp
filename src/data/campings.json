@@ -187,5 +187,23 @@
     "price": 21,
     "priceCheckedDate": "2026-12-14",
     "website": "https://www.campingaigen.com/de/"
+  },
+  {
+    "id": 22,
+    "name": "Camping Bertahof, Bad Hofgastein",
+    "lat": 47.1441789,
+    "lng": 13.1182921,
+    "price": 25,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://camping-bertahof.at/preise/"
+  },
+  {
+    "id": 23,
+    "name": "Alpen Camping Aigner, Wald im Pinzgau",
+    "lat": 47.2431806,
+    "lng": 12.211042,
+    "price": 26,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://www.aignercamping.at/preise-bedingungen"
   }
 ]
