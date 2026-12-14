@@ -32,7 +32,7 @@ export default function CampingList({
   const lastEnterId = useRef<number | null>(null);
 
   return (
-    <div className="container-fluid mt-2 px-2 camping-list-panel">
+    <div className="container-fluid mt-2 px-1 camping-list-panel">
       <div className="camping-search-row mb-2">
         <div className="camping-search-slot">
           <div className="input-group search-box">
