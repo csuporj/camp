@@ -313,5 +313,95 @@
     "price": 34,
     "priceCheckedDate": "2026-12-14",
     "website": "https://kapellenweg.ch/camping.html"
+  },
+  {
+    "id": 36,
+    "name": "Camping Oberei, Wilderswil",
+    "lat": 46.6615421,
+    "lng": 7.8646077,
+    "price": 23,
+    "priceCheckedDate": "2026-12-15",
+    "website": "https://www.campingwilderswil.ch/en/prices.html"
+  },
+  {
+    "id": 37,
+    "name": "Camping Jungfrau, Lauterbrunnen",
+    "lat": 46.5878660,
+    "lng": 7.9100345,
+    "price": 38,
+    "priceCheckedDate": "2026-12-15",
+    "website": "https://www.camping-lodge.com/de-ch/jungfrau/sommer/stellplaetze/zeltplatz-basic"
+  },
+  {
+    "id": 38,
+    "name": "Camping Breithorn, Lauterbrunnen",
+    "lat": 46.5683825,
+    "lng": 7.9084772,
+    "price": 24,
+    "priceCheckedDate": "2026-12-15",
+    "website": "https://campingbreithorn.ch/preise/"
+  },
+  {
+    "id": 39,
+    "name": "TCS Camping Interlaken",
+    "lat": 46.6926591,
+    "lng": 7.8692600,
+    "price": 32,
+    "priceCheckedDate": "2026-12-15",
+    "website": "https://camping.tcs.ch/de/campingplaetze/tcs-camping-interlaken/"
+  },
+  {
+    "id": 40,
+    "name": "Camping Grimselblick, Innertkirchen",
+    "lat": 46.7068752,
+    "lng": 8.2257127,
+    "price": 21,
+    "priceCheckedDate": "2026-12-15",
+    "website": "https://www.camping-grimselblick.ch/preise"
+  },
+  {
+    "id": 41,
+    "name": "Camping Grund, Innertkirchen",
+    "lat": 46.7019082,
+    "lng": 8.2259322,
+    "price": 28,
+    "priceCheckedDate": "2026-12-15",
+    "website": "https://camping-grund.ch/?page_id=19"
+  },
+  {
+    "id": 42,
+    "name": "Camping Fink, Imst",
+    "lat": 47.2282941,
+    "lng": 10.7430245,
+    "price": 35,
+    "priceCheckedDate": "2026-12-15",
+    "website": "https://campingfink.tirol/"
+  },
+  {
+    "id": 43,
+    "name": "Aktiv Camping Imst",
+    "lat": 47.2396106,
+    "lng": 10.7462007,
+    "price": 24,
+    "priceCheckedDate": "2026-12-15",
+    "website": "https://camping-imst.at/preise/"
+  },
+  {
+    "id": 44,
+    "name": "Sonnencamping Stubai",
+    "lat": 47.1606058,
+    "lng": 11.3541112,
+    "price": 25,
+    "priceCheckedDate": "2026-12-15",
+    "website": "https://www.sonnencamping-stubai.at/preise"
+  },
+  {
+    "id": 45,
+    "name": "Camping Stubai, Neustift im Stubaital",
+    "lat": 47.1096822,
+    "lng": 11.3084112,
+    "price": 28,
+    "priceCheckedDate": "2026-12-15",
+    "website": "https://www.campingstubai.at/camping/"
   }
 ]
