@@ -223,5 +223,50 @@
     "price": 22,
     "priceCheckedDate": "2026-12-14",
     "website": "https://mountain-camp.at/camping-wohnmobil/"
+  },
+  {
+    "id": 26,
+    "name": "Camping Riffler Landeck",
+    "lat": 47.1425751,
+    "lng": 10.5609576,
+    "price": 18,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://www.camping-riffler.at/preise/preise_sommer.html"
+  },
+  {
+    "id": 27,
+    "name": "Camping Mayrhofen",
+    "lat": 47.1754959,
+    "lng": 11.8705871,
+    "price": 37,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://www.campingplatz-tirol.at/preise/"
+  },
+  {
+    "id": 28,
+    "name": "Camping Grassi, Frutigen",
+    "lat": 46.5819111,
+    "lng": 7.6417989,
+    "price": 30,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://www.camping-grassi.ch/en/pitches-and-accommodations"
+  },
+  {
+    "id": 29,
+    "name": "Camping Attermenzen, Randa",
+    "lat": 46.0857328,
+    "lng": 7.7823253,
+    "price": 25,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://www.campingranda.ch/deu/preise-und-reservierung/"
+  },
+  {
+    "id": 30,
+    "name": "Camping Eigernordwand, Grindelwald",
+    "lat": 46.6221736,
+    "lng": 8.015769,
+    "price": 38,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://camping-eigernordwand.ch/"
   }
 ]
