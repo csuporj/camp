@@ -32,8 +32,8 @@ export default function CampingList({
   const lastEnterId = useRef<number | null>(null);
 
   return (
-    <div className="container-fluid mt-2 px-1 camping-list-panel">
-      <div className="camping-search-row mb-2">
+    <div className="container-fluid mt-1 px-1 camping-list-panel">
+      <div className="camping-search-row mb-1">
         <div className="camping-search-slot">
           <div className="input-group search-box">
             <input
@@ -109,7 +109,7 @@ export default function CampingList({
                 }}
                 onDoubleClick={() => onDoubleClick(camping)}
               >
-                <div className="card-body py-1 px-3 d-flex align-items-center justify-content-between gap-2">
+                <div className="card-body py-0 px-3 d-flex align-items-center justify-content-between gap-2">
                   <span className="text-truncate">
                     {camping.name}
                   </span>
