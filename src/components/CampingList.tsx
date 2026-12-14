@@ -38,6 +38,8 @@ export default function CampingList({
           <div className="input-group search-box">
             <input
               ref={searchInputRef}
+              id="search"
+              name="search"
               type="text"
               className="form-control"
               placeholder="Search..."
