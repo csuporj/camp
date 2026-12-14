@@ -13,10 +13,6 @@ import L from 'leaflet';
 import type { Camping } from '../types';
 import { formatDate } from '../campingUtils';
 
-const EUROPE_BOUNDS = L.latLngBounds(
-  L.latLng(36.8, -9.8),
-  L.latLng(47.5, 19.04)
-);
 const INITIAL_BOUNDS_OPTIONS: L.FitBoundsOptions = { padding: [20, 20] };
 
 type MapRef = { current: L.Map | null };
@@ -132,6 +128,14 @@ export default function CampingMap({
   onIconHoverStart,
   onIconHoverEnd,
 }: CampingMapProps) {
+  const campingBounds = useMemo(
+    () =>
+      L.latLngBounds(
+        campings.map((camping) => L.latLng(camping.lat, camping.lng))
+      ),
+    [campings]
+  );
+
   useEffect(() => {
     for (const camping of visibleCampings) {
       const marker = markerRefs.current[camping.id];
@@ -223,7 +227,7 @@ export default function CampingMap({
   return (
     <div className="map-wrapper">
       <MapContainer
-        bounds={EUROPE_BOUNDS}
+        bounds={campingBounds}
         boundsOptions={INITIAL_BOUNDS_OPTIONS}
         doubleClickZoom={false}
         closePopupOnClick={false}
@@ -336,7 +340,7 @@ export default function CampingMap({
           type="button"
           className="map-reset-button"
           onClick={() =>
-            mapRef.current?.fitBounds(EUROPE_BOUNDS, INITIAL_BOUNDS_OPTIONS)
+            mapRef.current?.fitBounds(campingBounds, INITIAL_BOUNDS_OPTIONS)
           }
           aria-label="Reset map zoom"
           title="Reset map zoom"

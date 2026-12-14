@@ -151,5 +151,41 @@
     "price": 11,
     "priceCheckedDate": "2026-12-11",
     "website": "https://campingvilacha.webnode.pt/precario/"
+  },
+  {
+    "id": 18,
+    "name": "Camping de Oude Wilg, Cârța",
+    "lat": 45.7839393,
+    "lng": 24.5664509,
+    "price": 9,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://campingdeoudewilg.eu/pricing/"
+  },
+  {
+    "id": 19,
+    "name": "Camping Arena Budapest",
+    "lat": 47.5033175,
+    "lng": 19.1581062,
+    "price": 30,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://arenacamping.eu/en/content/prices"
+  },
+  {
+    "id": 20,
+    "name": "Micampa Wien Donau",
+    "lat": 48.2100332,
+    "lng": 16.4470523,
+    "price": 19,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://micampa.com/standort-wien-donau/"
+  },
+  {
+    "id": 21,
+    "name": "Camping Aigen, Salzburg",
+    "lat": 47.7808983,
+    "lng": 13.0918417,
+    "price": 21,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://www.campingaigen.com/de/"
   }
 ]
