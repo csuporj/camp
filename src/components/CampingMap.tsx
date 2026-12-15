@@ -97,18 +97,19 @@ function PinchMarkerPositioning({
   return null;
 }
 
-const iconCache = new Map<number, L.DivIcon>();
+const iconCache = new Map<string, L.DivIcon>();
 
-function getPriceIcon(price: number): L.DivIcon {
-  let icon = iconCache.get(price);
+function getPriceIcon(price: number, isSelected: boolean): L.DivIcon {
+  const cacheKey = `${price}-${isSelected}`;
+  let icon = iconCache.get(cacheKey);
   if (!icon) {
     icon = L.divIcon({
       className: 'price-marker-icon',
-      html: `<div class="price-badge">${price}</div>`,
+      html: `<div class="price-badge${isSelected ? ' highlighted' : ''}">${price}</div>`,
       iconSize: L.point(24, 24),
       iconAnchor: L.point(12, 12),
     });
-    iconCache.set(price, icon);
+    iconCache.set(cacheKey, icon);
   }
   return icon;
 }
@@ -346,7 +347,7 @@ export default function CampingMap({
                 markerRefs.current[camping.id] = marker;
               }}
               position={L.latLng(camping.lat, camping.lng)}
-              icon={getPriceIcon(camping.price)}
+              icon={getPriceIcon(camping.price, camping.id === selectedId)}
               zIndexOffset={getMarkerZIndexOffset(camping.price)}
               bubblingMouseEvents={false}
               eventHandlers={{
