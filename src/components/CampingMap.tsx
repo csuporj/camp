@@ -238,6 +238,7 @@ export default function CampingMap({
             <TileLayer
               attribution='&copy; <a href="https://openstreetmap.org">OpenStreetMap</a>'
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              detectRetina
             />
           </LayersControl.BaseLayer>
 
@@ -246,6 +247,7 @@ export default function CampingMap({
               attribution='&copy; <a href="https://opentopomap.org">OpenTopoMap</a>'
               url="https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png"
               maxZoom={17}
+              detectRetina
             />
           </LayersControl.BaseLayer>
 
@@ -253,6 +255,7 @@ export default function CampingMap({
             <TileLayer
               attribution="Tiles &copy; Esri"
               url="http://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}{r}"
+              detectRetina
             />
           </LayersControl.BaseLayer>
 
@@ -260,6 +263,7 @@ export default function CampingMap({
             <TileLayer
               attribution='&copy; <a href="https://waymarkedtrails.org">Waymarked Trails</a>'
               url="https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png"
+              detectRetina
             />
           </LayersControl.Overlay>
         </LayersControl>
