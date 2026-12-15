@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useLayoutEffect, useMemo } from 'react';
 import {
   MapContainer,
   TileLayer,
@@ -179,20 +179,31 @@ export default function CampingMap({
     visibleCampings,
   ]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     for (const camping of visibleCampings) {
-      markerRefs.current[camping.id]
-        ?.getTooltip()
-        ?.setOpacity(camping.id === selectedId ? 0 : 1);
+      const marker = markerRefs.current[camping.id];
+      const tooltip = marker?.getTooltip();
+      if (!marker || !tooltip) continue;
+
+      const shouldShowTooltip =
+        camping.id === hoveredIconId && camping.id !== selectedId;
+      tooltip.setOpacity(shouldShowTooltip ? 1 : 0);
+
+      if (shouldShowTooltip) {
+        marker.openTooltip();
+      } else {
+        marker.closeTooltip();
+      }
     }
-  }, [markerRefs, selectedId, visibleCampings]);
+  }, [hoveredIconId, markerRefs, selectedId, visibleCampings]);
 
   useEffect(() => {
     const cleanupFunctions: Array<() => void> = [];
 
     for (const camping of visibleCampings) {
-      const element = markerRefs.current[camping.id]?.getElement();
-      if (!element) continue;
+      const marker = markerRefs.current[camping.id];
+      const element = marker?.getElement();
+      if (!marker || !element) continue;
 
       const handleFocus = () => {
         if (element.matches(':focus-visible')) {
@@ -205,19 +216,38 @@ export default function CampingMap({
         }
       };
       const handleBlur = () => onIconBlur(camping.id);
+      const handlePointerEnter = (event: PointerEvent) => {
+        if (event.pointerType !== 'mouse') return;
+        onIconHoverStart(camping.id);
+      };
+      const handlePointerLeave = (event: PointerEvent) => {
+        if (event.pointerType !== 'mouse') return;
+        onIconHoverEnd(camping.id);
+      };
 
       element.addEventListener('focus', handleFocus);
       element.addEventListener('keydown', handleKeyDown);
       element.addEventListener('blur', handleBlur);
+      element.addEventListener('pointerenter', handlePointerEnter);
+      element.addEventListener('pointerleave', handlePointerLeave);
       cleanupFunctions.push(() => {
         element.removeEventListener('focus', handleFocus);
         element.removeEventListener('keydown', handleKeyDown);
         element.removeEventListener('blur', handleBlur);
+        element.removeEventListener('pointerenter', handlePointerEnter);
+        element.removeEventListener('pointerleave', handlePointerLeave);
       });
     }
 
     return () => cleanupFunctions.forEach((cleanup) => cleanup());
-  }, [markerRefs, onIconBlur, onIconFocus, visibleCampings]);
+  }, [
+    markerRefs,
+    onIconBlur,
+    onIconFocus,
+    onIconHoverEnd,
+    onIconHoverStart,
+    visibleCampings,
+  ]);
 
   const selectedCamping = campings.find(
     (camping) => camping.id === selectedId
@@ -298,14 +328,12 @@ export default function CampingMap({
               eventHandlers={{
                 click: () => onSelect(camping),
                 dblclick: (event) => onDoubleClick(camping, event),
-                mouseover: () => onIconHoverStart(camping.id),
-                mouseout: () => onIconHoverEnd(camping.id),
               }}
             >
               <Tooltip
                 direction="top"
                 offset={L.point(0, -14)}
-                opacity={camping.id === selectedId ? 0 : 1}
+                opacity={0}
               >
                 {camping.name}
               </Tooltip>
