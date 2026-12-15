@@ -76,7 +76,7 @@ export default function CampingList({
                 type="button"
                 key={camping.id}
                 className={`card border-0 h-100 camping-card ${
-                  isSelected ? 'bg-primary-subtle' : ''
+                  isSelected ? 'camping-card-selected' : ''
                 }`}
                 onMouseEnter={() => onCardHoverStart(camping.id)}
                 onMouseLeave={() => onCardHoverEnd(camping.id)}

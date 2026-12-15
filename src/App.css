@@ -5,6 +5,12 @@
   width: 100%;
 }
 
+:root {
+  --highlight-color: #0d6efd;
+  --icon-default-color: #198754;
+  --focus-indicator-color: #e59700;
+}
+
 .map-reset-control {
   position: absolute;
   top: 76px;
@@ -51,16 +57,16 @@
 
 .price-badge {
   pointer-events: auto;
-  background-color: #198754;
+  background-color: var(--icon-default-color);
   color: #ffffff;
   font-weight: 700;
   font-size: 13px;
   line-height: 16px;
-  width: 26px;
+  width: 24px;
   height: 24px;
   box-sizing: border-box;
   padding: 4px;
-  border-radius: 12px;
+  border-radius: 50%;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.4);
   text-align: center;
   white-space: nowrap;
@@ -102,11 +108,17 @@
 }
 
 .price-badge.highlighted {
-  background-color: #0d6efd;
+  background-color: var(--highlight-color);
+}
+
+.leaflet-marker-icon.price-marker-icon:focus-visible {
+  outline: none;
 }
 
 .leaflet-marker-icon.price-marker-icon:focus-visible .price-badge {
-  background-color: #0d6efd;
+  background-color: var(--highlight-color);
+  outline: 2px solid var(--focus-indicator-color);
+  outline-offset: 0;
 }
 
 .leaflet-tooltip-pane {
@@ -251,16 +263,27 @@
   transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.camping-card:focus-visible {
-  outline: 2px solid #0d6efd;
-  outline-offset: 0;
-}
-
 .camping-card:hover {
   background-color: #f1f3f5;
   box-shadow:
     0 2px 4px rgba(33, 37, 41, 0.05),
     0 7px 18px rgba(33, 37, 41, 0.09);
+}
+
+.camping-card-selected,
+.camping-card-selected:hover {
+  color: #fff;
+  background-color: var(--highlight-color);
+}
+
+.camping-card-selected .text-body-secondary {
+  color: #fff !important;
+}
+
+.camping-card:focus-visible {
+  outline: 2px solid var(--focus-indicator-color);
+  outline-offset: 0;
+  box-shadow: 0 0 0 2px var(--focus-indicator-color);
 }
 
 .leaflet-container a.leaflet-popup-close-button {

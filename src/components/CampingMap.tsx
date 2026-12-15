@@ -105,8 +105,8 @@ function getPriceIcon(price: number): L.DivIcon {
     icon = L.divIcon({
       className: 'price-marker-icon',
       html: `<div class="price-badge">${price}</div>`,
-      iconSize: L.point(38, 26),
-      iconAnchor: L.point(19, 13),
+      iconSize: L.point(24, 24),
+      iconAnchor: L.point(12, 12),
     });
     iconCache.set(price, icon);
   }
