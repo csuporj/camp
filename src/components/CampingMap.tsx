@@ -356,7 +356,7 @@ export default function CampingMap({
             >
               <Tooltip
                 direction="top"
-                offset={L.point(0, -17)}
+                offset={L.point(0, -14)}
                 opacity={0}
               >
                 {camping.name}
@@ -381,7 +381,7 @@ export default function CampingMap({
             keepInView={false}
           >
             <div>
-              <div>{selectedCamping.name}</div>
+              <div className="camping-popup-title">{selectedCamping.name}</div>
               <div>
                 Price for one person with a small tent: {selectedCamping.price}{' '}
                 €
@@ -394,7 +394,7 @@ export default function CampingMap({
                   href={selectedCamping.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-decoration-none"
+                  className="camping-popup-website text-decoration-none"
                 >
                   Open website
                 </a>

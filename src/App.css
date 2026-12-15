@@ -128,27 +128,27 @@
 }
 
 .leaflet-tooltip {
-  padding: 1px 4px;
-  background-color: rgba(255, 255, 255, 0.85);
-  border-color: rgba(255, 255, 255, 0.85);
+  padding: 2px 5px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(255, 255, 255, 0.9);
   font-family: var(--app-font-family);
   font-size: 13px;
 }
 
 .leaflet-tooltip-top:before {
-  border-top-color: rgba(255, 255, 255, 0.85);
+  border-top-color: rgba(255, 255, 255, 0.9);
 }
 
 .leaflet-tooltip-bottom:before {
-  border-bottom-color: rgba(255, 255, 255, 0.85);
+  border-bottom-color: rgba(255, 255, 255, 0.9);
 }
 
 .leaflet-tooltip-left:before {
-  border-left-color: rgba(255, 255, 255, 0.85);
+  border-left-color: rgba(255, 255, 255, 0.9);
 }
 
 .leaflet-tooltip-right:before {
-  border-right-color: rgba(255, 255, 255, 0.85);
+  border-right-color: rgba(255, 255, 255, 0.9);
 }
 
 .leaflet-tooltip:empty {
@@ -305,9 +305,22 @@
   color: inherit;
 }
 
+.camping-popup-title {
+  margin-bottom: 0.35rem;
+  color: #172b4d;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.camping-popup-website {
+  display: inline-block;
+  margin-top: 0.35rem;
+}
+
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 0.9);
   box-shadow:
     0 2px 6px rgba(19, 33, 48, 0.08),
     0 10px 24px rgba(19, 33, 48, 0.16);
