@@ -299,12 +299,10 @@
 }
 
 .leaflet-popup-content {
+  margin: 8px 24px 8px 12px;
   font-family: var(--app-font-family);
   font-size: 13px;
-}
-
-.leaflet-popup-content .small {
-  font-size: 10.5px;
+  color: inherit;
 }
 
 .leaflet-container a.leaflet-popup-close-button {

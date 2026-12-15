@@ -381,12 +381,12 @@ export default function CampingMap({
             keepInView={false}
           >
             <div>
-              <strong>{selectedCamping.name}</strong>
+              <div>{selectedCamping.name}</div>
               <div>
                 Price for one person with a small tent: {selectedCamping.price}{' '}
                 €
               </div>
-              <div className="text-body-secondary small">
+              <div>
                 Website checked: {formatDate(selectedCamping.priceCheckedDate)}
               </div>
               {selectedCamping.website && (
@@ -394,7 +394,7 @@ export default function CampingMap({
                   href={selectedCamping.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="d-inline-block mt-1 text-decoration-none"
+                  className="text-decoration-none"
                 >
                   Open website
                 </a>
