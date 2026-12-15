@@ -73,6 +73,30 @@ function BoundsTracker({
   return null;
 }
 
+function PinchMarkerPositioning({
+  visibleCampings,
+  markerRefs,
+}: Pick<CampingMapProps, 'visibleCampings' | 'markerRefs'>) {
+  const map = useMapEvents({
+    move: (event) => {
+      if (!('pinch' in event) || event.pinch !== true) return;
+
+      for (const camping of visibleCampings) {
+        const marker = markerRefs.current[camping.id];
+        const element = marker?.getElement();
+        if (!marker || !element) continue;
+
+        const position = map
+          .project(marker.getLatLng())
+          .subtract(map.getPixelOrigin());
+        L.DomUtil.setPosition(element, position);
+      }
+    },
+  });
+
+  return null;
+}
+
 const iconCache = new Map<number, L.DivIcon>();
 
 function getPriceIcon(price: number): L.DivIcon {
@@ -340,6 +364,11 @@ export default function CampingMap({
             </Marker>
           );
         })}
+
+        <PinchMarkerPositioning
+          visibleCampings={visibleCampings}
+          markerRefs={markerRefs}
+        />
 
         {selectedCamping && selectedPosition && (
           <Popup
