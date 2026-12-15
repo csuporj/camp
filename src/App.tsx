@@ -33,6 +33,7 @@ export default function App() {
   );
 
   const handleBoundsChange = useCallback((newBounds: L.LatLngBounds) => {
+    setHoveredIconId(null);
     setBounds(newBounds);
   }, []);
 

@@ -241,26 +241,14 @@ export default function CampingMap({
         }
       };
       const handleBlur = () => onIconBlur(camping.id);
-      const handlePointerEnter = (event: PointerEvent) => {
-        if (event.pointerType !== 'mouse') return;
-        onIconHoverStart(camping.id);
-      };
-      const handlePointerLeave = (event: PointerEvent) => {
-        if (event.pointerType !== 'mouse') return;
-        onIconHoverEnd(camping.id);
-      };
 
       element.addEventListener('focus', handleFocus);
       element.addEventListener('keydown', handleKeyDown);
       element.addEventListener('blur', handleBlur);
-      element.addEventListener('pointerenter', handlePointerEnter);
-      element.addEventListener('pointerleave', handlePointerLeave);
       cleanupFunctions.push(() => {
         element.removeEventListener('focus', handleFocus);
         element.removeEventListener('keydown', handleKeyDown);
         element.removeEventListener('blur', handleBlur);
-        element.removeEventListener('pointerenter', handlePointerEnter);
-        element.removeEventListener('pointerleave', handlePointerLeave);
       });
     }
 
@@ -269,8 +257,6 @@ export default function CampingMap({
     markerRefs,
     onIconBlur,
     onIconFocus,
-    onIconHoverEnd,
-    onIconHoverStart,
     visibleCampings,
   ]);
 
@@ -354,6 +340,18 @@ export default function CampingMap({
               eventHandlers={{
                 click: () => onSelect(camping),
                 dblclick: (event) => onDoubleClick(camping, event),
+                mouseover: () => {
+                  onIconHoverStart(camping.id);
+                  if (camping.id !== selectedId) {
+                    markerRefs.current[camping.id]?.getTooltip()?.setOpacity(1);
+                    markerRefs.current[camping.id]?.openTooltip();
+                  }
+                },
+                mouseout: () => {
+                  onIconHoverEnd(camping.id);
+                  markerRefs.current[camping.id]?.getTooltip()?.setOpacity(0);
+                  markerRefs.current[camping.id]?.closeTooltip();
+                },
               }}
             >
               <Tooltip
