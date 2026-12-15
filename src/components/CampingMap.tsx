@@ -252,7 +252,7 @@ export default function CampingMap({
           <LayersControl.BaseLayer name="Satellite">
             <TileLayer
               attribution="Tiles &copy; Esri"
-              url="http://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+              url="http://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}{r}"
             />
           </LayersControl.BaseLayer>
 
