@@ -111,7 +111,7 @@ export default function CampingList({
                 }}
                 onDoubleClick={() => onDoubleClick(camping)}
               >
-                <div className="card-body py-0 px-3 d-flex align-items-center justify-content-between gap-2">
+                <div className="card-body d-flex align-items-center justify-content-between gap-2">
                   <span className="text-truncate">
                     {camping.name}
                   </span>

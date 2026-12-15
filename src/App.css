@@ -293,6 +293,10 @@
   box-shadow: 0 0 0 2px var(--focus-indicator-color);
 }
 
+.camping-card .card-body {
+  padding: 1px 12px;
+}
+
 .leaflet-popup-content {
   font-family: var(--app-font-family);
   font-size: 13px;
