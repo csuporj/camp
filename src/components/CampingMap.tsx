@@ -348,6 +348,7 @@ export default function CampingMap({
               }}
               position={L.latLng(camping.lat, camping.lng)}
               icon={getPriceIcon(camping.price, camping.id === selectedId)}
+              opacity={0.9}
               zIndexOffset={getMarkerZIndexOffset(camping.price)}
               bubblingMouseEvents={false}
               eventHandlers={{
