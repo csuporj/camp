@@ -14,6 +14,8 @@ import type { Camping } from '../types';
 import { formatDate } from '../campingUtils';
 
 const INITIAL_BOUNDS_OPTIONS: L.FitBoundsOptions = { padding: [20, 20] };
+const MAP_MAX_ZOOM = 17;
+const TOPO_MAX_ZOOM = 16;
 
 type MapRef = { current: L.Map | null };
 type MarkerRefs = { current: Record<number, L.Marker | null> };
@@ -57,6 +59,10 @@ function BoundsTracker({
     zoomend: () => onBoundsChange(map.getBounds()),
     click: onMapClick,
     popupclose: onPopupClose,
+    baselayerchange: (event) =>
+      map.setMaxZoom(
+        event.name === 'Hiking / Topo' ? TOPO_MAX_ZOOM : MAP_MAX_ZOOM
+      ),
   });
 
   useEffect(() => {
@@ -229,6 +235,7 @@ export default function CampingMap({
       <MapContainer
         bounds={campingBounds}
         boundsOptions={INITIAL_BOUNDS_OPTIONS}
+        maxZoom={MAP_MAX_ZOOM}
         doubleClickZoom={false}
         closePopupOnClick={false}
         style={{ height: '100%', width: '100%' }}
