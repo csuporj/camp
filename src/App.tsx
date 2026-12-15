@@ -57,6 +57,8 @@ export default function App() {
   }, []);
 
   const handlePopupClose = useCallback(() => {
+    setHoveredIconId(null);
+
     if (popupCloseTimerRef.current !== null) {
       clearTimeout(popupCloseTimerRef.current);
     }
