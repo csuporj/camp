@@ -356,7 +356,7 @@ export default function CampingMap({
             >
               <Tooltip
                 direction="top"
-                offset={L.point(0, -14)}
+                offset={L.point(0, -17)}
                 opacity={0}
               >
                 {camping.name}
@@ -374,7 +374,7 @@ export default function CampingMap({
           <Popup
             ref={popupRef}
             position={selectedPosition}
-            offset={L.point(0, -5)}
+            offset={L.point(0, -4)}
             autoClose={false}
             closeOnClick={false}
             autoPan={false}
