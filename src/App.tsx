@@ -46,6 +46,8 @@ export default function App() {
       return;
     }
 
+    setHoveredIconId(null);
+
     const popup = popupRef.current;
     if (popup?.isOpen()) {
       mapRef.current?.closePopup(popup);
