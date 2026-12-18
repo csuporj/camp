@@ -382,7 +382,13 @@ export default function CampingMap({
             keepInView={false}
           >
             <div>
-              <div className="camping-popup-title">{selectedCamping.name}</div>
+              <div
+                className={`camping-popup-title${
+                  !selectedCamping.date ? ' camping-popup-title-with-price' : ''
+                }`}
+              >
+                {selectedCamping.name}
+              </div>
               {selectedCamping.date && (
                 <div className="camping-popup-date">{selectedCamping.date}</div>
               )}

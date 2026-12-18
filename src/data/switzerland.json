@@ -5,7 +5,8 @@
     "lng": 7.6417989,
     "price": 30,
     "priceCheckedDate": "2026-12-14",
-    "website": "https://www.camping-grassi.ch/en/pitches-and-accommodations"
+    "website": "https://www.camping-grassi.ch/en/pitches-and-accommodations",
+    "date": "April - September"
   },
   {
     "name": "Camping Attermenzen, Randa",
@@ -38,7 +39,8 @@
     "lng": 7.6835165,
     "price": 38,
     "priceCheckedDate": "2026-12-14",
-    "website": "https://www.camping-kandersteg.ch/de/preise/"
+    "website": "https://www.camping-kandersteg.ch/de/preise/",
+    "date": "April - October 10"
   },
   {
     "name": "Camping Frutigresort",
@@ -46,7 +48,8 @@
     "lng": 7.6545799,
     "price": 38,
     "priceCheckedDate": "2026-12-14",
-    "website": "https://www.frutigresort.ch/camping/camping"
+    "website": "https://www.frutigresort.ch/camping/camping",
+    "date": "all year"
   },
   {
     "name": "Camping Bergheimat Saas-Grund",
