@@ -156,5 +156,23 @@
     "price": 10,
     "priceCheckedDate": "2026-12-18",
     "website": "https://campingdelizoard.com/"
+  },
+  {
+    "name": "Camping Le Gouret, Aiguilles",
+    "lat": 44.7887198,
+    "lng": 6.8939845,
+    "price": 7,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://www.camping-gouret.fr/",
+    "date": "May 22 - September 13"
+  },
+  {
+    "name": "Camping Chanterane",
+    "lat": 44.7241406,
+    "lng": 6.8646589,
+    "price": 9,
+    "priceCheckedDate": "2026-12-18",
+    "website": "http://www.chanterane.net/tarifs.html",
+    "date": "June 15 - September 15"
   }
 ]
