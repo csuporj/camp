@@ -1,6 +1,6 @@
 [
   {
-    "name": "Camping des Montets, Vallorcine",
+    "name": "Camping des Montets, Vallorcine (June - September 15)",
     "lat": 46.0238,
     "lng": 6.9241,
     "price": 11,
@@ -8,7 +8,7 @@
     "website": "https://camping-montets.com/tarifs/"
   },
   {
-    "name": "Camping du Glacier d'Argentiere",
+    "name": "Camping du Glacier d'Argentiere (May 15 - September)",
     "lat": 45.9747,
     "lng": 6.9237,
     "price": 13,
@@ -24,7 +24,7 @@
     "website": "https://camping-bellevue-leshouches.com/#tarifs"
   },
   {
-    "name": "Mont Blanc Plage, Sallanches",
+    "name": "Mont Blanc Plage, Sallanches (May - October)",
     "lat": 45.9247,
     "lng": 6.6554,
     "price": 11,
@@ -32,7 +32,7 @@
     "website": "https://mont-blanc-plage.net/en/prices-services/"
   },
   {
-    "name": "Camping Canopee Landry",
+    "name": "Camping Canopee Landry (May - September)",
     "lat": 45.5693,
     "lng": 6.74,
     "price": 12,
@@ -40,7 +40,7 @@
     "website": "https://canopee-camping.eu/tarifs-camping-canopee-landry"
   },
   {
-    "name": "Camping Tignes",
+    "name": "Camping Tignes (June 11 - September 12)",
     "lat": 45.5019,
     "lng": 6.9219,
     "price": 12,
@@ -48,7 +48,7 @@
     "website": "https://www.camping-de-tignes.com/en/pitches/"
   },
   {
-    "name": "Camping Les Richardes, Val d'Isere",
+    "name": "Camping Les Richardes, Val d'Isere (June 15 - September 15)",
     "lat": 45.4468,
     "lng": 6.9928,
     "price": 10,
@@ -56,7 +56,7 @@
     "website": "http://campinglesrichardes.free.fr/Tarifs.html"
   },
   {
-    "name": "La Grange du Traverole, Bessans",
+    "name": "La Grange du Traverole, Bessans (June 25 - September 13)",
     "lat": 45.3347,
     "lng": 7.0227,
     "price": 9,
@@ -64,7 +64,7 @@
     "website": "https://lagrangedutraverole.com/camping/"
   },
   {
-    "name": "Camping de l'Illaz, Bessans",
+    "name": "Camping de l'Illaz, Bessans (June 6 - September 6)",
     "lat": 45.3108,
     "lng": 6.9748,
     "price": 12,
@@ -72,7 +72,7 @@
     "website": "https://camping-bessans.com"
   },
   {
-    "name": "Camping les Balmasses",
+    "name": "Camping les Balmasses (June 16 - September 21)",
     "lat": 45.2841,
     "lng": 6.8733,
     "price": 12,
@@ -88,7 +88,7 @@
     "website": "https://www.camping-lechenantier.com/#tarifs"
   },
   {
-    "name": "Camping Le Laisser Aller, Sollieres-Sardieres",
+    "name": "Camping Le Laisser Aller, Sollieres-Sardieres (June - September)",
     "lat": 45.2631,
     "lng": 6.7996,
     "price": 8,
