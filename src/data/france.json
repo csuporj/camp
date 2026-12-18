@@ -139,5 +139,22 @@
     "priceCheckedDate": "2026-12-18",
     "website": "https://villardarene.fr/index.php/base-de-plein-air/camping-municipal-arsine/",
     "date": "May 15 - October 15"
+  },
+  {
+    "name": "Camping municipal des 2 Glaciers, Monetier-les-Bains",
+    "lat": 44.9803735,
+    "lng": 6.4969036,
+    "price": 10,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://www.monetier.com/decouvrir-bouger/camping-municipal-2-glaciers-monetier-bains",
+    "date": "May 8 - September"
+  },
+  {
+    "name": "Camping de l'Izoard",
+    "lat": 44.7998757,
+    "lng": 6.7163104,
+    "price": 10,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://campingdelizoard.com/"
   }
 ]
