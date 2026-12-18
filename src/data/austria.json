@@ -40,7 +40,7 @@
     "website": "https://www.campingviktoria.at/"
   },
   {
-    "name": "Otztal Camping Umhausen",
+    "name": "Otztal Camping Umhausen (April 7 - September)",
     "lat": 47.1344692,
     "lng": 10.9329645,
     "price": 36,
@@ -48,7 +48,7 @@
     "website": "https://www.oetztalcamping.com/preise"
   },
   {
-    "name": "Mountain Camp Pitztal",
+    "name": "Mountain Camp Pitztal (all year)",
     "lat": 47.1429703,
     "lng": 10.7461605,
     "price": 22,
@@ -56,7 +56,7 @@
     "website": "https://mountain-camp.at/camping-wohnmobil/"
   },
   {
-    "name": "Camping Riffler Landeck",
+    "name": "Camping Riffler Landeck (June - September)",
     "lat": 47.1425751,
     "lng": 10.5609576,
     "price": 18,
@@ -64,7 +64,7 @@
     "website": "https://www.camping-riffler.at/preise/preise_sommer.html"
   },
   {
-    "name": "Camping Mayrhofen",
+    "name": "Camping Mayrhofen (December 11 - October 10)",
     "lat": 47.1754959,
     "lng": 11.8705871,
     "price": 37,
@@ -72,7 +72,7 @@
     "website": "https://www.campingplatz-tirol.at/preise/"
   },
   {
-    "name": "Camping Fink, Imst",
+    "name": "Camping Fink, Imst (April 24 - October 10)",
     "lat": 47.2282941,
     "lng": 10.7430245,
     "price": 35,
@@ -80,7 +80,7 @@
     "website": "https://campingfink.tirol/"
   },
   {
-    "name": "Aktiv Camping Imst",
+    "name": "Aktiv Camping Imst (May - September)",
     "lat": 47.2396106,
     "lng": 10.7462007,
     "price": 24,
@@ -88,7 +88,7 @@
     "website": "https://camping-imst.at/preise/"
   },
   {
-    "name": "Sonnencamping Stubai",
+    "name": "Sonnencamping Stubai (May - October)",
     "lat": 47.1606058,
     "lng": 11.3541112,
     "price": 25,
