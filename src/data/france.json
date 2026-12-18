@@ -114,6 +114,15 @@
     "website": "https://www.campingmodane.com/"
   },
   {
+    "name": "Camping municipal de Nevache",
+    "lat": 45.0169527,
+    "lng": 6.6293901,
+    "price": 8,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://www.nevache.fr/camping/",
+    "date": "June - September"
+  },
+  {
     "name": "Camping Municipal Le Bois des Alberts, Montgenevre",
     "lat": 44.929969,
     "lng": 6.6809219,
@@ -121,5 +130,14 @@
     "priceCheckedDate": "2026-12-18",
     "website": "https://camping.montgenevre.com/",
     "date": "all year"
+  },
+  {
+    "name": "Camping Municipal Villar d'Arene",
+    "lat": 45.0315602,
+    "lng": 6.3637140,
+    "price": 12,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://villardarene.fr/index.php/base-de-plein-air/camping-municipal-arsine/",
+    "date": "May 15 - October 15"
   }
 ]
