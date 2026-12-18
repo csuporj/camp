@@ -12,15 +12,15 @@ const POPUP_CLOSE_ANIMATION_MS = 200;
 
 export default function App() {
   const [bounds, setBounds] = useState<L.LatLngBounds | null>(null);
-  const [hoveredCardId, setHoveredCardId] = useState<number | null>(null);
-  const [focusedCardId, setFocusedCardId] = useState<number | null>(null);
-  const [hoveredIconId, setHoveredIconId] = useState<number | null>(null);
-  const [focusedIconId, setFocusedIconId] = useState<number | null>(null);
-  const [selectedId, setSelectedId] = useState<number | null>(null);
-  const [panningToId, setPanningToId] = useState<number | null>(null);
+  const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
+  const [focusedCardId, setFocusedCardId] = useState<string | null>(null);
+  const [hoveredIconId, setHoveredIconId] = useState<string | null>(null);
+  const [focusedIconId, setFocusedIconId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [panningToId, setPanningToId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const mapRef = useRef<L.Map | null>(null);
-  const markerRefs = useRef<Record<number, L.Marker | null>>({});
+  const markerRefs = useRef<Record<string, L.Marker | null>>({});
   const popupRef = useRef<L.Popup | null>(null);
   const popupCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastEnterMarkerRef = useRef<HTMLElement | null>(null);
@@ -101,7 +101,7 @@ export default function App() {
       popupCloseTimerRef.current = null;
     }
 
-    setSelectedId(camping.id);
+    setSelectedId(camping.name);
     const popup = popupRef.current;
     const map = mapRef.current;
     if (popup && map && !popup.isOpen()) {
@@ -112,7 +112,7 @@ export default function App() {
 
   const focusCamping = (camping: Camping) => {
     const map = mapRef.current;
-    const marker = markerRefs.current[camping.id];
+    const marker = markerRefs.current[camping.name];
     if (!map || !marker) return;
 
     marker
@@ -126,7 +126,7 @@ export default function App() {
     }
 
     const panSequence = ++panSequenceRef.current;
-    setPanningToId(camping.id);
+    setPanningToId(camping.name);
     map.panTo(target, { duration: 0.6 });
     map.once('moveend', () => {
       if (panSequenceRef.current === panSequence) {
@@ -155,19 +155,19 @@ export default function App() {
     focusCamping(camping);
   };
 
-  const handleCardBlur = (id: number) => {
+  const handleCardBlur = (id: string) => {
     setFocusedCardId((previousId) => (previousId === id ? null : previousId));
   };
 
-  const handleIconBlur = (id: number) => {
+  const handleIconBlur = (id: string) => {
     setFocusedIconId((previousId) => (previousId === id ? null : previousId));
   };
 
-  const handleCardHoverEnd = (id: number) => {
+  const handleCardHoverEnd = (id: string) => {
     setHoveredCardId((previousId) => (previousId === id ? null : previousId));
   };
 
-  const handleIconHoverEnd = (id: number) => {
+  const handleIconHoverEnd = (id: string) => {
     setHoveredIconId((previousId) => (previousId === id ? null : previousId));
   };
 
@@ -212,7 +212,7 @@ export default function App() {
       }
 
       const camping = campings.find(
-        (item) => markerRefs.current[item.id]?.getElement() === target
+        (item) => markerRefs.current[item.name]?.getElement() === target
       );
       if (!camping) {
         lastEnterMarkerRef.current = null;

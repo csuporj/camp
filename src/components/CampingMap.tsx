@@ -18,18 +18,18 @@ const MAP_MAX_ZOOM = 17;
 const TOPO_MAX_ZOOM = 16;
 
 type MapRef = { current: L.Map | null };
-type MarkerRefs = { current: Record<number, L.Marker | null> };
+type MarkerRefs = { current: Record<string, L.Marker | null> };
 type PopupRef = { current: L.Popup | null };
 
 interface CampingMapProps {
   campings: Camping[];
   visibleCampings: Camping[];
-  hoveredCardId: number | null;
-  focusedCardId: number | null;
-  hoveredIconId: number | null;
-  focusedIconId: number | null;
-  selectedId: number | null;
-  panningToId: number | null;
+  hoveredCardId: string | null;
+  focusedCardId: string | null;
+  hoveredIconId: string | null;
+  focusedIconId: string | null;
+  selectedId: string | null;
+  panningToId: string | null;
   mapRef: MapRef;
   markerRefs: MarkerRefs;
   popupRef: PopupRef;
@@ -39,10 +39,10 @@ interface CampingMapProps {
   onPopupClose: () => void;
   onSelect: (camping: Camping) => void;
   onDoubleClick: (camping: Camping, event: L.LeafletMouseEvent) => void;
-  onIconFocus: (id: number) => void;
-  onIconBlur: (id: number) => void;
-  onIconHoverStart: (id: number) => void;
-  onIconHoverEnd: (id: number) => void;
+  onIconFocus: (id: string) => void;
+  onIconBlur: (id: string) => void;
+  onIconHoverStart: (id: string) => void;
+  onIconHoverEnd: (id: string) => void;
 }
 
 function BoundsTracker({
@@ -82,7 +82,7 @@ function PinchMarkerPositioning({
       if (!('pinch' in event) || event.pinch !== true) return;
 
       for (const camping of visibleCampings) {
-        const marker = markerRefs.current[camping.id];
+        const marker = markerRefs.current[camping.name];
         const element = marker?.getElement();
         if (!marker || !element) continue;
 
@@ -115,13 +115,13 @@ function getPriceIcon(price: number, isSelected: boolean): L.DivIcon {
 }
 
 function getMarkerPriority(
-  id: number,
-  hoveredCardId: number | null,
-  hoveredIconId: number | null,
-  focusedIconId: number | null,
-  focusedCardId: number | null,
-  selectedId: number | null,
-  panningToId: number | null
+  id: string,
+  hoveredCardId: string | null,
+  hoveredIconId: string | null,
+  focusedIconId: string | null,
+  focusedCardId: string | null,
+  selectedId: string | null,
+  panningToId: string | null
 ): number {
   if (id === panningToId) return 6;
   if (id === hoveredCardId) return 5;
@@ -169,12 +169,12 @@ export default function CampingMap({
 
   useEffect(() => {
     for (const camping of visibleCampings) {
-      const marker = markerRefs.current[camping.id];
+      const marker = markerRefs.current[camping.name];
       const element = marker?.getElement();
       if (!marker || !element) continue;
 
       const priority = getMarkerPriority(
-        camping.id,
+        camping.name,
         hoveredCardId,
         hoveredIconId,
         focusedIconId,
@@ -206,12 +206,12 @@ export default function CampingMap({
 
   useLayoutEffect(() => {
     for (const camping of visibleCampings) {
-      const marker = markerRefs.current[camping.id];
+      const marker = markerRefs.current[camping.name];
       const tooltip = marker?.getTooltip();
       if (!marker || !tooltip) continue;
 
       const shouldShowTooltip =
-        camping.id === hoveredIconId && camping.id !== selectedId;
+        camping.name === hoveredIconId && camping.name !== selectedId;
       tooltip.setOpacity(shouldShowTooltip ? 1 : 0);
 
       if (shouldShowTooltip) {
@@ -226,21 +226,21 @@ export default function CampingMap({
     const cleanupFunctions: Array<() => void> = [];
 
     for (const camping of visibleCampings) {
-      const marker = markerRefs.current[camping.id];
+      const marker = markerRefs.current[camping.name];
       const element = marker?.getElement();
       if (!marker || !element) continue;
 
       const handleFocus = () => {
         if (element.matches(':focus-visible')) {
-          onIconFocus(camping.id);
+          onIconFocus(camping.name);
         }
       };
       const handleKeyDown = () => {
         if (element.matches(':focus-visible')) {
-          onIconFocus(camping.id);
+          onIconFocus(camping.name);
         }
       };
-      const handleBlur = () => onIconBlur(camping.id);
+      const handleBlur = () => onIconBlur(camping.name);
 
       element.addEventListener('focus', handleFocus);
       element.addEventListener('keydown', handleKeyDown);
@@ -261,7 +261,7 @@ export default function CampingMap({
   ]);
 
   const selectedCamping = campings.find(
-    (camping) => camping.id === selectedId
+    (camping) => camping.name === selectedId
   ) ?? null;
   const selectedPosition = useMemo(
     () =>
@@ -328,12 +328,12 @@ export default function CampingMap({
         {visibleCampings.map((camping) => {
           return (
             <Marker
-              key={camping.id}
+              key={camping.name}
               ref={(marker) => {
-                markerRefs.current[camping.id] = marker;
+                markerRefs.current[camping.name] = marker;
               }}
               position={L.latLng(camping.lat, camping.lng)}
-              icon={getPriceIcon(camping.price, camping.id === selectedId)}
+              icon={getPriceIcon(camping.price, camping.name === selectedId)}
               opacity={1}
               zIndexOffset={getMarkerZIndexOffset(camping.price)}
               bubblingMouseEvents={false}
@@ -341,16 +341,16 @@ export default function CampingMap({
                 click: () => onSelect(camping),
                 dblclick: (event) => onDoubleClick(camping, event),
                 mouseover: () => {
-                  onIconHoverStart(camping.id);
-                  if (camping.id !== selectedId) {
-                    markerRefs.current[camping.id]?.getTooltip()?.setOpacity(1);
-                    markerRefs.current[camping.id]?.openTooltip();
+                  onIconHoverStart(camping.name);
+                  if (camping.name !== selectedId) {
+                    markerRefs.current[camping.name]?.getTooltip()?.setOpacity(1);
+                    markerRefs.current[camping.name]?.openTooltip();
                   }
                 },
                 mouseout: () => {
-                  onIconHoverEnd(camping.id);
-                  markerRefs.current[camping.id]?.getTooltip()?.setOpacity(0);
-                  markerRefs.current[camping.id]?.closeTooltip();
+                  onIconHoverEnd(camping.name);
+                  markerRefs.current[camping.name]?.getTooltip()?.setOpacity(0);
+                  markerRefs.current[camping.name]?.closeTooltip();
                 },
               }}
             >

@@ -4,14 +4,14 @@ import type { Camping } from '../types';
 
 interface CampingListProps {
   campings: Camping[];
-  selectedId: number | null;
+  selectedId: string | null;
   searchQuery: string;
   searchInputRef: RefObject<HTMLInputElement | null>;
   onSearchQueryChange: (query: string) => void;
-  onCardFocus: (id: number) => void;
-  onCardBlur: (id: number) => void;
-  onCardHoverStart: (id: number) => void;
-  onCardHoverEnd: (id: number) => void;
+  onCardFocus: (id: string) => void;
+  onCardBlur: (id: string) => void;
+  onCardHoverStart: (id: string) => void;
+  onCardHoverEnd: (id: string) => void;
   onSelect: (camping: Camping) => void;
   onDoubleClick: (camping: Camping) => void;
 }
@@ -29,7 +29,7 @@ export default function CampingList({
   onSelect,
   onDoubleClick,
 }: CampingListProps) {
-  const lastEnterId = useRef<number | null>(null);
+  const lastEnterId = useRef<string | null>(null);
 
   return (
     <div className="container-fluid mt-2 px-1 camping-list-panel">
@@ -70,24 +70,24 @@ export default function CampingList({
       ) : (
         <div className="camping-grid">
           {campings.map((camping) => {
-            const isSelected = camping.id === selectedId;
+            const isSelected = camping.name === selectedId;
             return (
               <button
                 type="button"
-                key={camping.id}
+                key={camping.name}
                 className={`card border-0 h-100 camping-card ${
                   isSelected ? 'camping-card-selected' : ''
                 }`}
-                onMouseEnter={() => onCardHoverStart(camping.id)}
-                onMouseLeave={() => onCardHoverEnd(camping.id)}
+                onMouseEnter={() => onCardHoverStart(camping.name)}
+                onMouseLeave={() => onCardHoverEnd(camping.name)}
                 onFocus={(event) => {
                   if (event.currentTarget.matches(':focus-visible')) {
-                    onCardFocus(camping.id);
+                    onCardFocus(camping.name);
                   }
                 }}
                 onBlur={() => {
                   lastEnterId.current = null;
-                  onCardBlur(camping.id);
+                  onCardBlur(camping.name);
                 }}
                 onClick={(event) => {
                   if (event.detail > 0) {
@@ -102,11 +102,11 @@ export default function CampingList({
                   }
                   if (event.repeat) return;
 
-                  if (lastEnterId.current === camping.id) {
+                  if (lastEnterId.current === camping.name) {
                     lastEnterId.current = null;
                     onDoubleClick(camping);
                   } else {
-                    lastEnterId.current = camping.id;
+                    lastEnterId.current = camping.name;
                   }
                 }}
                 onDoubleClick={() => onDoubleClick(camping)}

@@ -1,6 +1,5 @@
 [
   {
-    "id": 1,
     "name": "Camping des Montets, Vallorcine",
     "lat": 46.0238,
     "lng": 6.9241,
@@ -9,8 +8,7 @@
     "website": "https://camping-montets.com/tarifs/"
   },
   {
-    "id": 2,
-    "name": "Camping du Glacier d'Argentière",
+    "name": "Camping du Glacier d'Argentiere",
     "lat": 45.9747,
     "lng": 6.9237,
     "price": 13,
@@ -18,7 +16,6 @@
     "website": "https://www.campingchamonix.com/en/rates/"
   },
   {
-    "id": 3,
     "name": "Camping Bellevue, Les Houches",
     "lat": 45.8918,
     "lng": 6.7887,
@@ -27,7 +24,6 @@
     "website": "https://camping-bellevue-leshouches.com/#tarifs"
   },
   {
-    "id": 4,
     "name": "Mont Blanc Plage, Sallanches",
     "lat": 45.9247,
     "lng": 6.6554,
@@ -36,16 +32,14 @@
     "website": "https://mont-blanc-plage.net/en/prices-services/"
   },
   {
-    "id": 5,
-    "name": "Camping Canopée Landry",
+    "name": "Camping Canopee Landry",
     "lat": 45.5693,
-    "lng": 6.7400,
+    "lng": 6.74,
     "price": 12,
     "priceCheckedDate": "2026-12-11",
     "website": "https://canopee-camping.eu/tarifs-camping-canopee-landry"
   },
   {
-    "id": 6,
     "name": "Camping Tignes",
     "lat": 45.5019,
     "lng": 6.9219,
@@ -54,8 +48,7 @@
     "website": "https://www.camping-de-tignes.com/en/pitches/"
   },
   {
-    "id": 7,
-    "name": "Camping Les Richardes, Val d'Isère",
+    "name": "Camping Les Richardes, Val d'Isere",
     "lat": 45.4468,
     "lng": 6.9928,
     "price": 10,
@@ -63,8 +56,7 @@
     "website": "http://campinglesrichardes.free.fr/Tarifs.html"
   },
   {
-    "id": 8,
-    "name": "La Grange du Travérole, Bessans",
+    "name": "La Grange du Traverole, Bessans",
     "lat": 45.3347,
     "lng": 7.0227,
     "price": 9,
@@ -72,7 +64,6 @@
     "website": "https://lagrangedutraverole.com/camping/"
   },
   {
-    "id": 9,
     "name": "Camping de l'Illaz, Bessans",
     "lat": 45.3108,
     "lng": 6.9748,
@@ -81,7 +72,6 @@
     "website": "https://camping-bessans.com"
   },
   {
-    "id": 10,
     "name": "Camping les Balmasses",
     "lat": 45.2841,
     "lng": 6.8733,
@@ -90,8 +80,7 @@
     "website": "https://camping-les-balmasses.com/tarifs/"
   },
   {
-    "id": 11,
-    "name": "Camping Le Chenantier, Sollières-Sardières",
+    "name": "Camping Le Chenantier, Sollieres-Sardieres",
     "lat": 45.2613,
     "lng": 6.8084,
     "price": 13,
@@ -99,8 +88,7 @@
     "website": "https://www.camping-lechenantier.com/#tarifs"
   },
   {
-    "id": 12,
-    "name": "Camping Le Laisser Aller, Sollières-Sardières",
+    "name": "Camping Le Laisser Aller, Sollieres-Sardieres",
     "lat": 45.2631,
     "lng": 6.7996,
     "price": 8,
@@ -108,7 +96,6 @@
     "website": "http://lelaisseraller.free.fr/tarifs.html"
   },
   {
-    "id": 13,
     "name": "Camping Modane",
     "lat": 45.1945,
     "lng": 6.6641,
@@ -117,8 +104,7 @@
     "website": "https://www.campingmodane.com/"
   },
   {
-    "id": 14,
-    "name": "Camping Serrão (October - May)",
+    "name": "Camping Serrao (October - May)",
     "lat": 37.3407,
     "lng": -8.8136,
     "price": 10,
@@ -126,8 +112,7 @@
     "website": "https://campingserrao.com/precario/"
   },
   {
-    "id": 15,
-    "name": "Camping Armação de Pêra (October - May)",
+    "name": "Camping Armacao de Pera (October - May)",
     "lat": 37.1085,
     "lng": -8.3516,
     "price": 11,
@@ -135,7 +120,6 @@
     "website": "https://camping-armacao-pera.com/new/prices.php"
   },
   {
-    "id": 16,
     "name": "Camping Albufeira (October - May)",
     "lat": 37.1064,
     "lng": -8.2533,
@@ -144,8 +128,7 @@
     "website": "https://www.campingalbufeira.pt/tabela-de-precos"
   },
   {
-    "id": 17,
-    "name": "Parque de Campismo Vila Chã (October - April)",
+    "name": "Parque de Campismo Vila Cha (October - April)",
     "lat": 41.2981,
     "lng": -8.7328,
     "price": 11,
@@ -153,8 +136,7 @@
     "website": "https://campingvilacha.webnode.pt/precario/"
   },
   {
-    "id": 18,
-    "name": "Camping de Oude Wilg, Cârța",
+    "name": "Camping de Oude Wilg, Carta",
     "lat": 45.7839393,
     "lng": 24.5664509,
     "price": 9,
@@ -162,7 +144,6 @@
     "website": "https://campingdeoudewilg.eu/pricing/"
   },
   {
-    "id": 19,
     "name": "Camping Arena Budapest",
     "lat": 47.5033175,
     "lng": 19.1581062,
@@ -171,7 +152,6 @@
     "website": "https://arenacamping.eu/en/content/prices"
   },
   {
-    "id": 20,
     "name": "Micampa Wien Donau",
     "lat": 48.2100332,
     "lng": 16.4470523,
@@ -180,7 +160,6 @@
     "website": "https://micampa.com/standort-wien-donau/"
   },
   {
-    "id": 21,
     "name": "Camping Aigen, Salzburg",
     "lat": 47.7808983,
     "lng": 13.0918417,
@@ -189,7 +168,6 @@
     "website": "https://www.campingaigen.com/de/"
   },
   {
-    "id": 22,
     "name": "Camping Bertahof, Bad Hofgastein",
     "lat": 47.1441789,
     "lng": 13.1182921,
@@ -198,7 +176,6 @@
     "website": "https://camping-bertahof.at/preise/"
   },
   {
-    "id": 23,
     "name": "Alpen Camping Aigner, Wald im Pinzgau",
     "lat": 47.2431806,
     "lng": 12.211042,
@@ -207,7 +184,6 @@
     "website": "https://www.aignercamping.at/preise-bedingungen"
   },
   {
-    "id": 24,
     "name": "Otztal Camping Umhausen",
     "lat": 47.1344692,
     "lng": 10.9329645,
@@ -216,7 +192,6 @@
     "website": "https://www.oetztalcamping.com/preise"
   },
   {
-    "id": 25,
     "name": "Mountain Camp Pitztal",
     "lat": 47.1429703,
     "lng": 10.7461605,
@@ -225,7 +200,6 @@
     "website": "https://mountain-camp.at/camping-wohnmobil/"
   },
   {
-    "id": 26,
     "name": "Camping Riffler Landeck",
     "lat": 47.1425751,
     "lng": 10.5609576,
@@ -234,7 +208,6 @@
     "website": "https://www.camping-riffler.at/preise/preise_sommer.html"
   },
   {
-    "id": 27,
     "name": "Camping Mayrhofen",
     "lat": 47.1754959,
     "lng": 11.8705871,
@@ -243,7 +216,6 @@
     "website": "https://www.campingplatz-tirol.at/preise/"
   },
   {
-    "id": 28,
     "name": "Camping Grassi, Frutigen",
     "lat": 46.5819111,
     "lng": 7.6417989,
@@ -252,7 +224,6 @@
     "website": "https://www.camping-grassi.ch/en/pitches-and-accommodations"
   },
   {
-    "id": 29,
     "name": "Camping Attermenzen, Randa",
     "lat": 46.0857328,
     "lng": 7.7823253,
@@ -261,7 +232,6 @@
     "website": "https://www.campingranda.ch/deu/preise-und-reservierung/"
   },
   {
-    "id": 30,
     "name": "Camping Eigernordwand, Grindelwald",
     "lat": 46.6221736,
     "lng": 8.015769,
@@ -270,7 +240,6 @@
     "website": "https://camping-eigernordwand.ch/"
   },
   {
-    "id": 31,
     "name": "Camping Gletscherdorf Grindelwald",
     "lat": 46.6207687,
     "lng": 8.0442532,
@@ -279,7 +248,6 @@
     "website": "https://gletscherdorf.ch/prices.html"
   },
   {
-    "id": 32,
     "name": "Camping Rendez-vous Kandersteg",
     "lat": 46.497269,
     "lng": 7.6835165,
@@ -288,7 +256,6 @@
     "website": "https://www.camping-kandersteg.ch/de/preise/"
   },
   {
-    "id": 33,
     "name": "Camping Frutigresort",
     "lat": 46.5940818,
     "lng": 7.6545799,
@@ -297,7 +264,6 @@
     "website": "https://www.frutigresort.ch/camping/camping"
   },
   {
-    "id": 34,
     "name": "Camping Bergheimat Saas-Grund",
     "lat": 46.1277748,
     "lng": 7.9369865,
@@ -306,7 +272,6 @@
     "website": "https://top-of-saas.ch/de/bergheimat-camping/"
   },
   {
-    "id": 35,
     "name": "Camping Kapellenweg Saas-Grund",
     "lat": 46.1165955,
     "lng": 7.9396337,
@@ -315,7 +280,6 @@
     "website": "https://kapellenweg.ch/camping.html"
   },
   {
-    "id": 36,
     "name": "Camping Oberei, Wilderswil",
     "lat": 46.6615421,
     "lng": 7.8646077,
@@ -324,16 +288,14 @@
     "website": "https://www.campingwilderswil.ch/en/prices.html"
   },
   {
-    "id": 37,
     "name": "Camping Jungfrau, Lauterbrunnen",
-    "lat": 46.5878660,
+    "lat": 46.587866,
     "lng": 7.9100345,
     "price": 38,
     "priceCheckedDate": "2026-12-15",
     "website": "https://www.camping-lodge.com/de-ch/jungfrau/sommer/stellplaetze/zeltplatz-basic"
   },
   {
-    "id": 38,
     "name": "Camping Breithorn, Lauterbrunnen",
     "lat": 46.5683825,
     "lng": 7.9084772,
@@ -342,16 +304,14 @@
     "website": "https://campingbreithorn.ch/preise/"
   },
   {
-    "id": 39,
     "name": "TCS Camping Interlaken",
     "lat": 46.6926591,
-    "lng": 7.8692600,
+    "lng": 7.86926,
     "price": 32,
     "priceCheckedDate": "2026-12-15",
     "website": "https://camping.tcs.ch/de/campingplaetze/tcs-camping-interlaken/"
   },
   {
-    "id": 40,
     "name": "Camping Grimselblick, Innertkirchen",
     "lat": 46.7068752,
     "lng": 8.2257127,
@@ -360,7 +320,6 @@
     "website": "https://www.camping-grimselblick.ch/preise"
   },
   {
-    "id": 41,
     "name": "Camping Grund, Innertkirchen",
     "lat": 46.7019082,
     "lng": 8.2259322,
@@ -369,7 +328,6 @@
     "website": "https://camping-grund.ch/?page_id=19"
   },
   {
-    "id": 42,
     "name": "Camping Fink, Imst",
     "lat": 47.2282941,
     "lng": 10.7430245,
@@ -378,7 +336,6 @@
     "website": "https://campingfink.tirol/"
   },
   {
-    "id": 43,
     "name": "Aktiv Camping Imst",
     "lat": 47.2396106,
     "lng": 10.7462007,
@@ -387,7 +344,6 @@
     "website": "https://camping-imst.at/preise/"
   },
   {
-    "id": 44,
     "name": "Sonnencamping Stubai",
     "lat": 47.1606058,
     "lng": 11.3541112,
@@ -396,12 +352,139 @@
     "website": "https://www.sonnencamping-stubai.at/preise"
   },
   {
-    "id": 45,
     "name": "Camping Stubai, Neustift im Stubaital",
     "lat": 47.1096822,
     "lng": 11.3084112,
     "price": 28,
     "priceCheckedDate": "2026-12-15",
     "website": "https://www.campingstubai.at/camping/"
+  },
+  {
+    "name": "Orbitur Angeiras",
+    "lat": 41.2686669,
+    "lng": -8.7200436,
+    "price": 0,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://www.orbitur.pt/en/price-list"
+  },
+  {
+    "name": "Orbitur Caminha",
+    "lat": 41.8661501,
+    "lng": -8.8598969,
+    "price": 0,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://www.orbitur.pt/en/price-list"
+  },
+  {
+    "name": "Orbitur Canidelo",
+    "lat": 41.1245804,
+    "lng": -8.6653495,
+    "price": 0,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://www.orbitur.pt/en/price-list"
+  },
+  {
+    "name": "Orbitur Gala",
+    "lat": 40.1178107,
+    "lng": -8.858644,
+    "price": 0,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://www.orbitur.pt/en/price-list"
+  },
+  {
+    "name": "Orbitur Foz do Arelho",
+    "lat": 39.4296509,
+    "lng": -9.2024405,
+    "price": 0,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://www.orbitur.pt/en/price-list"
+  },
+  {
+    "name": "Orbitur Mira",
+    "lat": 40.4448612,
+    "lng": -8.8002803,
+    "price": 0,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://www.orbitur.pt/en/price-list"
+  },
+  {
+    "name": "Orbitur S Jacinto",
+    "lat": 40.7026365,
+    "lng": -8.7184175,
+    "price": 0,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://www.orbitur.pt/en/price-list"
+  },
+  {
+    "name": "Orbitur S Pedro de Moel",
+    "lat": 39.7595864,
+    "lng": -9.0250993,
+    "price": 0,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://www.orbitur.pt/en/price-list"
+  },
+  {
+    "name": "Orbitur Vagueira",
+    "lat": 40.5581268,
+    "lng": -8.7449229,
+    "price": 0,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://www.orbitur.pt/en/price-list"
+  },
+  {
+    "name": "Orbitur Valado",
+    "lat": 39.5987724,
+    "lng": -9.0559872,
+    "price": 0,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://www.orbitur.pt/en/price-list"
+  },
+  {
+    "name": "Orbitur Costa de Caparica",
+    "lat": 38.6521271,
+    "lng": -9.238502,
+    "price": 0,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://www.orbitur.pt/en/price-list"
+  },
+  {
+    "name": "Orbitur Guincho",
+    "lat": 38.7229209,
+    "lng": -9.4676839,
+    "price": 0,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://www.orbitur.pt/en/price-list"
+  },
+  {
+    "name": "Orbitur Sitava Milfontes",
+    "lat": 37.7782326,
+    "lng": -8.7899101,
+    "price": 0,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://www.orbitur.pt/en/price-list"
+  },
+  {
+    "name": "Orbitur Ilha de Armona",
+    "lat": 37.0207425,
+    "lng": -7.8050541,
+    "price": 0,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://www.orbitur.pt/en/price-list"
+  },
+  {
+    "name": "Orbitur Sagres",
+    "lat": 37.0244445,
+    "lng": -8.9461834,
+    "price": 0,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://www.orbitur.pt/en/price-list"
+  },
+  {
+    "name": "Orbitur Valverde",
+    "lat": 37.1012104,
+    "lng": -8.7187355,
+    "price": 0,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://www.orbitur.pt/en/price-list"
   }
 ]

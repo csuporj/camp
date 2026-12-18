@@ -1,5 +1,4 @@
 export interface Camping {
-  id: number;
   name: string;
   lat: number;
   lng: number;
