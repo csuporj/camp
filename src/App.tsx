@@ -88,27 +88,30 @@ export default function App() {
     mapRef.current = map;
   }, []);
 
-  const visibleCampings = useMemo(() => {
+  const searchedCampings = useMemo(() => {
     const trimmed = searchQuery.trim();
-    const filtered = trimmed
+    return trimmed
       ? campings.filter((camping) =>
           normalizeText(
             `${camping.name}${camping.date ? ` ${camping.date}` : ''}`
           ).includes(normalizeText(trimmed))
         )
-      : bounds
-        ? campings.filter((camping) =>
-            bounds.contains(L.latLng(camping.lat, camping.lng))
-          )
-        : campings;
+      : campings;
+  }, [campings, searchQuery]);
 
+  const visibleCampings = useMemo(() => {
+    const filtered = bounds
+      ? searchedCampings.filter((camping) =>
+          bounds.contains(L.latLng(camping.lat, camping.lng))
+        )
+      : searchedCampings;
     return [...filtered].sort((a, b) => {
       if (a.price !== b.price) {
         return a.price - b.price;
       }
       return a.name.localeCompare(b.name);
     });
-  }, [campings, bounds, searchQuery]);
+  }, [bounds, searchedCampings]);
 
   const selectCamping = (camping: Camping) => {
     if (popupCloseTimerRef.current !== null) {
@@ -265,8 +268,7 @@ export default function App() {
     <main className="app-shell bg-white pb-2">
       <div className="camp-map-layout">
         <CampingMap
-          campings={campings}
-          visibleCampings={visibleCampings}
+          campings={searchedCampings}
           hoveredCardId={hoveredCardId}
           focusedCardId={focusedCardId}
           hoveredIconId={hoveredIconId}

@@ -23,7 +23,6 @@ type PopupRef = { current: L.Popup | null };
 
 interface CampingMapProps {
   campings: Camping[];
-  visibleCampings: Camping[];
   hoveredCardId: string | null;
   focusedCardId: string | null;
   hoveredIconId: string | null;
@@ -74,14 +73,14 @@ function BoundsTracker({
 }
 
 function PinchMarkerPositioning({
-  visibleCampings,
+  campings,
   markerRefs,
-}: Pick<CampingMapProps, 'visibleCampings' | 'markerRefs'>) {
+}: Pick<CampingMapProps, 'campings' | 'markerRefs'>) {
   const map = useMapEvents({
     move: (event) => {
       if (!('pinch' in event) || event.pinch !== true) return;
 
-      for (const camping of visibleCampings) {
+      for (const camping of campings) {
         const marker = markerRefs.current[camping.name];
         const element = marker?.getElement();
         if (!marker || !element) continue;
@@ -138,7 +137,6 @@ function getMarkerZIndexOffset(price: number): number {
 
 export default function CampingMap({
   campings,
-  visibleCampings,
   hoveredCardId,
   focusedCardId,
   hoveredIconId,
@@ -168,7 +166,7 @@ export default function CampingMap({
   );
 
   useEffect(() => {
-    for (const camping of visibleCampings) {
+    for (const camping of campings) {
       const marker = markerRefs.current[camping.name];
       const element = marker?.getElement();
       if (!marker || !element) continue;
@@ -201,11 +199,11 @@ export default function CampingMap({
     markerRefs,
     panningToId,
     selectedId,
-    visibleCampings,
+    campings,
   ]);
 
   useLayoutEffect(() => {
-    for (const camping of visibleCampings) {
+    for (const camping of campings) {
       const marker = markerRefs.current[camping.name];
       const tooltip = marker?.getTooltip();
       if (!marker || !tooltip) continue;
@@ -220,12 +218,12 @@ export default function CampingMap({
         marker.closeTooltip();
       }
     }
-  }, [hoveredIconId, markerRefs, selectedId, visibleCampings]);
+  }, [campings, hoveredIconId, markerRefs, selectedId]);
 
   useEffect(() => {
     const cleanupFunctions: Array<() => void> = [];
 
-    for (const camping of visibleCampings) {
+    for (const camping of campings) {
       const marker = markerRefs.current[camping.name];
       const element = marker?.getElement();
       if (!marker || !element) continue;
@@ -257,7 +255,7 @@ export default function CampingMap({
     markerRefs,
     onIconBlur,
     onIconFocus,
-    visibleCampings,
+    campings,
   ]);
 
   const selectedCamping = campings.find(
@@ -325,7 +323,7 @@ export default function CampingMap({
           onPopupClose={onPopupClose}
         />
 
-        {visibleCampings.map((camping) => {
+        {campings.map((camping) => {
           return (
             <Marker
               key={camping.name}
@@ -367,7 +365,7 @@ export default function CampingMap({
         })}
 
         <PinchMarkerPositioning
-          visibleCampings={visibleCampings}
+          campings={campings}
           markerRefs={markerRefs}
         />
 
