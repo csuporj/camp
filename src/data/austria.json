@@ -16,7 +16,7 @@
     "website": "https://www.campingaigen.com/de/"
   },
   {
-    "name": "Camping Bertahof, Bad Hofgastein",
+    "name": "Camping Bertahof, Bad Hofgastein (all year)",
     "lat": 47.1441789,
     "lng": 13.1182921,
     "price": 25,
@@ -24,12 +24,20 @@
     "website": "https://camping-bertahof.at/preise/"
   },
   {
-    "name": "Alpen Camping Aigner, Wald im Pinzgau",
+    "name": "Alpen Camping Aigner, Wald im Pinzgau (April 19 - October 23)",
     "lat": 47.2431806,
     "lng": 12.211042,
     "price": 26,
     "priceCheckedDate": "2026-12-14",
     "website": "https://www.aignercamping.at/preise-bedingungen"
+  },
+  {
+    "name": "Camping Viktoria, Wald im Pinzgau",
+    "lat": 47.2421246,
+    "lng": 12.2111137,
+    "price": 25,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://www.campingviktoria.at/"
   },
   {
     "name": "Otztal Camping Umhausen",
