@@ -23,7 +23,8 @@
     "lng": 8.015769,
     "price": 38,
     "priceCheckedDate": "2026-12-14",
-    "website": "https://camping-eigernordwand.ch/"
+    "website": "https://camping-eigernordwand.ch/",
+    "date": "May 21 - September"
   },
   {
     "name": "Camping Gletscherdorf Grindelwald",
@@ -75,7 +76,8 @@
     "lng": 7.8646077,
     "price": 26,
     "priceCheckedDate": "2026-12-15",
-    "website": "https://www.campingwilderswil.ch/en/prices.html"
+    "website": "https://www.campingwilderswil.ch/en/prices.html",
+    "date": "May - September"
   },
   {
     "name": "Camping Jungfrau, Lauterbrunnen",
@@ -99,7 +101,8 @@
     "lng": 7.86926,
     "price": 32,
     "priceCheckedDate": "2026-12-15",
-    "website": "https://camping.tcs.ch/de/campingplaetze/tcs-camping-interlaken/"
+    "website": "https://camping.tcs.ch/de/campingplaetze/tcs-camping-interlaken/",
+    "date": "April - October 10"
   },
   {
     "name": "Camping Grimselblick, Innertkirchen",
@@ -107,7 +110,8 @@
     "lng": 8.2257127,
     "price": 21,
     "priceCheckedDate": "2026-12-15",
-    "website": "https://www.camping-grimselblick.ch/preise"
+    "website": "https://www.camping-grimselblick.ch/preise",
+    "date": "April - October"
   },
   {
     "name": "Camping Grund, Innertkirchen",
