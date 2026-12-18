@@ -32,34 +32,34 @@
     "website": "https://campingvilacha.webnode.pt/precario/"
   },
   {
-    "name": "Orbitur Angeiras",
+    "name": "Orbitur Angeiras (November - March)",
     "lat": 41.2686669,
     "lng": -8.7200436,
-    "price": 0,
+    "price": 11,
     "priceCheckedDate": "2026-12-18",
     "website": "https://www.orbitur.pt/en/price-list"
   },
   {
-    "name": "Orbitur Caminha",
+    "name": "Orbitur Caminha (November - March)",
     "lat": 41.8661501,
     "lng": -8.8598969,
-    "price": 0,
+    "price": 10,
     "priceCheckedDate": "2026-12-18",
     "website": "https://www.orbitur.pt/en/price-list"
   },
   {
-    "name": "Orbitur Canidelo",
+    "name": "Orbitur Canidelo (November - March)",
     "lat": 41.1245804,
     "lng": -8.6653495,
-    "price": 0,
+    "price": 10,
     "priceCheckedDate": "2026-12-18",
     "website": "https://www.orbitur.pt/en/price-list"
   },
   {
-    "name": "Orbitur Gala",
+    "name": "Orbitur Gala (November - March)",
     "lat": 40.1178107,
     "lng": -8.858644,
-    "price": 0,
+    "price": 10,
     "priceCheckedDate": "2026-12-18",
     "website": "https://www.orbitur.pt/en/price-list"
   },
@@ -67,22 +67,6 @@
     "name": "Orbitur Foz do Arelho",
     "lat": 39.4296509,
     "lng": -9.2024405,
-    "price": 0,
-    "priceCheckedDate": "2026-12-18",
-    "website": "https://www.orbitur.pt/en/price-list"
-  },
-  {
-    "name": "Orbitur Mira",
-    "lat": 40.4448612,
-    "lng": -8.8002803,
-    "price": 0,
-    "priceCheckedDate": "2026-12-18",
-    "website": "https://www.orbitur.pt/en/price-list"
-  },
-  {
-    "name": "Orbitur S Jacinto",
-    "lat": 40.7026365,
-    "lng": -8.7184175,
     "price": 0,
     "priceCheckedDate": "2026-12-18",
     "website": "https://www.orbitur.pt/en/price-list"
@@ -96,10 +80,10 @@
     "website": "https://www.orbitur.pt/en/price-list"
   },
   {
-    "name": "Orbitur Vagueira",
+    "name": "Orbitur Vagueira (November - March)",
     "lat": 40.5581268,
     "lng": -8.7449229,
-    "price": 0,
+    "price": 8,
     "priceCheckedDate": "2026-12-18",
     "website": "https://www.orbitur.pt/en/price-list"
   },
