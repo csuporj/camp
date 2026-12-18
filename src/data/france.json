@@ -112,5 +112,14 @@
     "price": 12,
     "priceCheckedDate": "2026-12-11",
     "website": "https://www.campingmodane.com/"
+  },
+  {
+    "name": "Camping Municipal Le Bois des Alberts, Montgenevre",
+    "lat": 44.929969,
+    "lng": 6.6809219,
+    "price": 11,
+    "priceCheckedDate": "2026-12-18",
+    "website": "https://camping.montgenevre.com/",
+    "date": "all year"
   }
 ]
