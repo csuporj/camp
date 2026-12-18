@@ -326,7 +326,7 @@
 
   .camp-map-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, min(50%, 400px));
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(50%, 450px));
     height: 100vh;
     height: 100dvh;
   }
