@@ -23,6 +23,7 @@ type PopupRef = { current: L.Popup | null };
 
 interface CampingMapProps {
   campings: Camping[];
+  allCampings: Camping[];
   hoveredCardId: string | null;
   focusedCardId: string | null;
   hoveredIconId: string | null;
@@ -54,6 +55,7 @@ function BoundsTracker({
   'onBoundsChange' | 'onMapClick' | 'onMapReady' | 'onPopupClose'
 >) {
   const map = useMapEvents({
+    move: () => onBoundsChange(map.getBounds()),
     moveend: () => onBoundsChange(map.getBounds()),
     zoomend: () => onBoundsChange(map.getBounds()),
     click: onMapClick,
@@ -137,6 +139,7 @@ function getMarkerZIndexOffset(price: number): number {
 
 export default function CampingMap({
   campings,
+  allCampings,
   hoveredCardId,
   focusedCardId,
   hoveredIconId,
@@ -160,9 +163,9 @@ export default function CampingMap({
   const campingBounds = useMemo(
     () =>
       L.latLngBounds(
-        campings.map((camping) => L.latLng(camping.lat, camping.lng))
+        allCampings.map((camping) => L.latLng(camping.lat, camping.lng))
       ),
-    [campings]
+    [allCampings]
   );
 
   useEffect(() => {

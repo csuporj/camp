@@ -269,6 +269,7 @@ export default function App() {
       <div className="camp-map-layout">
         <CampingMap
           campings={searchedCampings}
+          allCampings={campings}
           hoveredCardId={hoveredCardId}
           focusedCardId={focusedCardId}
           hoveredIconId={hoveredIconId}
