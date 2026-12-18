@@ -4,5 +4,5 @@ export interface Camping {
   lng: number;
   price: number;
   priceCheckedDate: string;
-  website?: string;
+  website: string;
 }
