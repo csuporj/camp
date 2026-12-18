@@ -4,6 +4,7 @@ import type { Camping } from '../types';
 
 interface CampingListProps {
   campings: Camping[];
+  hasSearchResults?: boolean;
   selectedId: string | null;
   searchQuery: string;
   searchInputRef: RefObject<HTMLInputElement | null>;
@@ -18,6 +19,7 @@ interface CampingListProps {
 
 export default function CampingList({
   campings,
+  hasSearchResults = false,
   selectedId,
   searchQuery,
   searchInputRef,
@@ -64,7 +66,9 @@ export default function CampingList({
       {campings.length === 0 ? (
         <p className="text-center text-body-secondary my-3">
           {searchQuery.trim()
-            ? 'No campings match your search.'
+            ? hasSearchResults
+              ? 'Your search matches campings outside the current map area.'
+              : 'No campings match your search.'
             : 'No campings visible in the current map area.'}
         </p>
       ) : (

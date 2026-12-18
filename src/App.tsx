@@ -292,6 +292,7 @@ export default function App() {
         />
         <CampingList
           campings={visibleCampings}
+          hasSearchResults={searchedCampings.length > 0}
           selectedId={selectedId}
           searchQuery={searchQuery}
           searchInputRef={searchInputRef}
