@@ -1,19 +1,21 @@
 [
   {
-    "name": "Camping des Montets, Vallorcine (June - September 15)",
+    "name": "Camping des Montets, Vallorcine",
     "lat": 46.0238,
     "lng": 6.9241,
     "price": 11,
     "priceCheckedDate": "2026-12-11",
-    "website": "https://camping-montets.com/tarifs/"
+    "website": "https://camping-montets.com/tarifs/",
+    "date": "June - September 15"
   },
   {
-    "name": "Camping du Glacier d'Argentiere (May 15 - September)",
+    "name": "Camping du Glacier d'Argentiere",
     "lat": 45.9747,
     "lng": 6.9237,
     "price": 13,
     "priceCheckedDate": "2026-12-11",
-    "website": "https://www.campingchamonix.com/en/rates/"
+    "website": "https://www.campingchamonix.com/en/rates/",
+    "date": "May 15 - September"
   },
   {
     "name": "Camping Bellevue, Les Houches",
@@ -24,60 +26,67 @@
     "website": "https://camping-bellevue-leshouches.com/#tarifs"
   },
   {
-    "name": "Mont Blanc Plage, Sallanches (May - October)",
+    "name": "Mont Blanc Plage, Sallanches",
     "lat": 45.9247,
     "lng": 6.6554,
     "price": 11,
     "priceCheckedDate": "2026-12-11",
-    "website": "https://mont-blanc-plage.net/en/prices-services/"
+    "website": "https://mont-blanc-plage.net/en/prices-services/",
+    "date": "May - October"
   },
   {
-    "name": "Camping Canopee Landry (May - September)",
+    "name": "Camping Canopee Landry",
     "lat": 45.5693,
     "lng": 6.74,
     "price": 12,
     "priceCheckedDate": "2026-12-11",
-    "website": "https://canopee-camping.eu/tarifs-camping-canopee-landry"
+    "website": "https://canopee-camping.eu/tarifs-camping-canopee-landry",
+    "date": "May - September"
   },
   {
-    "name": "Camping Tignes (June 11 - September 12)",
+    "name": "Camping Tignes",
     "lat": 45.5019,
     "lng": 6.9219,
     "price": 12,
     "priceCheckedDate": "2026-12-11",
-    "website": "https://www.camping-de-tignes.com/en/pitches/"
+    "website": "https://www.camping-de-tignes.com/en/pitches/",
+    "date": "June 11 - September 12"
   },
   {
-    "name": "Camping Les Richardes, Val d'Isere (June 15 - September 15)",
+    "name": "Camping Les Richardes, Val d'Isere",
     "lat": 45.4468,
     "lng": 6.9928,
     "price": 10,
     "priceCheckedDate": "2026-12-11",
-    "website": "http://campinglesrichardes.free.fr/Tarifs.html"
+    "website": "http://campinglesrichardes.free.fr/Tarifs.html",
+    "date": "June 15 - September 15"
   },
   {
-    "name": "La Grange du Traverole, Bessans (June 25 - September 13)",
+    "name": "La Grange du Traverole, Bessans",
     "lat": 45.3347,
     "lng": 7.0227,
     "price": 9,
     "priceCheckedDate": "2026-12-11",
-    "website": "https://lagrangedutraverole.com/camping/"
+    "website": "https://lagrangedutraverole.com/camping/",
+    "date": "June 25 - September 13"
   },
   {
-    "name": "Camping de l'Illaz, Bessans (June 6 - September 6)",
+    "name": "Camping de l'Illaz, Bessans",
     "lat": 45.3108,
     "lng": 6.9748,
     "price": 12,
     "priceCheckedDate": "2026-12-11",
-    "website": "https://camping-bessans.com"
+    "website": "https://camping-bessans.com",
+    "date": "June 6 - September 6"
   },
   {
-    "name": "Camping les Balmasses (June 16 - September 21)",
+    "name": "Camping les Balmasses",
     "lat": 45.2841,
     "lng": 6.8733,
     "price": 12,
     "priceCheckedDate": "2026-12-11",
-    "website": "https://camping-les-balmasses.com/tarifs/"
+    "website": "https://camping-les-balmasses.com/tarifs/",
+    "date": "June 16 - September 21"
   },
   {
     "name": "Camping Le Chenantier, Sollieres-Sardieres",
@@ -88,12 +97,13 @@
     "website": "https://www.camping-lechenantier.com/#tarifs"
   },
   {
-    "name": "Camping Le Laisser Aller, Sollieres-Sardieres (June - September)",
+    "name": "Camping Le Laisser Aller, Sollieres-Sardieres",
     "lat": 45.2631,
     "lng": 6.7996,
     "price": 8,
     "priceCheckedDate": "2026-12-11",
-    "website": "http://lelaisseraller.free.fr/tarifs.html"
+    "website": "http://lelaisseraller.free.fr/tarifs.html",
+    "date": "June - September"
   },
   {
     "name": "Camping Modane",

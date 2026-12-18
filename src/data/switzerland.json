@@ -8,12 +8,13 @@
     "website": "https://www.camping-grassi.ch/en/pitches-and-accommodations"
   },
   {
-    "name": "Camping Attermenzen, Randa (May - October 11)",
+    "name": "Camping Attermenzen, Randa",
     "lat": 46.0857328,
     "lng": 7.7823253,
     "price": 25,
     "priceCheckedDate": "2026-12-14",
-    "website": "https://www.campingranda.ch/deu/preise-und-reservierung/"
+    "website": "https://www.campingranda.ch/deu/preise-und-reservierung/",
+    "date": "May - October 11"
   },
   {
     "name": "Camping Eigernordwand, Grindelwald",
@@ -48,20 +49,22 @@
     "website": "https://www.frutigresort.ch/camping/camping"
   },
   {
-    "name": "Camping Bergheimat Saas-Grund (June - October)",
+    "name": "Camping Bergheimat Saas-Grund",
     "lat": 46.1277748,
     "lng": 7.9369865,
     "price": 32,
     "priceCheckedDate": "2026-12-14",
-    "website": "https://top-of-saas.ch/de/bergheimat-camping/"
+    "website": "https://top-of-saas.ch/de/bergheimat-camping/",
+    "date": "June - October"
   },
   {
-    "name": "Camping Kapellenweg Saas-Grund (May 14 - October 25)",
+    "name": "Camping Kapellenweg Saas-Grund",
     "lat": 46.1165955,
     "lng": 7.9396337,
     "price": 34,
     "priceCheckedDate": "2026-12-14",
-    "website": "https://kapellenweg.ch/camping.html"
+    "website": "https://kapellenweg.ch/camping.html",
+    "date": "May 14 - October 25"
   },
   {
     "name": "Camping Oberei, Wilderswil",

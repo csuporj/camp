@@ -359,7 +359,8 @@ export default function CampingMap({
                 offset={L.point(0, -14)}
                 opacity={0}
               >
-                {camping.name}
+                <div className="camping-tooltip-title">{camping.name}</div>
+                {camping.date && <div>{camping.date}</div>}
               </Tooltip>
             </Marker>
           );
@@ -382,6 +383,9 @@ export default function CampingMap({
           >
             <div>
               <div className="camping-popup-title">{selectedCamping.name}</div>
+              {selectedCamping.date && (
+                <div className="camping-popup-date">{selectedCamping.date}</div>
+              )}
               <div>
                 Price for one person with a small tent: {selectedCamping.price}{' '}
                 €

@@ -114,6 +114,7 @@ export default function CampingList({
                 <div className="card-body d-flex align-items-center justify-content-between gap-2">
                   <span className="text-truncate">
                     {camping.name}
+                    {camping.date ? ` (${camping.date})` : ''}
                   </span>
 
                   <span

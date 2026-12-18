@@ -129,6 +129,7 @@
 
 .leaflet-tooltip {
   padding: 3px 6px;
+  text-align: center;
   background-color: #fff;
   border-color: #fff;
   border-radius: 6px;
@@ -157,6 +158,11 @@
 
 .leaflet-tooltip:empty {
   visibility: hidden;
+}
+
+.camping-tooltip-title {
+  font-size: 15px;
+  line-height: 1.25;
 }
 
 .camping-search-row {
@@ -289,6 +295,7 @@
   font-family: var(--app-font-family);
   font-size: 13px;
   color: inherit;
+  text-align: center;
 }
 
 .camping-popup-title {
@@ -297,6 +304,11 @@
   font-size: 15px;
   font-weight: 400;
   line-height: 1.25;
+}
+
+.camping-popup-date {
+  margin-bottom: 0.35rem;
+  color: #172b4d;
 }
 
 .camping-popup-website {

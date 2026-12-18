@@ -1,35 +1,39 @@
 [
   {
-    "name": "Micampa Wien Donau (April - October)",
+    "name": "Micampa Wien Donau",
     "lat": 48.2100332,
     "lng": 16.4470523,
     "price": 24,
     "priceCheckedDate": "2026-12-14",
-    "website": "https://micampa.com/standort-wien-donau/"
+    "website": "https://micampa.com/standort-wien-donau/",
+    "date": "April - October"
   },
   {
-    "name": "Camping Aigen, Salzburg (all year)",
+    "name": "Camping Aigen, Salzburg",
     "lat": 47.7808983,
     "lng": 13.0918417,
     "price": 26,
     "priceCheckedDate": "2026-12-14",
-    "website": "https://www.campingaigen.com/de/"
+    "website": "https://www.campingaigen.com/de/",
+    "date": "all year"
   },
   {
-    "name": "Camping Bertahof, Bad Hofgastein (all year)",
+    "name": "Camping Bertahof, Bad Hofgastein",
     "lat": 47.1441789,
     "lng": 13.1182921,
     "price": 25,
     "priceCheckedDate": "2026-12-14",
-    "website": "https://camping-bertahof.at/preise/"
+    "website": "https://camping-bertahof.at/preise/",
+    "date": "all year"
   },
   {
-    "name": "Alpen Camping Aigner, Wald im Pinzgau (April 19 - October 23)",
+    "name": "Alpen Camping Aigner, Wald im Pinzgau",
     "lat": 47.2431806,
     "lng": 12.211042,
     "price": 26,
     "priceCheckedDate": "2026-12-14",
-    "website": "https://www.aignercamping.at/preise-bedingungen"
+    "website": "https://www.aignercamping.at/preise-bedingungen",
+    "date": "April 19 - October 23"
   },
   {
     "name": "Camping Viktoria, Wald im Pinzgau",
@@ -40,60 +44,67 @@
     "website": "https://www.campingviktoria.at/"
   },
   {
-    "name": "Otztal Camping Umhausen (April 7 - September)",
+    "name": "Otztal Camping Umhausen",
     "lat": 47.1344692,
     "lng": 10.9329645,
     "price": 36,
     "priceCheckedDate": "2026-12-14",
-    "website": "https://www.oetztalcamping.com/preise"
+    "website": "https://www.oetztalcamping.com/preise",
+    "date": "April 7 - September"
   },
   {
-    "name": "Mountain Camp Pitztal (all year)",
+    "name": "Mountain Camp Pitztal",
     "lat": 47.1429703,
     "lng": 10.7461605,
     "price": 22,
     "priceCheckedDate": "2026-12-14",
-    "website": "https://mountain-camp.at/camping-wohnmobil/"
+    "website": "https://mountain-camp.at/camping-wohnmobil/",
+    "date": "all year"
   },
   {
-    "name": "Camping Riffler Landeck (June - September)",
+    "name": "Camping Riffler Landeck",
     "lat": 47.1425751,
     "lng": 10.5609576,
     "price": 18,
     "priceCheckedDate": "2026-12-14",
-    "website": "https://www.camping-riffler.at/preise/preise_sommer.html"
+    "website": "https://www.camping-riffler.at/preise/preise_sommer.html",
+    "date": "June - September"
   },
   {
-    "name": "Camping Mayrhofen (December 11 - October 10)",
+    "name": "Camping Mayrhofen",
     "lat": 47.1754959,
     "lng": 11.8705871,
     "price": 37,
     "priceCheckedDate": "2026-12-14",
-    "website": "https://www.campingplatz-tirol.at/preise/"
+    "website": "https://www.campingplatz-tirol.at/preise/",
+    "date": "December 11 - October 10"
   },
   {
-    "name": "Camping Fink, Imst (April 24 - October 10)",
+    "name": "Camping Fink, Imst",
     "lat": 47.2282941,
     "lng": 10.7430245,
     "price": 35,
     "priceCheckedDate": "2026-12-15",
-    "website": "https://campingfink.tirol/"
+    "website": "https://campingfink.tirol/",
+    "date": "April 24 - October 10"
   },
   {
-    "name": "Aktiv Camping Imst (May - September)",
+    "name": "Aktiv Camping Imst",
     "lat": 47.2396106,
     "lng": 10.7462007,
     "price": 24,
     "priceCheckedDate": "2026-12-15",
-    "website": "https://camping-imst.at/preise/"
+    "website": "https://camping-imst.at/preise/",
+    "date": "May - September"
   },
   {
-    "name": "Sonnencamping Stubai (May - October)",
+    "name": "Sonnencamping Stubai",
     "lat": 47.1606058,
     "lng": 11.3541112,
     "price": 25,
     "priceCheckedDate": "2026-12-15",
-    "website": "https://www.sonnencamping-stubai.at/preise"
+    "website": "https://www.sonnencamping-stubai.at/preise",
+    "date": "May - October"
   },
   {
     "name": "Camping Stubai, Neustift im Stubaital",

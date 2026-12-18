@@ -92,7 +92,9 @@ export default function App() {
     const trimmed = searchQuery.trim();
     const filtered = trimmed
       ? campings.filter((camping) =>
-          normalizeText(camping.name).includes(normalizeText(trimmed))
+          normalizeText(
+            `${camping.name}${camping.date ? ` ${camping.date}` : ''}`
+          ).includes(normalizeText(trimmed))
         )
       : bounds
         ? campings.filter((camping) =>
