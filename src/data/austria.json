@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Micampa Wien Donau",
+    "lat": 48.2100332,
+    "lng": 16.4470523,
+    "price": 24,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://micampa.com/standort-wien-donau/"
+  },
+  {
+    "name": "Camping Aigen, Salzburg",
+    "lat": 47.7808983,
+    "lng": 13.0918417,
+    "price": 26,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://www.campingaigen.com/de/"
+  },
+  {
+    "name": "Camping Bertahof, Bad Hofgastein",
+    "lat": 47.1441789,
+    "lng": 13.1182921,
+    "price": 25,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://camping-bertahof.at/preise/"
+  },
+  {
+    "name": "Alpen Camping Aigner, Wald im Pinzgau",
+    "lat": 47.2431806,
+    "lng": 12.211042,
+    "price": 26,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://www.aignercamping.at/preise-bedingungen"
+  },
+  {
+    "name": "Otztal Camping Umhausen",
+    "lat": 47.1344692,
+    "lng": 10.9329645,
+    "price": 36,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://www.oetztalcamping.com/preise"
+  },
+  {
+    "name": "Mountain Camp Pitztal",
+    "lat": 47.1429703,
+    "lng": 10.7461605,
+    "price": 22,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://mountain-camp.at/camping-wohnmobil/"
+  },
+  {
+    "name": "Camping Riffler Landeck",
+    "lat": 47.1425751,
+    "lng": 10.5609576,
+    "price": 18,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://www.camping-riffler.at/preise/preise_sommer.html"
+  },
+  {
+    "name": "Camping Mayrhofen",
+    "lat": 47.1754959,
+    "lng": 11.8705871,
+    "price": 37,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://www.campingplatz-tirol.at/preise/"
+  },
+  {
+    "name": "Camping Fink, Imst",
+    "lat": 47.2282941,
+    "lng": 10.7430245,
+    "price": 35,
+    "priceCheckedDate": "2026-12-15",
+    "website": "https://campingfink.tirol/"
+  },
+  {
+    "name": "Aktiv Camping Imst",
+    "lat": 47.2396106,
+    "lng": 10.7462007,
+    "price": 24,
+    "priceCheckedDate": "2026-12-15",
+    "website": "https://camping-imst.at/preise/"
+  },
+  {
+    "name": "Sonnencamping Stubai",
+    "lat": 47.1606058,
+    "lng": 11.3541112,
+    "price": 25,
+    "priceCheckedDate": "2026-12-15",
+    "website": "https://www.sonnencamping-stubai.at/preise"
+  },
+  {
+    "name": "Camping Stubai, Neustift im Stubaital",
+    "lat": 47.1096822,
+    "lng": 11.3084112,
+    "price": 28,
+    "priceCheckedDate": "2026-12-15",
+    "website": "https://www.campingstubai.at/camping/"
+  }
+]

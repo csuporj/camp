@@ -2,13 +2,26 @@ import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './App.css';
-import campingsData from './data/campings.json';
+import franceCampings from './data/france.json';
+import portugalCampings from './data/portugal.json';
+import romaniaCampings from './data/romania.json';
+import hungaryCampings from './data/hungary.json';
+import austriaCampings from './data/austria.json';
+import switzerlandCampings from './data/switzerland.json';
 import CampingList from './components/CampingList';
 import CampingMap from './components/CampingMap';
 import { normalizeText } from './campingUtils';
 import type { Camping } from './types';
 
 const POPUP_CLOSE_ANIMATION_MS = 200;
+const campingsData: Camping[] = [
+  ...franceCampings,
+  ...portugalCampings,
+  ...romaniaCampings,
+  ...hungaryCampings,
+  ...austriaCampings,
+  ...switzerlandCampings,
+];
 
 export default function App() {
   const [bounds, setBounds] = useState<L.LatLngBounds | null>(null);

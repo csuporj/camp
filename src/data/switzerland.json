@@ -1,0 +1,114 @@
+[
+  {
+    "name": "Camping Grassi, Frutigen",
+    "lat": 46.5819111,
+    "lng": 7.6417989,
+    "price": 30,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://www.camping-grassi.ch/en/pitches-and-accommodations"
+  },
+  {
+    "name": "Camping Attermenzen, Randa",
+    "lat": 46.0857328,
+    "lng": 7.7823253,
+    "price": 25,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://www.campingranda.ch/deu/preise-und-reservierung/"
+  },
+  {
+    "name": "Camping Eigernordwand, Grindelwald",
+    "lat": 46.6221736,
+    "lng": 8.015769,
+    "price": 38,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://camping-eigernordwand.ch/"
+  },
+  {
+    "name": "Camping Gletscherdorf Grindelwald",
+    "lat": 46.6207687,
+    "lng": 8.0442532,
+    "price": 35,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://gletscherdorf.ch/prices.html"
+  },
+  {
+    "name": "Camping Rendez-vous Kandersteg",
+    "lat": 46.497269,
+    "lng": 7.6835165,
+    "price": 38,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://www.camping-kandersteg.ch/de/preise/"
+  },
+  {
+    "name": "Camping Frutigresort",
+    "lat": 46.5940818,
+    "lng": 7.6545799,
+    "price": 38,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://www.frutigresort.ch/camping/camping"
+  },
+  {
+    "name": "Camping Bergheimat Saas-Grund",
+    "lat": 46.1277748,
+    "lng": 7.9369865,
+    "price": 32,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://top-of-saas.ch/de/bergheimat-camping/"
+  },
+  {
+    "name": "Camping Kapellenweg Saas-Grund",
+    "lat": 46.1165955,
+    "lng": 7.9396337,
+    "price": 34,
+    "priceCheckedDate": "2026-12-14",
+    "website": "https://kapellenweg.ch/camping.html"
+  },
+  {
+    "name": "Camping Oberei, Wilderswil",
+    "lat": 46.6615421,
+    "lng": 7.8646077,
+    "price": 26,
+    "priceCheckedDate": "2026-12-15",
+    "website": "https://www.campingwilderswil.ch/en/prices.html"
+  },
+  {
+    "name": "Camping Jungfrau, Lauterbrunnen",
+    "lat": 46.587866,
+    "lng": 7.9100345,
+    "price": 38,
+    "priceCheckedDate": "2026-12-15",
+    "website": "https://www.camping-lodge.com/de-ch/jungfrau/sommer/stellplaetze/zeltplatz-basic"
+  },
+  {
+    "name": "Camping Breithorn, Lauterbrunnen",
+    "lat": 46.5683825,
+    "lng": 7.9084772,
+    "price": 24,
+    "priceCheckedDate": "2026-12-15",
+    "website": "https://campingbreithorn.ch/preise/"
+  },
+  {
+    "name": "TCS Camping Interlaken",
+    "lat": 46.6926591,
+    "lng": 7.86926,
+    "price": 32,
+    "priceCheckedDate": "2026-12-15",
+    "website": "https://camping.tcs.ch/de/campingplaetze/tcs-camping-interlaken/"
+  },
+  {
+    "name": "Camping Grimselblick, Innertkirchen",
+    "lat": 46.7068752,
+    "lng": 8.2257127,
+    "price": 21,
+    "priceCheckedDate": "2026-12-15",
+    "website": "https://www.camping-grimselblick.ch/preise"
+  },
+  {
+    "name": "Camping Grund, Innertkirchen",
+    "lat": 46.7019082,
+    "lng": 8.2259322,
+    "price": 28,
+    "priceCheckedDate": "2026-12-15",
+    "website": "https://camping-grund.ch/?page_id=19"
+  }
+]
