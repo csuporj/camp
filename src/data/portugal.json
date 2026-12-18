@@ -64,18 +64,18 @@
     "website": "https://www.orbitur.pt/en/price-list"
   },
   {
-    "name": "Orbitur Foz do Arelho",
+    "name": "Orbitur Foz do Arelho (November - March)",
     "lat": 39.4296509,
     "lng": -9.2024405,
-    "price": 0,
+    "price": 10,
     "priceCheckedDate": "2026-12-18",
     "website": "https://www.orbitur.pt/en/price-list"
   },
   {
-    "name": "Orbitur S Pedro de Moel",
+    "name": "Orbitur S Pedro de Moel (November - March)",
     "lat": 39.7595864,
     "lng": -9.0250993,
-    "price": 0,
+    "price": 11,
     "priceCheckedDate": "2026-12-18",
     "website": "https://www.orbitur.pt/en/price-list"
   },
@@ -88,58 +88,50 @@
     "website": "https://www.orbitur.pt/en/price-list"
   },
   {
-    "name": "Orbitur Valado",
+    "name": "Orbitur Valado (October - May)",
     "lat": 39.5987724,
     "lng": -9.0559872,
-    "price": 0,
+    "price": 10,
     "priceCheckedDate": "2026-12-18",
     "website": "https://www.orbitur.pt/en/price-list"
   },
   {
-    "name": "Orbitur Costa de Caparica",
+    "name": "Orbitur Costa de Caparica (November - March)",
     "lat": 38.6521271,
     "lng": -9.238502,
-    "price": 0,
+    "price": 11,
     "priceCheckedDate": "2026-12-18",
     "website": "https://www.orbitur.pt/en/price-list"
   },
   {
-    "name": "Orbitur Guincho",
+    "name": "Orbitur Guincho (November - March)",
     "lat": 38.7229209,
     "lng": -9.4676839,
-    "price": 0,
+    "price": 12,
     "priceCheckedDate": "2026-12-18",
     "website": "https://www.orbitur.pt/en/price-list"
   },
   {
-    "name": "Orbitur Sitava Milfontes",
+    "name": "Orbitur Sitava Milfontes (November - March)",
     "lat": 37.7782326,
     "lng": -8.7899101,
-    "price": 0,
+    "price": 10,
     "priceCheckedDate": "2026-12-18",
     "website": "https://www.orbitur.pt/en/price-list"
   },
   {
-    "name": "Orbitur Sagres",
+    "name": "Orbitur Sagres (November - March)",
     "lat": 37.0244445,
     "lng": -8.9461834,
-    "price": 0,
+    "price": 10,
     "priceCheckedDate": "2026-12-18",
     "website": "https://www.orbitur.pt/en/price-list"
   },
   {
-    "name": "Orbitur Valverde",
+    "name": "Orbitur Valverde (November - March)",
     "lat": 37.1012104,
     "lng": -8.7187355,
-    "price": 0,
-    "priceCheckedDate": "2026-12-18",
-    "website": "https://www.orbitur.pt/en/price-list"
-  },
-  {
-    "name": "Orbitur Ilha de Armona",
-    "lat": 37.0207425,
-    "lng": -7.8050541,
-    "price": 0,
+    "price": 11,
     "priceCheckedDate": "2026-12-18",
     "website": "https://www.orbitur.pt/en/price-list"
   }
