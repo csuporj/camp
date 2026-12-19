@@ -1,0 +1,124 @@
+.camping-search-row {
+  display: flex;
+  justify-content: center;
+}
+
+.camping-search-slot {
+  width: 100%;
+}
+
+.camping-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+  gap: 0.125rem;
+}
+
+.camping-list-panel {
+  container-type: inline-size;
+}
+
+@container (min-width: 802px) {
+  .camping-search-slot {
+    width: calc((100% - 0.125rem) / 2);
+  }
+}
+
+@container (min-width: 1204px) {
+  .camping-search-slot {
+    width: calc((100% - 0.25rem) / 3);
+  }
+}
+
+@container (min-width: 1606px) {
+  .camping-search-slot {
+    width: calc((100% - 0.375rem) / 4);
+  }
+}
+
+@container (min-width: 2008px) {
+  .camping-search-slot {
+    width: calc((100% - 0.5rem) / 5);
+  }
+}
+
+@container (min-width: 2410px) {
+  .camping-search-slot {
+    width: calc((100% - 0.625rem) / 6);
+  }
+}
+
+@container (min-width: 2812px) {
+  .camping-search-slot {
+    width: calc((100% - 0.75rem) / 7);
+  }
+}
+
+@container (min-width: 3214px) {
+  .camping-search-slot {
+    width: calc((100% - 0.875rem) / 8);
+  }
+}
+
+@container (min-width: 3616px) {
+  .camping-search-slot {
+    width: calc((100% - 1rem) / 9);
+  }
+}
+
+.search-box {
+  border-radius: var(--bs-border-radius);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1), 0 -1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.search-box .form-control,
+.search-box .btn {
+  height: 28px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  font-family: var(--app-font-family);
+  font-size: 13px;
+  line-height: 22px;
+}
+
+.camping-card {
+  width: 100%;
+  padding: 0;
+  color: inherit;
+  font-size: 13px;
+  font-family: var(--app-font-family);
+  font-weight: inherit;
+  line-height: inherit;
+  text-align: left;
+  background-color: #fafafa;
+  box-shadow:
+    0 1px 2px rgba(33, 37, 41, 0.04),
+    0 4px 12px rgba(33, 37, 41, 0.07);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.camping-card:hover {
+  background-color: #f1f3f5;
+  box-shadow:
+    0 3px 8px rgba(33, 37, 41, 0.28),
+    0 8px 20px rgba(33, 37, 41, 0.20);
+}
+
+.camping-card-selected,
+.camping-card-selected:hover {
+  color: inherit;
+  background-color: #cfe2ff;
+  border: 1px solid #9ec5fe;
+  box-shadow:
+    0 3px 8px rgba(33, 37, 41, 0.28),
+    0 8px 20px rgba(33, 37, 41, 0.20);
+}
+
+.camping-card:focus-visible {
+  outline: 2px solid var(--focus-indicator-color);
+  outline-offset: 0;
+  box-shadow: 0 0 0 2px var(--focus-indicator-color);
+}
+
+.camping-card .card-body {
+  padding: 2px 12px;
+}

@@ -10,6 +10,7 @@ import {
   useMapEvents,
 } from 'react-leaflet';
 import L from 'leaflet';
+import './CampingMap.css';
 import type { Camping } from '../types';
 import { formatDate } from '../campingUtils';
 

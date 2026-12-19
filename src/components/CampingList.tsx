@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import type { RefObject } from 'react';
+import './CampingList.css';
 import type { Camping } from '../types';
 
 interface CampingListProps {
