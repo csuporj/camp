@@ -252,5 +252,14 @@
     "priceCheckedDate": "2026-12-31",
     "website": "https://www.camping-obernai.fr/Infos-pratiques/Tarifs.html",
     "date": "Mid March - December"
+  },
+  {
+    "name": "Camping Les Lumes",
+    "lat": 47.453211,
+    "lng": 6.5838732,
+    "price": 12,
+    "priceCheckedDate": "2026-12-31",
+    "website": "https://www.les-lumes.com/tarif%20lumes.html",
+    "date": "April - September"
   }
 ]
