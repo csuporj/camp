@@ -261,5 +261,14 @@
     "priceCheckedDate": "2026-12-31",
     "website": "https://www.les-lumes.com/tarif%20lumes.html",
     "date": "April - September"
+  },
+  {
+    "name": "Camping Municipal de Clerval",
+    "lat": 47.3947312,
+    "lng": 6.4982103,
+    "price": 8,
+    "priceCheckedDate": "2026-12-31",
+    "website": "https://clerval.fr/pages/apercu/22/camping-22",
+    "date": "April - October"
   }
 ]
