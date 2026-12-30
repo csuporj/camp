@@ -225,5 +225,14 @@
     "price": 10,
     "priceCheckedDate": "2026-12-30",
     "website": "https://camping-urbes.fr/"
+  },
+  {
+    "name": "Camping municipal du Langenwasen a Mittlach",
+    "lat": 47.9836575,
+    "lng": 7.0186959,
+    "price": 6,
+    "priceCheckedDate": "2026-12-30",
+    "website": "https://www.camping-alsace.info/tarifs/",
+    "date": "March - September"
   }
 ]
