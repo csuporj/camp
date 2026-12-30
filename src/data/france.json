@@ -217,5 +217,13 @@
     "priceCheckedDate": "2026-12-30",
     "website": "https://www.masevaux-camping.fr/tarifs/",
     "date": "April - October 15"
+  },
+  {
+    "name": "Camping Municipal d'Urbes Benelux-Bale",
+    "lat": 47.8810461,
+    "lng": 6.9421009,
+    "price": 10,
+    "priceCheckedDate": "2026-12-30",
+    "website": "https://camping-urbes.fr/"
   }
 ]
