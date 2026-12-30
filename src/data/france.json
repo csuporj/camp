@@ -234,5 +234,23 @@
     "priceCheckedDate": "2026-12-30",
     "website": "https://www.camping-alsace.info/tarifs/",
     "date": "March - September"
+  },
+  {
+    "name": "Camping Municipal de Molsheim",
+    "lat": 48.5420602,
+    "lng": 7.4999357,
+    "price": 11,
+    "priceCheckedDate": "2026-12-31",
+    "website": "https://www.camping-molsheim.com/tarifs/#haute-saison",
+    "date": "March 19 - October"
+  },
+  {
+    "name": "Camping municipal d'Obernai Le Vallon de l'Ehn",
+    "lat": 48.4647525,
+    "lng": 7.465307,
+    "price": 12,
+    "priceCheckedDate": "2026-12-31",
+    "website": "https://www.camping-obernai.fr/Infos-pratiques/Tarifs.html",
+    "date": "Mid March - December"
   }
 ]
