@@ -44,6 +44,15 @@
     "date": "May - September"
   },
   {
+    "name": "Camping Les Lanchettes",
+    "lat": 45.530246,
+    "lng": 6.7762263,
+    "price": 12,
+    "priceCheckedDate": "2026-12-30",
+    "website": "https://www.campinglanchettes.com/",
+    "date": "June 12 - September 12"
+  },
+  {
     "name": "Camping Tignes",
     "lat": 45.5019,
     "lng": 6.9219,
