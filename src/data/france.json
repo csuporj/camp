@@ -332,5 +332,14 @@
     "priceCheckedDate": "2027-01-01",
     "website": "https://www.campinglabedisse.com/hebergements",
     "date": "April - October"
+  },
+  {
+    "name": "Camping du Lac Neuvic Correze",
+    "lat": 45.3842016,
+    "lng": 2.2936367,
+    "price": 8,
+    "priceCheckedDate": "2027-01-01",
+    "website": "https://www.camping-neuvic.fr/emplacements-camping-du-lac",
+    "date": "March - October"
   }
 ]
