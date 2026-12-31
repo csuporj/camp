@@ -323,5 +323,14 @@
     "priceCheckedDate": "2027-01-01",
     "website": "https://campingallanche.wordpress.com/les-tarifs/",
     "date": "May - September"
+  },
+  {
+    "name": "Camping municipal La Bedisse",
+    "lat": 45.013348,
+    "lng": 2.6704477,
+    "price": 13,
+    "priceCheckedDate": "2027-01-01",
+    "website": "https://www.campinglabedisse.com/hebergements",
+    "date": "April - October"
   }
 ]
