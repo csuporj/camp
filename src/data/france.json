@@ -288,5 +288,14 @@
     "priceCheckedDate": "2026-12-31",
     "website": "https://campinglesiscles.fr/tarifs-et-reservations/",
     "date": "April 11 - October 4"
+  },
+  {
+    "name": "Camping Municipal de l'Enclose",
+    "lat": 45.6779699,
+    "lng": 1.937911,
+    "price": 5,
+    "priceCheckedDate": "2026-12-31",
+    "website": "https://camping-municipal-de-lenclose.jimdosite.com/tarifs/",
+    "date": "April - October"
   }
 ]
