@@ -270,5 +270,14 @@
     "priceCheckedDate": "2026-12-31",
     "website": "https://clerval.fr/pages/apercu/22/camping-22",
     "date": "April - October"
+  },
+  {
+    "name": "Camping Bel Iscle",
+    "lat": 44.5164434,
+    "lng": 6.757567,
+    "price": 12,
+    "priceCheckedDate": "2026-12-31",
+    "website": "https://www.ubaye.com/camping/camping-bel-iscle/#tarifs",
+    "date": "June - September 15"
   }
 ]
