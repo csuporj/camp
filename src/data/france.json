@@ -279,5 +279,14 @@
     "priceCheckedDate": "2026-12-31",
     "website": "https://www.ubaye.com/camping/camping-bel-iscle/#tarifs",
     "date": "June - September 15"
+  },
+  {
+    "name": "Camping Municipal Les Iscles",
+    "lat": 43.9615613,
+    "lng": 6.5102908,
+    "price": 8,
+    "priceCheckedDate": "2026-12-31",
+    "website": "https://campinglesiscles.fr/tarifs-et-reservations/",
+    "date": "April 11 - October 4"
   }
 ]
