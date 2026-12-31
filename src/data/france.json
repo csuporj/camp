@@ -297,5 +297,13 @@
     "priceCheckedDate": "2026-12-31",
     "website": "https://camping-municipal-de-lenclose.jimdosite.com/tarifs/",
     "date": "April - October"
+  },
+  {
+    "name": "Camping Les Couderts",
+    "lat": 45.6003016,
+    "lng": 2.7358746,
+    "price": 8,
+    "priceCheckedDate": "2026-12-31",
+    "website": "https://www.camping-sancy-lescouderts.fr/camping-sancy/emplacements/"
   }
 ]
