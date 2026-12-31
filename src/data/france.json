@@ -305,5 +305,14 @@
     "price": 8,
     "priceCheckedDate": "2026-12-31",
     "website": "https://www.camping-sancy-lescouderts.fr/camping-sancy/emplacements/"
+  },
+  {
+    "name": "Camping Municipal de la Thialle",
+    "lat": 45.500568,
+    "lng": 2.631011,
+    "price": 8,
+    "priceCheckedDate": "2026-12-31",
+    "website": "https://www.bagnols63.fr/camping-municipal-de-la-thialle",
+    "date": "April - November"
   }
 ]
