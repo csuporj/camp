@@ -314,5 +314,14 @@
     "priceCheckedDate": "2026-12-31",
     "website": "https://www.bagnols63.fr/camping-municipal-de-la-thialle",
     "date": "April - November"
+  },
+  {
+    "name": "Camping Municipal Allanche",
+    "lat": 45.218411,
+    "lng": 2.9400719,
+    "price": 10,
+    "priceCheckedDate": "2027-01-01",
+    "website": "https://campingallanche.wordpress.com/les-tarifs/",
+    "date": "May - September"
   }
 ]
