@@ -376,5 +376,14 @@
     "priceCheckedDate": "2027-01-01",
     "website": "https://www.leveurdre.fr/gites---hotel-le-veurdre-allier",
     "date": "May - September"
+  },
+  {
+    "name": "Camping Municipal de Bourbon-l'Archambault",
+    "lat": 46.5805,
+    "lng": 3.0481,
+    "price": 8,
+    "priceCheckedDate": "2027-01-01",
+    "website": "https://www.allier-auvergne-tourisme.com/hotellerie-plein-air/bourbon-l-archambault/camping-municipal-de-bourbon-l-archambault/4674193",
+    "date": "April 19 - November 21"
   }
 ]
