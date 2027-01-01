@@ -385,5 +385,14 @@
     "priceCheckedDate": "2027-01-01",
     "website": "https://www.allier-auvergne-tourisme.com/hotellerie-plein-air/bourbon-l-archambault/camping-municipal-de-bourbon-l-archambault/4674193",
     "date": "April 19 - November 21"
+  },
+  {
+    "name": "Camping Le Gravelotte, La Grave",
+    "lat": 45.0426994,
+    "lng": 6.2970054,
+    "price": 13,
+    "priceCheckedDate": "2027-01-01",
+    "website": "https://www.camping-le-gravelotte.com/fr/index.html",
+    "date": "May 21 - September 20"
   }
 ]
