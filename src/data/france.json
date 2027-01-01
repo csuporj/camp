@@ -359,5 +359,13 @@
     "priceCheckedDate": "2027-01-01",
     "website": "https://www.camping-samoreau.fr/tarifs-et-reservations/",
     "date": "April - October"
+  },
+  {
+    "name": "Camping Municipal de la Vrille",
+    "lat": 47.53657,
+    "lng": 3.0809,
+    "price": 5,
+    "priceCheckedDate": "2027-01-01",
+    "website": "https://www.campingdelavrille.fr/"
   }
 ]
