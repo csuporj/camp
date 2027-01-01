@@ -350,5 +350,14 @@
     "priceCheckedDate": "2027-01-01",
     "website": "https://camping.lesrivesdeparis.fr/tarifs/",
     "date": "March - December"
+  },
+  {
+    "name": "Camping Municipal Samoreau",
+    "lat": 48.4225194,
+    "lng": 2.7479442,
+    "price": 10,
+    "priceCheckedDate": "2027-01-01",
+    "website": "https://www.camping-samoreau.fr/tarifs-et-reservations/",
+    "date": "April - October"
   }
 ]
