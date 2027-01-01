@@ -403,5 +403,14 @@
     "priceCheckedDate": "2027-01-01",
     "website": "https://www.camping-gite-chartreuse.fr/english-1/",
     "date": "all year"
+  },
+  {
+    "name": "Camping du Lac de la Terrasse",
+    "lat": 45.3194443,
+    "lng": 5.9489614,
+    "price": 14,
+    "priceCheckedDate": "2027-01-01",
+    "website": "https://www.le-gresivaudan.fr/1544-tarifs-et-disponibilites.htm",
+    "date": "April - October"
   }
 ]
