@@ -7,5 +7,14 @@
     "priceCheckedDate": "2027-01-01",
     "website": "https://campingvillsom.com/tarifas/",
     "date": "January 15 - December 20"
+  },
+  {
+    "name": "Camping Playa La Bota, Huelva",
+    "lat": 37.2071401,
+    "lng": -7.0247439,
+    "price": 10,
+    "priceCheckedDate": "2027-01-01",
+    "website": "https://campingplayalabota.es/resort-camping-playa-la-bota/tarifas-acampada/",
+    "date": "October - March 26"
   }
 ]
