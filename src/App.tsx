@@ -9,6 +9,7 @@ import hungaryCampings from './data/hungary.json';
 import austriaCampings from './data/austria.json';
 import switzerlandCampings from './data/switzerland.json';
 import spainCampings from './data/spain.json';
+import italyCampings from './data/italy.json';
 import CampingList from './components/CampingList';
 import CampingMap from './components/CampingMap';
 import { normalizeText } from './campingUtils';
@@ -23,6 +24,7 @@ const campingsData: Camping[] = [
   ...austriaCampings,
   ...switzerlandCampings,
   ...spainCampings,
+  ...italyCampings,
 ];
 
 export default function App() {
