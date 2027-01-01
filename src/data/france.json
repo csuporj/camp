@@ -412,5 +412,14 @@
     "priceCheckedDate": "2027-01-01",
     "website": "https://www.le-gresivaudan.fr/1544-tarifs-et-disponibilites.htm",
     "date": "April - October"
+  },
+  {
+    "name": "Le Camping Municipal La Raza",
+    "lat": 46.2574677,
+    "lng": 5.3216684,
+    "price": 8,
+    "priceCheckedDate": "2027-01-01",
+    "website": "https://meillonnas.grandbourg.fr/1705-camping.htm",
+    "date": "April 15 - October 15"
   }
 ]
