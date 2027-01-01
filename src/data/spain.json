@@ -16,5 +16,14 @@
     "priceCheckedDate": "2027-01-01",
     "website": "https://campingplayalabota.es/resort-camping-playa-la-bota/tarifas-acampada/",
     "date": "October - March 26"
+  },
+  {
+    "name": "Camping Torremolinos, Malaga",
+    "lat": 36.6461496,
+    "lng": -4.4875662,
+    "price": 27,
+    "priceCheckedDate": "2027-01-01",
+    "website": "https://campingtorremolinos.com/tarifas/",
+    "date": "all year"
   }
 ]
