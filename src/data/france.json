@@ -439,5 +439,14 @@
     "priceCheckedDate": "2027-01-01",
     "website": "https://queige.fr/loisirs-tourisme/camping-municipal.html",
     "date": "June 15 - September 15"
+  },
+  {
+    "name": "Camping les Thezieres - Onlycamp",
+    "lat": 46.0998385,
+    "lng": 6.5871756,
+    "price": 15,
+    "priceCheckedDate": "2027-01-01",
+    "website": "https://www.camping-taninges.fr/emplacements/",
+    "date": "May - October"
   }
 ]
