@@ -341,5 +341,14 @@
     "priceCheckedDate": "2027-01-01",
     "website": "https://www.camping-neuvic.fr/emplacements-camping-du-lac",
     "date": "March - October"
+  },
+  {
+    "name": "Camping Les Rives de Paris",
+    "lat": 48.8542202,
+    "lng": 2.541161,
+    "price": 24,
+    "priceCheckedDate": "2027-01-01",
+    "website": "https://camping.lesrivesdeparis.fr/tarifs/",
+    "date": "March - December"
   }
 ]
