@@ -113,13 +113,5 @@
     "price": 28,
     "priceCheckedDate": "2026-12-15",
     "website": "https://www.campingstubai.at/camping/"
-  },
-  {
-    "name": "Camping Gerli, Villach",
-    "lat": 46.6152728,
-    "lng": 13.8063828,
-    "price": 19,
-    "priceCheckedDate": "2027-01-01",
-    "website": "https://www.campinggerli.at/#/pricing"
   }
 ]
