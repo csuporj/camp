@@ -421,5 +421,23 @@
     "priceCheckedDate": "2027-01-01",
     "website": "https://meillonnas.grandbourg.fr/1705-camping.htm",
     "date": "April 15 - October 15"
+  },
+  {
+    "name": "Camping municipal de Songieu",
+    "lat": 45.9714142,
+    "lng": 5.7024499,
+    "price": 4,
+    "priceCheckedDate": "2027-01-01",
+    "website": "https://www.bugeysud-tourisme.fr/offres/camping-municipal-de-songieu-haut-valromey-fr-3971108/",
+    "date": "March - November"
+  },
+  {
+    "name": "Camping Municipal Queige",
+    "lat": 45.7171898,
+    "lng": 6.4543011,
+    "price": 11,
+    "priceCheckedDate": "2027-01-01",
+    "website": "https://queige.fr/loisirs-tourisme/camping-municipal.html",
+    "date": "June 15 - September 15"
   }
 ]
