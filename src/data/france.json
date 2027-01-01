@@ -367,5 +367,14 @@
     "price": 5,
     "priceCheckedDate": "2027-01-01",
     "website": "https://www.campingdelavrille.fr/"
+  },
+  {
+    "name": "Camping Municipal Saint-Mayeul",
+    "lat": 46.757487,
+    "lng": 3.0328232,
+    "price": 5,
+    "priceCheckedDate": "2027-01-01",
+    "website": "https://www.leveurdre.fr/gites---hotel-le-veurdre-allier",
+    "date": "May - September"
   }
 ]
