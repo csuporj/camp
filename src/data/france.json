@@ -394,5 +394,14 @@
     "priceCheckedDate": "2027-01-01",
     "website": "https://www.camping-le-gravelotte.com/fr/index.html",
     "date": "May 21 - September 20"
+  },
+  {
+    "name": "Camping Municipal La Virette, Le Sappey-en-Chartreuse",
+    "lat": 45.2604783,
+    "lng": 5.7749744,
+    "price": 11,
+    "priceCheckedDate": "2027-01-01",
+    "website": "https://www.camping-gite-chartreuse.fr/english-1/",
+    "date": "all year"
   }
 ]
