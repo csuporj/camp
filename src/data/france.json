@@ -491,5 +491,14 @@
     "price": 8,
     "priceCheckedDate": "2027-01-02",
     "website": "https://camping.alsace/emplacements-pour-tentes-et-camping-car/"
+  },
+  {
+    "name": "Camping de l'Ill, Mulhouse",
+    "lat": 47.7330379,
+    "lng": 7.3233697,
+    "price": 13,
+    "priceCheckedDate": "2027-01-02",
+    "website": "https://www.camping-mulhouse.com/",
+    "date": "March 20 - October"
   }
 ]
