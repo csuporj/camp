@@ -500,5 +500,14 @@
     "priceCheckedDate": "2027-01-02",
     "website": "https://www.camping-mulhouse.com/",
     "date": "March 20 - October"
+  },
+  {
+    "name": "Camping du Lac de la Seigneurie",
+    "lat": 47.7355944,
+    "lng": 7.0150483,
+    "price": 14,
+    "priceCheckedDate": "2027-01-02",
+    "website": "https://camping-lac-seigneurie.com/emplacement-camping-vosges/",
+    "date": "April 17 - October 16"
   }
 ]
