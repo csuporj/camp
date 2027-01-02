@@ -448,5 +448,14 @@
     "priceCheckedDate": "2027-01-01",
     "website": "https://www.camping-taninges.fr/emplacements/",
     "date": "May - October"
+  },
+  {
+    "name": "Camping de l'Etang des Forges - Onlycamp",
+    "lat": 47.6534749,
+    "lng": 6.8642478,
+    "price": 15,
+    "priceCheckedDate": "2027-01-02",
+    "website": "https://www.camping-belfort.com/emplacements/",
+    "date": "April - October"
   }
 ]
