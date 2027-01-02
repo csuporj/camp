@@ -474,5 +474,14 @@
     "price": 10,
     "priceCheckedDate": "2027-01-02",
     "website": "https://www.camping-vuillafans.fr/"
+  },
+  {
+    "name": "Camping du Haut-Koenigsbourg - Onlycamp",
+    "lat": 48.2730766,
+    "lng": 7.2901915,
+    "price": 12,
+    "priceCheckedDate": "2027-01-02",
+    "website": "https://www.camping-hautkoenigsbourg.com/emplacements/",
+    "date": "April - September"
   }
 ]
