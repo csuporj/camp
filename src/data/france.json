@@ -466,5 +466,13 @@
     "priceCheckedDate": "2027-01-02",
     "website": "https://www.campingdebesancon.com/emplacements/",
     "date": "April - October"
+  },
+  {
+    "name": "Camping Municipal Le Pre Bailly",
+    "lat": 47.0634882,
+    "lng": 6.2178942,
+    "price": 10,
+    "priceCheckedDate": "2027-01-02",
+    "website": "https://www.camping-vuillafans.fr/"
   }
 ]
