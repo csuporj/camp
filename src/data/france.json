@@ -457,5 +457,14 @@
     "priceCheckedDate": "2027-01-02",
     "website": "https://www.camping-belfort.com/emplacements/",
     "date": "April - October"
+  },
+  {
+    "name": "Camping de Besancon - Onlycamp",
+    "lat": 47.264807,
+    "lng": 6.0702403,
+    "price": 15,
+    "priceCheckedDate": "2027-01-02",
+    "website": "https://www.campingdebesancon.com/emplacements/",
+    "date": "April - October"
   }
 ]
