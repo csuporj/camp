@@ -483,5 +483,13 @@
     "priceCheckedDate": "2027-01-02",
     "website": "https://www.camping-hautkoenigsbourg.com/emplacements/",
     "date": "April - September"
+  },
+  {
+    "name": "Camping Beau Rivage",
+    "lat": 48.0449852,
+    "lng": 7.1820076,
+    "price": 8,
+    "priceCheckedDate": "2027-01-02",
+    "website": "https://camping.alsace/emplacements-pour-tentes-et-camping-car/"
   }
 ]
